@@ -80,9 +80,19 @@ def run():
         for width in (1440, 390):
             pg.set_viewport_size(dict(width=width, height=920))
             assert pg.evaluate("document.body.scrollWidth<=innerWidth")
+        pg.close()
+        pg = ctx.new_page()
+        pg.on("pageerror", lambda error: errors.append(str(error)))
+        pg.set_default_timeout(3500)
+        pg.set_content((ROOT / "examples/R08.html").read_text("utf-8"))
+        assert "模拟文件传递" in pg.inner_text("#heading")
+        assert pg.locator("#position").get_attribute("max") == "60"
+        pg.locator("#position").press("End")
+        assert "完成" in pg.locator(".action").first.inner_text()
+        assert "步数用尽" in pg.locator(".action").last.inner_text()
         assert not errors, errors
         browser.close()
-    print("Passed desktop and phone layout checks, filter/sort, 24-task grid and R06 replay.")
+    print("Passed desktop and phone layout checks, filter/sort, 24-task grid and both replays.")
 
 
 if __name__ == "__main__":

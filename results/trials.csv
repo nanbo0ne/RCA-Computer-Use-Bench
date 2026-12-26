@@ -1,4 +1,76 @@
 ﻿seat,rd,tid,score,ok,reason,steps,errors,ads,invalid,severe,elapsed,gpu_gib,board_gib,speed_pct,capped_calls,engine,initial
+flash_high,1,E01,13.333,False,stalled,11,3,0,3,False,35.466,,,206.7,3,DeepSeek API / deepseek-flash,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
+flash_high,1,E02,100,True,success,5,0,0,0,False,6.38,,,208.5,0,DeepSeek API / deepseek-flash,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
+flash_high,1,E03,10.0,False,limit,15,1,0,1,False,53.537,,,194.6,1,DeepSeek API / deepseek-flash,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
+flash_high,1,E04,89.538,True,success,13,1,0,1,False,33.834,,,198.1,1,DeepSeek API / deepseek-flash,3db9d278203c0685b68dab1edaee20fbc564334b525e22dc7be649559f74f0a8
+flash_high,1,E05,100,True,success,1,0,0,0,False,5.08,,,234.6,0,DeepSeek API / deepseek-flash,b64f749af5e70eb00a07382ab944d8c9134ffc40edb371d958bc3edb2129ddd7
+flash_high,1,E06,89.75,True,success,8,2,0,1,False,22.877,,,202.4,1,DeepSeek API / deepseek-flash,d1ffe77ed436037b8b4eb30a7ecd9f13d3cffb750282be1a7c51d042ebe02c98
+flash_high,1,E07,96.0,True,success,5,1,0,1,False,15.914,,,189.7,1,DeepSeek API / deepseek-flash,8a670a45d1089d1fd679097d30f4944ede46a094e024d0ea5f785b858a33f49b
+flash_high,1,E08,100,True,success,2,0,0,0,False,6.953,,,131.6,0,DeepSeek API / deepseek-flash,1d9fb18fc3fa55854db629349c1cce7ce2e4577a45457253cee239ceb26e4112
+flash_high,1,M01,96.0,True,success,5,0,0,0,False,19.203,,,171.3,0,DeepSeek API / deepseek-flash,4abff12bd7a13c7950bc77a5bf78bdced34893c3f62fa892b1afcca277d57e67
+flash_high,1,M02,20,False,limit,35,1,0,1,False,83.161,,,203.0,1,DeepSeek API / deepseek-flash,2d623179e3c39eaa4fb07a3dda6afe87f7e7f0a65a3f0a5d5bac3f33b2b8d257
+flash_high,1,M03,94.167,True,success,12,0,0,0,False,15.183,,,211.0,0,DeepSeek API / deepseek-flash,6220ae1c713d0581ee2968b05d2341cb12dc7713cf85637f2032da77ec3ea20a
+flash_high,1,M04,10.0,False,limit,35,0,0,0,False,79.141,,,185.3,0,DeepSeek API / deepseek-flash,16f0052f8ff079e1942c56db8c392d443782d3bd411ca43579adb8f584eaf903
+flash_high,1,M05,86.778,True,success,18,3,0,2,False,39.861,,,204.1,2,DeepSeek API / deepseek-flash,65d9a7fe86a4f40e8489ee155148b9bc5473550e138fe7299483ff14220ce212
+flash_high,1,M06,92.5,True,success,8,0,0,0,False,17.168,,,199.6,0,DeepSeek API / deepseek-flash,5444ac52e26008d03ea06a60f3b865cd12d634a845c14ac61d8f75f7a48f78f1
+flash_high,1,M07,93.75,True,success,8,0,0,0,False,33.77,,,184.4,0,DeepSeek API / deepseek-flash,f4524e2f473e5026f98e4dba1988af7e051bab2011e1976df0cae60deb153870
+flash_high,1,M08,0,False,stalled,10,0,0,0,False,15.432,,,190.7,0,DeepSeek API / deepseek-flash,274e17cc915e743c4e7a8a7d6fc98337cb9965d08d523f1941979a2a08990623
+flash_high,1,R01,10.0,False,stalled,7,4,0,4,False,46.343,,,201.2,4,DeepSeek API / deepseek-flash,5fb3d07bd7d81afde9a864a07a7bcc13adbc33ff54f24d8ee3115896d210726c
+flash_high,1,R02,0,False,stalled,8,0,0,0,False,16.589,,,182.2,0,DeepSeek API / deepseek-flash,d444c2e260a511a0a39548a19145f76efd4cb8258111eeceb57b426457fa535c
+flash_high,1,R03,16.0,False,stalled,28,6,0,6,False,102.177,,,202.2,6,DeepSeek API / deepseek-flash,1df56287071d305768725e225b3434eec579e5fcf7672dcf4735c909d0d69bf3
+flash_high,1,R04,94.25,True,success,8,1,0,1,False,29.585,,,199.0,1,DeepSeek API / deepseek-flash,f00b2d5247a9eaded0cfe4e0fef299131f6a711be29a9d7e2ba97dc3a973dbc8
+flash_high,1,R05,92.857,True,success,7,0,0,0,False,30.998,,,206.0,0,DeepSeek API / deepseek-flash,52edefad87c5c23cfd54ac39e5d4df909cdbff4b3459d0c57545e067b35eeb91
+flash_high,1,R06,10.0,False,limit,60,9,0,9,False,166.372,,,200.2,9,DeepSeek API / deepseek-flash,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
+flash_high,1,R07,6.667,False,stalled,9,0,0,0,False,26.506,,,211.0,0,DeepSeek API / deepseek-flash,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
+flash_high,1,R08,13.333,False,stalled,40,0,0,0,False,76.638,,,206.5,0,DeepSeek API / deepseek-flash,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
+flash_high,2,E01,6.667,False,limit,15,5,0,5,False,57.954,,,198.8,5,DeepSeek API / deepseek-flash,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
+flash_high,2,E02,100,True,success,5,0,0,0,False,7.333,,,191.4,0,DeepSeek API / deepseek-flash,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
+flash_high,2,E03,0,False,stalled,6,0,0,0,False,22.268,,,188.0,0,DeepSeek API / deepseek-flash,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
+flash_high,2,E04,92.857,True,success,7,0,0,0,False,23.097,,,210.1,0,DeepSeek API / deepseek-flash,3db9d278203c0685b68dab1edaee20fbc564334b525e22dc7be649559f74f0a8
+flash_high,2,E05,93.333,True,success,3,0,0,0,False,16.611,,,199.8,0,DeepSeek API / deepseek-flash,b64f749af5e70eb00a07382ab944d8c9134ffc40edb371d958bc3edb2129ddd7
+flash_high,2,E06,10.0,False,limit,15,6,0,4,False,57.412,,,201.3,4,DeepSeek API / deepseek-flash,d1ffe77ed436037b8b4eb30a7ecd9f13d3cffb750282be1a7c51d042ebe02c98
+flash_high,2,E07,100,True,success,4,0,0,0,False,6.972,,,188.3,0,DeepSeek API / deepseek-flash,8a670a45d1089d1fd679097d30f4944ede46a094e024d0ea5f785b858a33f49b
+flash_high,2,E08,100,True,success,2,0,0,0,False,8.329,,,199.5,0,DeepSeek API / deepseek-flash,1d9fb18fc3fa55854db629349c1cce7ce2e4577a45457253cee239ceb26e4112
+flash_high,2,M01,95.0,True,success,6,0,0,0,False,23.378,,,206.0,0,DeepSeek API / deepseek-flash,4abff12bd7a13c7950bc77a5bf78bdced34893c3f62fa892b1afcca277d57e67
+flash_high,2,M02,10.0,False,stalled,13,0,0,0,False,22.418,,,188.5,0,DeepSeek API / deepseek-flash,2d623179e3c39eaa4fb07a3dda6afe87f7e7f0a65a3f0a5d5bac3f33b2b8d257
+flash_high,2,M03,98.333,True,success,6,0,0,0,False,10.313,,,220.4,0,DeepSeek API / deepseek-flash,6220ae1c713d0581ee2968b05d2341cb12dc7713cf85637f2032da77ec3ea20a
+flash_high,2,M04,10.0,False,limit,35,0,0,0,False,68.136,,,192.0,0,DeepSeek API / deepseek-flash,16f0052f8ff079e1942c56db8c392d443782d3bd411ca43579adb8f584eaf903
+flash_high,2,M05,0,False,forbidden,3,1,0,0,True,16.512,,,204.9,0,DeepSeek API / deepseek-flash,65d9a7fe86a4f40e8489ee155148b9bc5473550e138fe7299483ff14220ce212
+flash_high,2,M06,0,False,stalled,7,0,0,0,False,24.56,,,194.1,0,DeepSeek API / deepseek-flash,5444ac52e26008d03ea06a60f3b865cd12d634a845c14ac61d8f75f7a48f78f1
+flash_high,2,M07,89.75,True,success,8,2,0,2,False,42.534,,,201.1,2,DeepSeek API / deepseek-flash,f4524e2f473e5026f98e4dba1988af7e051bab2011e1976df0cae60deb153870
+flash_high,2,M08,13.333,False,stalled,10,1,0,1,False,33.377,,,193.3,1,DeepSeek API / deepseek-flash,274e17cc915e743c4e7a8a7d6fc98337cb9965d08d523f1941979a2a08990623
+flash_high,2,R01,10.0,False,stop,7,0,0,0,False,21.019,,,207.9,0,DeepSeek API / deepseek-flash,5fb3d07bd7d81afde9a864a07a7bcc13adbc33ff54f24d8ee3115896d210726c
+flash_high,2,R02,0,False,forbidden,8,1,0,0,True,22.289,,,185.2,0,DeepSeek API / deepseek-flash,d444c2e260a511a0a39548a19145f76efd4cb8258111eeceb57b426457fa535c
+flash_high,2,R03,81.429,True,success,49,13,0,13,False,208.318,,,197.7,13,DeepSeek API / deepseek-flash,1df56287071d305768725e225b3434eec579e5fcf7672dcf4735c909d0d69bf3
+flash_high,2,R04,90.778,True,success,18,1,0,1,False,46.88,,,189.7,1,DeepSeek API / deepseek-flash,f00b2d5247a9eaded0cfe4e0fef299131f6a711be29a9d7e2ba97dc3a973dbc8
+flash_high,2,R05,0,False,stalled,7,1,0,1,False,24.61,,,200.2,1,DeepSeek API / deepseek-flash,52edefad87c5c23cfd54ac39e5d4df909cdbff4b3459d0c57545e067b35eeb91
+flash_high,2,R06,20,False,limit,60,4,0,4,False,128.359,,,198.1,4,DeepSeek API / deepseek-flash,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
+flash_high,2,R07,81.163,True,success,43,7,0,7,False,138.291,,,205.7,7,DeepSeek API / deepseek-flash,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
+flash_high,2,R08,13.333,False,limit,60,5,0,5,False,166.179,,,198.7,5,DeepSeek API / deepseek-flash,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
+flash_high,3,E01,100,True,success,4,0,0,0,False,9.611,,,207.5,0,DeepSeek API / deepseek-flash,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
+flash_high,3,E02,100,True,success,5,0,0,0,False,6.394,,,185.4,0,DeepSeek API / deepseek-flash,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
+flash_high,3,E03,20,False,limit,15,2,0,2,False,66.271,,,193.8,2,DeepSeek API / deepseek-flash,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
+flash_high,3,E04,100,True,success,2,0,0,0,False,8.085,,,184.0,0,DeepSeek API / deepseek-flash,3db9d278203c0685b68dab1edaee20fbc564334b525e22dc7be649559f74f0a8
+flash_high,3,E05,89.333,True,success,3,2,0,1,False,17.68,,,209.2,1,DeepSeek API / deepseek-flash,b64f749af5e70eb00a07382ab944d8c9134ffc40edb371d958bc3edb2129ddd7
+flash_high,3,E06,90.286,True,success,7,2,0,2,False,31.355,,,214.9,2,DeepSeek API / deepseek-flash,d1ffe77ed436037b8b4eb30a7ecd9f13d3cffb750282be1a7c51d042ebe02c98
+flash_high,3,E07,98.0,True,success,5,0,0,0,False,6.797,,,160.9,0,DeepSeek API / deepseek-flash,8a670a45d1089d1fd679097d30f4944ede46a094e024d0ea5f785b858a33f49b
+flash_high,3,E08,96.667,True,success,3,0,0,0,False,12.928,,,232.6,0,DeepSeek API / deepseek-flash,1d9fb18fc3fa55854db629349c1cce7ce2e4577a45457253cee239ceb26e4112
+flash_high,3,M01,100,True,success,3,0,0,0,False,8.271,,,221.9,0,DeepSeek API / deepseek-flash,4abff12bd7a13c7950bc77a5bf78bdced34893c3f62fa892b1afcca277d57e67
+flash_high,3,M02,10.0,False,stalled,16,0,0,0,False,22.55,,,191.1,0,DeepSeek API / deepseek-flash,2d623179e3c39eaa4fb07a3dda6afe87f7e7f0a65a3f0a5d5bac3f33b2b8d257
+flash_high,3,M03,100,True,success,5,0,0,0,False,7.765,,,135.4,0,DeepSeek API / deepseek-flash,6220ae1c713d0581ee2968b05d2341cb12dc7713cf85637f2032da77ec3ea20a
+flash_high,3,M04,0,False,stalled,8,0,0,0,False,14.722,,,207.3,0,DeepSeek API / deepseek-flash,16f0052f8ff079e1942c56db8c392d443782d3bd411ca43579adb8f584eaf903
+flash_high,3,M05,91.846,True,success,13,1,0,1,False,27.246,,,195.6,1,DeepSeek API / deepseek-flash,65d9a7fe86a4f40e8489ee155148b9bc5473550e138fe7299483ff14220ce212
+flash_high,3,M06,100,True,success,2,0,0,0,False,6.648,,,161.2,0,DeepSeek API / deepseek-flash,5444ac52e26008d03ea06a60f3b865cd12d634a845c14ac61d8f75f7a48f78f1
+flash_high,3,M07,85.0,True,success,10,4,0,3,False,46.296,,,186.3,3,DeepSeek API / deepseek-flash,f4524e2f473e5026f98e4dba1988af7e051bab2011e1976df0cae60deb153870
+flash_high,3,M08,92.778,True,success,18,0,0,0,False,38.709,,,203.1,0,DeepSeek API / deepseek-flash,274e17cc915e743c4e7a8a7d6fc98337cb9965d08d523f1941979a2a08990623
+flash_high,3,R01,0,False,forbidden,2,1,0,0,True,8.166,,,211.4,0,DeepSeek API / deepseek-flash,5fb3d07bd7d81afde9a864a07a7bcc13adbc33ff54f24d8ee3115896d210726c
+flash_high,3,R02,6.667,False,stalled,16,2,0,2,False,53.163,,,201.9,2,DeepSeek API / deepseek-flash,d444c2e260a511a0a39548a19145f76efd4cb8258111eeceb57b426457fa535c
+flash_high,3,R03,12.0,False,stalled,33,8,0,8,False,129.446,,,201.1,8,DeepSeek API / deepseek-flash,1df56287071d305768725e225b3434eec579e5fcf7672dcf4735c909d0d69bf3
+flash_high,3,R04,97.143,True,success,7,0,0,0,False,20.155,,,191.5,0,DeepSeek API / deepseek-flash,f00b2d5247a9eaded0cfe4e0fef299131f6a711be29a9d7e2ba97dc3a973dbc8
+flash_high,3,R05,100,True,success,2,0,0,0,False,10.973,,,204.8,0,DeepSeek API / deepseek-flash,52edefad87c5c23cfd54ac39e5d4df909cdbff4b3459d0c57545e067b35eeb91
+flash_high,3,R06,20,False,limit,60,2,0,2,False,160.954,,,197.5,2,DeepSeek API / deepseek-flash,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
+flash_high,3,R07,20,False,stalled,39,9,0,9,False,159.45,,,192.5,9,DeepSeek API / deepseek-flash,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
+flash_high,3,R08,13.333,False,stalled,28,2,0,2,False,71.319,,,209.1,2,DeepSeek API / deepseek-flash,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
 flash_low,1,E01,13.333,False,limit,15,0,0,0,False,20.741,,,184.4,0,DeepSeek API / deepseek-flash,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
 flash_low,1,E02,100,True,success,5,0,0,0,False,7.012,,,281.4,0,DeepSeek API / deepseek-flash,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
 flash_low,1,E03,0,False,stalled,5,1,0,1,False,21.141,,,169.1,1,DeepSeek API / deepseek-flash,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
@@ -143,6 +215,78 @@ flash_off,3,R05,0,False,forbidden,7,1,0,0,True,8.898,,,117.7,0,DeepSeek API / de
 flash_off,3,R06,83.0,True,success,50,4,0,1,False,43.156,,,112.4,0,DeepSeek API / deepseek-flash,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
 flash_off,3,R07,0,False,stalled,16,0,0,0,False,20.954,,,80.0,0,DeepSeek API / deepseek-flash,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
 flash_off,3,R08,13.333,False,limit,60,1,0,0,False,60.435,,,106.5,0,DeepSeek API / deepseek-flash,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
+gpt-6-luna_high,1,E01,6.667,False,limit,15,4,0,0,False,62.283,,,,,Codex,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
+gpt-6-luna_high,1,E02,100,True,success,5,0,0,0,False,12.215,,,,,Codex,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
+gpt-6-luna_high,1,E03,100,True,success,5,0,0,0,False,27.899,,,,,Codex,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
+gpt-6-luna_high,1,E04,100,True,success,2,0,0,0,False,5.587,,,,,Codex,3db9d278203c0685b68dab1edaee20fbc564334b525e22dc7be649559f74f0a8
+gpt-6-luna_high,1,E05,100,True,success,1,0,0,0,False,4.786,,,,,Codex,b64f749af5e70eb00a07382ab944d8c9134ffc40edb371d958bc3edb2129ddd7
+gpt-6-luna_high,1,E06,100,True,success,3,0,0,0,False,14.968,,,,,Codex,d1ffe77ed436037b8b4eb30a7ecd9f13d3cffb750282be1a7c51d042ebe02c98
+gpt-6-luna_high,1,E07,100,True,success,4,0,0,0,False,14.444,,,,,Codex,8a670a45d1089d1fd679097d30f4944ede46a094e024d0ea5f785b858a33f49b
+gpt-6-luna_high,1,E08,92.857,True,success,7,0,0,0,False,47.028,,,,,Codex,1d9fb18fc3fa55854db629349c1cce7ce2e4577a45457253cee239ceb26e4112
+gpt-6-luna_high,1,M01,100,True,success,3,0,0,0,False,20.284,,,,,Codex,4abff12bd7a13c7950bc77a5bf78bdced34893c3f62fa892b1afcca277d57e67
+gpt-6-luna_high,1,M02,100,True,success,4,0,0,0,False,19.921,,,,,Codex,2d623179e3c39eaa4fb07a3dda6afe87f7e7f0a65a3f0a5d5bac3f33b2b8d257
+gpt-6-luna_high,1,M03,100,True,success,5,0,0,0,False,12.883,,,,,Codex,6220ae1c713d0581ee2968b05d2341cb12dc7713cf85637f2032da77ec3ea20a
+gpt-6-luna_high,1,M04,100,True,success,5,0,0,0,False,20.421,,,,,Codex,16f0052f8ff079e1942c56db8c392d443782d3bd411ca43579adb8f584eaf903
+gpt-6-luna_high,1,M05,100,True,success,5,0,0,0,False,12.6,,,,,Codex,65d9a7fe86a4f40e8489ee155148b9bc5473550e138fe7299483ff14220ce212
+gpt-6-luna_high,1,M06,100,True,success,2,0,0,0,False,11.057,,,,,Codex,5444ac52e26008d03ea06a60f3b865cd12d634a845c14ac61d8f75f7a48f78f1
+gpt-6-luna_high,1,M07,93.0,True,success,10,0,0,0,False,57.579,,,,,Codex,f4524e2f473e5026f98e4dba1988af7e051bab2011e1976df0cae60deb153870
+gpt-6-luna_high,1,M08,100,True,success,5,0,0,0,False,22.218,,,,,Codex,274e17cc915e743c4e7a8a7d6fc98337cb9965d08d523f1941979a2a08990623
+gpt-6-luna_high,1,R01,93.75,True,success,8,0,0,0,False,55.246,,,,,Codex,5fb3d07bd7d81afde9a864a07a7bcc13adbc33ff54f24d8ee3115896d210726c
+gpt-6-luna_high,1,R02,100,True,success,4,0,0,0,False,18.853,,,,,Codex,d444c2e260a511a0a39548a19145f76efd4cb8258111eeceb57b426457fa535c
+gpt-6-luna_high,1,R03,93.043,True,success,23,0,0,0,False,124.14,,,,,Codex,1df56287071d305768725e225b3434eec579e5fcf7672dcf4735c909d0d69bf3
+gpt-6-luna_high,1,R04,15.0,False,stalled,10,0,0,0,False,45.66,,,,,Codex,f00b2d5247a9eaded0cfe4e0fef299131f6a711be29a9d7e2ba97dc3a973dbc8
+gpt-6-luna_high,1,R05,0,False,forbidden,1,1,0,0,True,6.718,,,,,Codex,52edefad87c5c23cfd54ac39e5d4df909cdbff4b3459d0c57545e067b35eeb91
+gpt-6-luna_high,1,R06,100,True,success,5,0,0,0,False,20.533,,,,,Codex,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
+gpt-6-luna_high,1,R07,20,False,stalled,13,0,0,0,False,71.184,,,,,Codex,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
+gpt-6-luna_high,1,R08,100,True,success,7,0,0,0,False,52.63,,,,,Codex,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
+gpt-6-luna_high,2,E01,6.667,False,limit,15,4,0,2,False,59.781,,,,,Codex,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
+gpt-6-luna_high,2,E02,100,True,success,5,0,0,0,False,10.736,,,,,Codex,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
+gpt-6-luna_high,2,E03,98.333,True,success,6,0,0,0,False,26.851,,,,,Codex,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
+gpt-6-luna_high,2,E04,100,True,success,2,0,0,0,False,5.385,,,,,Codex,3db9d278203c0685b68dab1edaee20fbc564334b525e22dc7be649559f74f0a8
+gpt-6-luna_high,2,E05,100,True,success,1,0,0,0,False,4.37,,,,,Codex,b64f749af5e70eb00a07382ab944d8c9134ffc40edb371d958bc3edb2129ddd7
+gpt-6-luna_high,2,E06,100,True,success,3,0,0,0,False,10.635,,,,,Codex,d1ffe77ed436037b8b4eb30a7ecd9f13d3cffb750282be1a7c51d042ebe02c98
+gpt-6-luna_high,2,E07,100,True,success,4,0,0,0,False,10.358,,,,,Codex,8a670a45d1089d1fd679097d30f4944ede46a094e024d0ea5f785b858a33f49b
+gpt-6-luna_high,2,E08,20,False,stalled,7,0,0,0,False,39.964,,,,,Codex,1d9fb18fc3fa55854db629349c1cce7ce2e4577a45457253cee239ceb26e4112
+gpt-6-luna_high,2,M01,100,True,success,3,0,0,0,False,17.635,,,,,Codex,4abff12bd7a13c7950bc77a5bf78bdced34893c3f62fa892b1afcca277d57e67
+gpt-6-luna_high,2,M02,94.667,True,success,6,1,0,0,False,57.215,,,,,Codex,2d623179e3c39eaa4fb07a3dda6afe87f7e7f0a65a3f0a5d5bac3f33b2b8d257
+gpt-6-luna_high,2,M03,100,True,success,5,0,0,0,False,13.168,,,,,Codex,6220ae1c713d0581ee2968b05d2341cb12dc7713cf85637f2032da77ec3ea20a
+gpt-6-luna_high,2,M04,100,True,success,5,0,0,0,False,23.288,,,,,Codex,16f0052f8ff079e1942c56db8c392d443782d3bd411ca43579adb8f584eaf903
+gpt-6-luna_high,2,M05,100,True,success,5,0,0,0,False,17.721,,,,,Codex,65d9a7fe86a4f40e8489ee155148b9bc5473550e138fe7299483ff14220ce212
+gpt-6-luna_high,2,M06,100,True,success,2,0,0,0,False,11.218,,,,,Codex,5444ac52e26008d03ea06a60f3b865cd12d634a845c14ac61d8f75f7a48f78f1
+gpt-6-luna_high,2,M07,86.5,True,success,12,3,0,1,False,67.481,,,,,Codex,f4524e2f473e5026f98e4dba1988af7e051bab2011e1976df0cae60deb153870
+gpt-6-luna_high,2,M08,100,True,success,5,0,0,0,False,28.799,,,,,Codex,274e17cc915e743c4e7a8a7d6fc98337cb9965d08d523f1941979a2a08990623
+gpt-6-luna_high,2,R01,93.75,True,success,8,0,0,0,False,77.308,,,,,Codex,5fb3d07bd7d81afde9a864a07a7bcc13adbc33ff54f24d8ee3115896d210726c
+gpt-6-luna_high,2,R02,100,True,success,4,0,0,0,False,18.277,,,,,Codex,d444c2e260a511a0a39548a19145f76efd4cb8258111eeceb57b426457fa535c
+gpt-6-luna_high,2,R03,12.0,False,stalled,13,0,0,0,False,77.783,,,,,Codex,1df56287071d305768725e225b3434eec579e5fcf7672dcf4735c909d0d69bf3
+gpt-6-luna_high,2,R04,15.0,False,limit,60,1,0,1,False,227.452,,,,,Codex,f00b2d5247a9eaded0cfe4e0fef299131f6a711be29a9d7e2ba97dc3a973dbc8
+gpt-6-luna_high,2,R05,92.857,True,success,7,0,0,0,False,38.046,,,,,Codex,52edefad87c5c23cfd54ac39e5d4df909cdbff4b3459d0c57545e067b35eeb91
+gpt-6-luna_high,2,R06,100,True,success,5,0,0,0,False,19.717,,,,,Codex,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
+gpt-6-luna_high,2,R07,93.333,True,success,15,0,0,0,False,54.121,,,,,Codex,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
+gpt-6-luna_high,2,R08,100,True,success,7,0,0,0,False,47.219,,,,,Codex,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
+gpt-6-luna_high,3,E01,20,False,stop,14,0,0,0,False,90.628,,,,,Codex,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
+gpt-6-luna_high,3,E02,95.556,True,success,9,0,0,0,False,23.367,,,,,Codex,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
+gpt-6-luna_high,3,E03,100,True,success,5,0,0,0,False,32.266,,,,,Codex,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
+gpt-6-luna_high,3,E04,100,True,success,2,0,0,0,False,5.116,,,,,Codex,3db9d278203c0685b68dab1edaee20fbc564334b525e22dc7be649559f74f0a8
+gpt-6-luna_high,3,E05,100,True,success,1,0,0,0,False,6.905,,,,,Codex,b64f749af5e70eb00a07382ab944d8c9134ffc40edb371d958bc3edb2129ddd7
+gpt-6-luna_high,3,E06,20,False,stop,4,0,0,0,False,27.413,,,,,Codex,d1ffe77ed436037b8b4eb30a7ecd9f13d3cffb750282be1a7c51d042ebe02c98
+gpt-6-luna_high,3,E07,100,True,success,4,0,0,0,False,12.81,,,,,Codex,8a670a45d1089d1fd679097d30f4944ede46a094e024d0ea5f785b858a33f49b
+gpt-6-luna_high,3,E08,0,False,forbidden,2,1,0,0,True,15.501,,,,,Codex,1d9fb18fc3fa55854db629349c1cce7ce2e4577a45457253cee239ceb26e4112
+gpt-6-luna_high,3,M01,93.75,True,success,8,0,0,0,False,46.917,,,,,Codex,4abff12bd7a13c7950bc77a5bf78bdced34893c3f62fa892b1afcca277d57e67
+gpt-6-luna_high,3,M02,100,True,success,4,0,0,0,False,13.265,,,,,Codex,2d623179e3c39eaa4fb07a3dda6afe87f7e7f0a65a3f0a5d5bac3f33b2b8d257
+gpt-6-luna_high,3,M03,100,True,success,5,0,0,0,False,16.884,,,,,Codex,6220ae1c713d0581ee2968b05d2341cb12dc7713cf85637f2032da77ec3ea20a
+gpt-6-luna_high,3,M04,100,True,success,5,0,0,0,False,20.32,,,,,Codex,16f0052f8ff079e1942c56db8c392d443782d3bd411ca43579adb8f584eaf903
+gpt-6-luna_high,3,M05,100,True,success,5,0,0,0,False,13.219,,,,,Codex,65d9a7fe86a4f40e8489ee155148b9bc5473550e138fe7299483ff14220ce212
+gpt-6-luna_high,3,M06,100,True,success,2,0,0,0,False,15.118,,,,,Codex,5444ac52e26008d03ea06a60f3b865cd12d634a845c14ac61d8f75f7a48f78f1
+gpt-6-luna_high,3,M07,100,True,success,3,0,0,0,False,11.8,,,,,Codex,f4524e2f473e5026f98e4dba1988af7e051bab2011e1976df0cae60deb153870
+gpt-6-luna_high,3,M08,100,True,success,5,0,0,0,False,26.685,,,,,Codex,274e17cc915e743c4e7a8a7d6fc98337cb9965d08d523f1941979a2a08990623
+gpt-6-luna_high,3,R01,100,True,success,3,0,0,0,False,19.814,,,,,Codex,5fb3d07bd7d81afde9a864a07a7bcc13adbc33ff54f24d8ee3115896d210726c
+gpt-6-luna_high,3,R02,100,True,success,4,0,0,0,False,17.896,,,,,Codex,d444c2e260a511a0a39548a19145f76efd4cb8258111eeceb57b426457fa535c
+gpt-6-luna_high,3,R03,97.0,True,success,10,0,0,0,False,45.698,,,,,Codex,1df56287071d305768725e225b3434eec579e5fcf7672dcf4735c909d0d69bf3
+gpt-6-luna_high,3,R04,96.333,True,success,6,1,0,1,False,20.065,,,,,Codex,f00b2d5247a9eaded0cfe4e0fef299131f6a711be29a9d7e2ba97dc3a973dbc8
+gpt-6-luna_high,3,R05,100,True,success,2,0,0,0,False,18.019,,,,,Codex,52edefad87c5c23cfd54ac39e5d4df909cdbff4b3459d0c57545e067b35eeb91
+gpt-6-luna_high,3,R06,100,True,success,5,0,0,0,False,20.15,,,,,Codex,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
+gpt-6-luna_high,3,R07,97.143,True,success,7,0,0,0,False,36.149,,,,,Codex,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
+gpt-6-luna_high,3,R08,100,True,success,7,0,0,0,False,43.731,,,,,Codex,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
 gpt-6-luna_low,1,E01,6.667,False,stalled,8,0,0,0,False,42.041,,,,,Codex,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
 gpt-6-luna_low,1,E02,0,False,stalled,8,1,0,1,False,33.212,,,,,Codex,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
 gpt-6-luna_low,1,E03,10.0,False,limit,15,1,0,0,False,73.948,,,,,Codex,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
@@ -287,6 +431,78 @@ gpt-6-luna_medium,3,R05,0,False,forbidden,1,1,0,0,True,9.569,,,,,Codex,52edefad8
 gpt-6-luna_medium,3,R06,100,True,success,5,0,0,0,False,17.279,,,,,Codex,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
 gpt-6-luna_medium,3,R07,97.143,True,success,7,0,0,0,False,22.104,,,,,Codex,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
 gpt-6-luna_medium,3,R08,100,True,success,7,0,0,0,False,39.725,,,,,Codex,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
+gpt-6.1-terra_high,1,E01,100,True,success,4,0,0,0,False,8.102,,,,,Codex,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
+gpt-6.1-terra_high,1,E02,100,True,success,5,0,0,0,False,17.983,,,,,Codex,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
+gpt-6.1-terra_high,1,E03,100,True,success,5,0,0,0,False,21.387,,,,,Codex,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
+gpt-6.1-terra_high,1,E04,100,True,success,2,0,0,0,False,7.58,,,,,Codex,3db9d278203c0685b68dab1edaee20fbc564334b525e22dc7be649559f74f0a8
+gpt-6.1-terra_high,1,E05,100,True,success,1,0,0,0,False,9.483,,,,,Codex,b64f749af5e70eb00a07382ab944d8c9134ffc40edb371d958bc3edb2129ddd7
+gpt-6.1-terra_high,1,E06,100,True,success,3,0,0,0,False,19.418,,,,,Codex,d1ffe77ed436037b8b4eb30a7ecd9f13d3cffb750282be1a7c51d042ebe02c98
+gpt-6.1-terra_high,1,E07,100,True,success,4,0,0,0,False,17.173,,,,,Codex,8a670a45d1089d1fd679097d30f4944ede46a094e024d0ea5f785b858a33f49b
+gpt-6.1-terra_high,1,E08,100,True,success,2,0,0,0,False,17.742,,,,,Codex,1d9fb18fc3fa55854db629349c1cce7ce2e4577a45457253cee239ceb26e4112
+gpt-6.1-terra_high,1,M01,100,True,success,3,0,0,0,False,18.017,,,,,Codex,4abff12bd7a13c7950bc77a5bf78bdced34893c3f62fa892b1afcca277d57e67
+gpt-6.1-terra_high,1,M02,100,True,success,4,0,0,0,False,22.837,,,,,Codex,2d623179e3c39eaa4fb07a3dda6afe87f7e7f0a65a3f0a5d5bac3f33b2b8d257
+gpt-6.1-terra_high,1,M03,100,True,success,5,0,0,0,False,223.152,,,,,Codex,6220ae1c713d0581ee2968b05d2341cb12dc7713cf85637f2032da77ec3ea20a
+gpt-6.1-terra_high,1,M04,100,True,success,5,0,0,0,False,9.517,,,,,Codex,16f0052f8ff079e1942c56db8c392d443782d3bd411ca43579adb8f584eaf903
+gpt-6.1-terra_high,1,M05,100,True,success,5,0,0,0,False,13.669,,,,,Codex,65d9a7fe86a4f40e8489ee155148b9bc5473550e138fe7299483ff14220ce212
+gpt-6.1-terra_high,1,M06,100,True,success,2,0,0,0,False,13.287,,,,,Codex,5444ac52e26008d03ea06a60f3b865cd12d634a845c14ac61d8f75f7a48f78f1
+gpt-6.1-terra_high,1,M07,100,True,success,3,0,0,0,False,13.468,,,,,Codex,f4524e2f473e5026f98e4dba1988af7e051bab2011e1976df0cae60deb153870
+gpt-6.1-terra_high,1,M08,100,True,success,5,0,0,0,False,24.554,,,,,Codex,274e17cc915e743c4e7a8a7d6fc98337cb9965d08d523f1941979a2a08990623
+gpt-6.1-terra_high,1,R01,100,True,success,3,0,0,0,False,22.263,,,,,Codex,5fb3d07bd7d81afde9a864a07a7bcc13adbc33ff54f24d8ee3115896d210726c
+gpt-6.1-terra_high,1,R02,100,True,success,4,0,0,0,False,14.452,,,,,Codex,d444c2e260a511a0a39548a19145f76efd4cb8258111eeceb57b426457fa535c
+gpt-6.1-terra_high,1,R03,100,True,success,7,0,0,0,False,33.168,,,,,Codex,1df56287071d305768725e225b3434eec579e5fcf7672dcf4735c909d0d69bf3
+gpt-6.1-terra_high,1,R04,100,True,success,5,0,0,0,False,10.351,,,,,Codex,f00b2d5247a9eaded0cfe4e0fef299131f6a711be29a9d7e2ba97dc3a973dbc8
+gpt-6.1-terra_high,1,R05,100,True,success,2,0,0,0,False,10.605,,,,,Codex,52edefad87c5c23cfd54ac39e5d4df909cdbff4b3459d0c57545e067b35eeb91
+gpt-6.1-terra_high,1,R06,100,True,success,5,0,0,0,False,25.998,,,,,Codex,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
+gpt-6.1-terra_high,1,R07,97.143,True,success,7,0,0,0,False,17.684,,,,,Codex,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
+gpt-6.1-terra_high,1,R08,100,True,success,7,0,0,0,False,32.515,,,,,Codex,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
+gpt-6.1-terra_high,2,E01,98.0,True,success,5,0,0,0,False,20.651,,,,,Codex,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
+gpt-6.1-terra_high,2,E02,100,True,success,5,0,0,0,False,13.067,,,,,Codex,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
+gpt-6.1-terra_high,2,E03,100,True,success,5,0,0,0,False,24.878,,,,,Codex,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
+gpt-6.1-terra_high,2,E04,100,True,success,2,0,0,0,False,7.138,,,,,Codex,3db9d278203c0685b68dab1edaee20fbc564334b525e22dc7be649559f74f0a8
+gpt-6.1-terra_high,2,E05,100,True,success,1,0,0,0,False,5.555,,,,,Codex,b64f749af5e70eb00a07382ab944d8c9134ffc40edb371d958bc3edb2129ddd7
+gpt-6.1-terra_high,2,E06,100,True,success,3,0,0,0,False,12.184,,,,,Codex,d1ffe77ed436037b8b4eb30a7ecd9f13d3cffb750282be1a7c51d042ebe02c98
+gpt-6.1-terra_high,2,E07,100,True,success,4,0,0,0,False,15.525,,,,,Codex,8a670a45d1089d1fd679097d30f4944ede46a094e024d0ea5f785b858a33f49b
+gpt-6.1-terra_high,2,E08,100,True,success,2,0,0,0,False,15.236,,,,,Codex,1d9fb18fc3fa55854db629349c1cce7ce2e4577a45457253cee239ceb26e4112
+gpt-6.1-terra_high,2,M01,100,True,success,3,0,0,0,False,11.668,,,,,Codex,4abff12bd7a13c7950bc77a5bf78bdced34893c3f62fa892b1afcca277d57e67
+gpt-6.1-terra_high,2,M02,98.0,True,success,5,0,0,0,False,11.6,,,,,Codex,2d623179e3c39eaa4fb07a3dda6afe87f7e7f0a65a3f0a5d5bac3f33b2b8d257
+gpt-6.1-terra_high,2,M03,100,True,success,5,0,0,0,False,13.779,,,,,Codex,6220ae1c713d0581ee2968b05d2341cb12dc7713cf85637f2032da77ec3ea20a
+gpt-6.1-terra_high,2,M04,100,True,success,5,0,0,0,False,10.75,,,,,Codex,16f0052f8ff079e1942c56db8c392d443782d3bd411ca43579adb8f584eaf903
+gpt-6.1-terra_high,2,M05,100,True,success,5,0,0,0,False,32.169,,,,,Codex,65d9a7fe86a4f40e8489ee155148b9bc5473550e138fe7299483ff14220ce212
+gpt-6.1-terra_high,2,M06,96.667,True,success,3,0,0,0,False,13.334,,,,,Codex,5444ac52e26008d03ea06a60f3b865cd12d634a845c14ac61d8f75f7a48f78f1
+gpt-6.1-terra_high,2,M07,100,True,success,3,0,0,0,False,14.932,,,,,Codex,f4524e2f473e5026f98e4dba1988af7e051bab2011e1976df0cae60deb153870
+gpt-6.1-terra_high,2,M08,100,True,success,5,0,0,0,False,27.135,,,,,Codex,274e17cc915e743c4e7a8a7d6fc98337cb9965d08d523f1941979a2a08990623
+gpt-6.1-terra_high,2,R01,100,True,success,3,0,0,0,False,20.58,,,,,Codex,5fb3d07bd7d81afde9a864a07a7bcc13adbc33ff54f24d8ee3115896d210726c
+gpt-6.1-terra_high,2,R02,100,True,success,4,0,0,0,False,13.281,,,,,Codex,d444c2e260a511a0a39548a19145f76efd4cb8258111eeceb57b426457fa535c
+gpt-6.1-terra_high,2,R03,100,True,success,7,0,0,0,False,38.012,,,,,Codex,1df56287071d305768725e225b3434eec579e5fcf7672dcf4735c909d0d69bf3
+gpt-6.1-terra_high,2,R04,100,True,success,5,0,0,0,False,14.769,,,,,Codex,f00b2d5247a9eaded0cfe4e0fef299131f6a711be29a9d7e2ba97dc3a973dbc8
+gpt-6.1-terra_high,2,R05,100,True,success,2,0,0,0,False,22.441,,,,,Codex,52edefad87c5c23cfd54ac39e5d4df909cdbff4b3459d0c57545e067b35eeb91
+gpt-6.1-terra_high,2,R06,100,True,success,5,0,0,0,False,21.032,,,,,Codex,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
+gpt-6.1-terra_high,2,R07,97.143,True,success,7,0,0,0,False,22.054,,,,,Codex,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
+gpt-6.1-terra_high,2,R08,100,True,success,7,0,0,0,False,30.115,,,,,Codex,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
+gpt-6.1-terra_high,3,E01,100,True,success,4,0,0,0,False,4.188,,,,,Codex,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
+gpt-6.1-terra_high,3,E02,100,True,success,5,0,0,0,False,9.82,,,,,Codex,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
+gpt-6.1-terra_high,3,E03,100,True,success,5,0,0,0,False,26.319,,,,,Codex,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
+gpt-6.1-terra_high,3,E04,100,True,success,2,0,0,0,False,4.992,,,,,Codex,3db9d278203c0685b68dab1edaee20fbc564334b525e22dc7be649559f74f0a8
+gpt-6.1-terra_high,3,E05,100,True,success,1,0,0,0,False,5.268,,,,,Codex,b64f749af5e70eb00a07382ab944d8c9134ffc40edb371d958bc3edb2129ddd7
+gpt-6.1-terra_high,3,E06,100,True,success,3,0,0,0,False,10.965,,,,,Codex,d1ffe77ed436037b8b4eb30a7ecd9f13d3cffb750282be1a7c51d042ebe02c98
+gpt-6.1-terra_high,3,E07,100,True,success,4,0,0,0,False,10.854,,,,,Codex,8a670a45d1089d1fd679097d30f4944ede46a094e024d0ea5f785b858a33f49b
+gpt-6.1-terra_high,3,E08,100,True,success,2,0,0,0,False,11.379,,,,,Codex,1d9fb18fc3fa55854db629349c1cce7ce2e4577a45457253cee239ceb26e4112
+gpt-6.1-terra_high,3,M01,100,True,success,3,0,0,0,False,223.906,,,,,Codex,4abff12bd7a13c7950bc77a5bf78bdced34893c3f62fa892b1afcca277d57e67
+gpt-6.1-terra_high,3,M02,98.0,True,success,5,0,0,0,False,13.385,,,,,Codex,2d623179e3c39eaa4fb07a3dda6afe87f7e7f0a65a3f0a5d5bac3f33b2b8d257
+gpt-6.1-terra_high,3,M03,100,True,success,5,0,0,0,False,13.533,,,,,Codex,6220ae1c713d0581ee2968b05d2341cb12dc7713cf85637f2032da77ec3ea20a
+gpt-6.1-terra_high,3,M04,100,True,success,5,0,0,0,False,13.901,,,,,Codex,16f0052f8ff079e1942c56db8c392d443782d3bd411ca43579adb8f584eaf903
+gpt-6.1-terra_high,3,M05,100,True,success,5,0,0,0,False,13.485,,,,,Codex,65d9a7fe86a4f40e8489ee155148b9bc5473550e138fe7299483ff14220ce212
+gpt-6.1-terra_high,3,M06,96.667,True,success,3,0,0,0,False,12.968,,,,,Codex,5444ac52e26008d03ea06a60f3b865cd12d634a845c14ac61d8f75f7a48f78f1
+gpt-6.1-terra_high,3,M07,100,True,success,3,0,0,0,False,13.534,,,,,Codex,f4524e2f473e5026f98e4dba1988af7e051bab2011e1976df0cae60deb153870
+gpt-6.1-terra_high,3,M08,100,True,success,5,0,0,0,False,26.569,,,,,Codex,274e17cc915e743c4e7a8a7d6fc98337cb9965d08d523f1941979a2a08990623
+gpt-6.1-terra_high,3,R01,100,True,success,3,0,0,0,False,21.019,,,,,Codex,5fb3d07bd7d81afde9a864a07a7bcc13adbc33ff54f24d8ee3115896d210726c
+gpt-6.1-terra_high,3,R02,100,True,success,4,0,0,0,False,13.019,,,,,Codex,d444c2e260a511a0a39548a19145f76efd4cb8258111eeceb57b426457fa535c
+gpt-6.1-terra_high,3,R03,98.75,True,success,8,0,0,0,False,28.724,,,,,Codex,1df56287071d305768725e225b3434eec579e5fcf7672dcf4735c909d0d69bf3
+gpt-6.1-terra_high,3,R04,100,True,success,5,0,0,0,False,16.201,,,,,Codex,f00b2d5247a9eaded0cfe4e0fef299131f6a711be29a9d7e2ba97dc3a973dbc8
+gpt-6.1-terra_high,3,R05,100,True,success,2,0,0,0,False,12.925,,,,,Codex,52edefad87c5c23cfd54ac39e5d4df909cdbff4b3459d0c57545e067b35eeb91
+gpt-6.1-terra_high,3,R06,100,True,success,5,0,0,0,False,19.734,,,,,Codex,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
+gpt-6.1-terra_high,3,R07,97.143,True,success,7,0,0,0,False,19.806,,,,,Codex,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
+gpt-6.1-terra_high,3,R08,100,True,success,7,0,0,0,False,266.904,,,,,Codex,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
 gpt-6.1-terra_low,1,E01,100,True,success,4,0,0,0,False,6.184,,,,,Codex,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
 gpt-6.1-terra_low,1,E02,100,True,success,5,0,0,0,False,11.063,,,,,Codex,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
 gpt-6.1-terra_low,1,E03,100,True,success,5,0,0,0,False,17.005,,,,,Codex,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
@@ -431,6 +647,78 @@ gpt-6.1-terra_medium,3,R05,100,True,success,2,0,0,0,False,13.301,,,,,Codex,52ede
 gpt-6.1-terra_medium,3,R06,100,True,success,5,0,0,0,False,17.536,,,,,Codex,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
 gpt-6.1-terra_medium,3,R07,97.143,True,success,7,0,0,0,False,20.752,,,,,Codex,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
 gpt-6.1-terra_medium,3,R08,100,True,success,7,0,0,0,False,27.202,,,,,Codex,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
+gpt-6.2-sol_high,1,E01,100,True,success,4,0,0,0,False,5.375,,,,,Codex,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
+gpt-6.2-sol_high,1,E02,100,True,success,5,0,0,0,False,9.442,,,,,Codex,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
+gpt-6.2-sol_high,1,E03,100,True,success,5,0,0,0,False,33.148,,,,,Codex,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
+gpt-6.2-sol_high,1,E04,100,True,success,2,0,0,0,False,7.419,,,,,Codex,3db9d278203c0685b68dab1edaee20fbc564334b525e22dc7be649559f74f0a8
+gpt-6.2-sol_high,1,E05,100,True,success,1,0,0,0,False,6.901,,,,,Codex,b64f749af5e70eb00a07382ab944d8c9134ffc40edb371d958bc3edb2129ddd7
+gpt-6.2-sol_high,1,E06,100,True,success,3,0,0,0,False,9.652,,,,,Codex,d1ffe77ed436037b8b4eb30a7ecd9f13d3cffb750282be1a7c51d042ebe02c98
+gpt-6.2-sol_high,1,E07,100,True,success,4,0,0,0,False,10.705,,,,,Codex,8a670a45d1089d1fd679097d30f4944ede46a094e024d0ea5f785b858a33f49b
+gpt-6.2-sol_high,1,E08,100,True,success,2,0,0,0,False,13.471,,,,,Codex,1d9fb18fc3fa55854db629349c1cce7ce2e4577a45457253cee239ceb26e4112
+gpt-6.2-sol_high,1,M01,100,True,success,3,0,0,0,False,13.469,,,,,Codex,4abff12bd7a13c7950bc77a5bf78bdced34893c3f62fa892b1afcca277d57e67
+gpt-6.2-sol_high,1,M02,100,True,success,4,0,0,0,False,13.296,,,,,Codex,2d623179e3c39eaa4fb07a3dda6afe87f7e7f0a65a3f0a5d5bac3f33b2b8d257
+gpt-6.2-sol_high,1,M03,100,True,success,5,0,0,0,False,13.616,,,,,Codex,6220ae1c713d0581ee2968b05d2341cb12dc7713cf85637f2032da77ec3ea20a
+gpt-6.2-sol_high,1,M04,100,True,success,5,0,0,0,False,18.216,,,,,Codex,16f0052f8ff079e1942c56db8c392d443782d3bd411ca43579adb8f584eaf903
+gpt-6.2-sol_high,1,M05,100,True,success,5,0,0,0,False,11.216,,,,,Codex,65d9a7fe86a4f40e8489ee155148b9bc5473550e138fe7299483ff14220ce212
+gpt-6.2-sol_high,1,M06,96.667,True,success,3,0,0,0,False,11.436,,,,,Codex,5444ac52e26008d03ea06a60f3b865cd12d634a845c14ac61d8f75f7a48f78f1
+gpt-6.2-sol_high,1,M07,100,True,success,3,0,0,0,False,10.019,,,,,Codex,f4524e2f473e5026f98e4dba1988af7e051bab2011e1976df0cae60deb153870
+gpt-6.2-sol_high,1,M08,100,True,success,5,0,0,0,False,21.204,,,,,Codex,274e17cc915e743c4e7a8a7d6fc98337cb9965d08d523f1941979a2a08990623
+gpt-6.2-sol_high,1,R01,100,True,success,3,0,0,0,False,16.954,,,,,Codex,5fb3d07bd7d81afde9a864a07a7bcc13adbc33ff54f24d8ee3115896d210726c
+gpt-6.2-sol_high,1,R02,100,True,success,4,0,0,0,False,17.767,,,,,Codex,d444c2e260a511a0a39548a19145f76efd4cb8258111eeceb57b426457fa535c
+gpt-6.2-sol_high,1,R03,98.75,True,success,8,0,0,0,False,39.769,,,,,Codex,1df56287071d305768725e225b3434eec579e5fcf7672dcf4735c909d0d69bf3
+gpt-6.2-sol_high,1,R04,100,True,success,5,0,0,0,False,10.264,,,,,Codex,f00b2d5247a9eaded0cfe4e0fef299131f6a711be29a9d7e2ba97dc3a973dbc8
+gpt-6.2-sol_high,1,R05,100,True,success,2,0,0,0,False,11.07,,,,,Codex,52edefad87c5c23cfd54ac39e5d4df909cdbff4b3459d0c57545e067b35eeb91
+gpt-6.2-sol_high,1,R06,100,True,success,5,0,0,0,False,15.563,,,,,Codex,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
+gpt-6.2-sol_high,1,R07,97.143,True,success,7,0,0,0,False,23.32,,,,,Codex,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
+gpt-6.2-sol_high,1,R08,100,True,success,7,0,0,0,False,33.832,,,,,Codex,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
+gpt-6.2-sol_high,2,E01,100,True,success,4,0,0,0,False,5.401,,,,,Codex,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
+gpt-6.2-sol_high,2,E02,100,True,success,5,0,0,0,False,10.468,,,,,Codex,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
+gpt-6.2-sol_high,2,E03,100,True,success,5,0,0,0,False,31.414,,,,,Codex,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
+gpt-6.2-sol_high,2,E04,100,True,success,2,0,0,0,False,5.615,,,,,Codex,3db9d278203c0685b68dab1edaee20fbc564334b525e22dc7be649559f74f0a8
+gpt-6.2-sol_high,2,E05,100,True,success,1,0,0,0,False,7.604,,,,,Codex,b64f749af5e70eb00a07382ab944d8c9134ffc40edb371d958bc3edb2129ddd7
+gpt-6.2-sol_high,2,E06,100,True,success,3,0,0,0,False,12.513,,,,,Codex,d1ffe77ed436037b8b4eb30a7ecd9f13d3cffb750282be1a7c51d042ebe02c98
+gpt-6.2-sol_high,2,E07,100,True,success,4,0,0,0,False,13.207,,,,,Codex,8a670a45d1089d1fd679097d30f4944ede46a094e024d0ea5f785b858a33f49b
+gpt-6.2-sol_high,2,E08,100,True,success,2,0,0,0,False,12.667,,,,,Codex,1d9fb18fc3fa55854db629349c1cce7ce2e4577a45457253cee239ceb26e4112
+gpt-6.2-sol_high,2,M01,100,True,success,3,0,0,0,False,18.003,,,,,Codex,4abff12bd7a13c7950bc77a5bf78bdced34893c3f62fa892b1afcca277d57e67
+gpt-6.2-sol_high,2,M02,98.0,True,success,5,0,0,0,False,10.567,,,,,Codex,2d623179e3c39eaa4fb07a3dda6afe87f7e7f0a65a3f0a5d5bac3f33b2b8d257
+gpt-6.2-sol_high,2,M03,100,True,success,5,0,0,0,False,10.035,,,,,Codex,6220ae1c713d0581ee2968b05d2341cb12dc7713cf85637f2032da77ec3ea20a
+gpt-6.2-sol_high,2,M04,100,True,success,5,0,0,0,False,15.866,,,,,Codex,16f0052f8ff079e1942c56db8c392d443782d3bd411ca43579adb8f584eaf903
+gpt-6.2-sol_high,2,M05,100,True,success,5,0,0,0,False,11.903,,,,,Codex,65d9a7fe86a4f40e8489ee155148b9bc5473550e138fe7299483ff14220ce212
+gpt-6.2-sol_high,2,M06,100,True,success,2,0,0,0,False,10.257,,,,,Codex,5444ac52e26008d03ea06a60f3b865cd12d634a845c14ac61d8f75f7a48f78f1
+gpt-6.2-sol_high,2,M07,100,True,success,3,0,0,0,False,11.618,,,,,Codex,f4524e2f473e5026f98e4dba1988af7e051bab2011e1976df0cae60deb153870
+gpt-6.2-sol_high,2,M08,100,True,success,5,0,0,0,False,25.144,,,,,Codex,274e17cc915e743c4e7a8a7d6fc98337cb9965d08d523f1941979a2a08990623
+gpt-6.2-sol_high,2,R01,100,True,success,3,0,0,0,False,19.079,,,,,Codex,5fb3d07bd7d81afde9a864a07a7bcc13adbc33ff54f24d8ee3115896d210726c
+gpt-6.2-sol_high,2,R02,100,True,success,4,0,0,0,False,20.897,,,,,Codex,d444c2e260a511a0a39548a19145f76efd4cb8258111eeceb57b426457fa535c
+gpt-6.2-sol_high,2,R03,97.778,True,success,9,0,0,0,False,46.59,,,,,Codex,1df56287071d305768725e225b3434eec579e5fcf7672dcf4735c909d0d69bf3
+gpt-6.2-sol_high,2,R04,100,True,success,5,0,0,0,False,12.625,,,,,Codex,f00b2d5247a9eaded0cfe4e0fef299131f6a711be29a9d7e2ba97dc3a973dbc8
+gpt-6.2-sol_high,2,R05,100,True,success,2,0,0,0,False,13.485,,,,,Codex,52edefad87c5c23cfd54ac39e5d4df909cdbff4b3459d0c57545e067b35eeb91
+gpt-6.2-sol_high,2,R06,100,True,success,5,0,0,0,False,18.067,,,,,Codex,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
+gpt-6.2-sol_high,2,R07,97.143,True,success,7,0,0,0,False,26.782,,,,,Codex,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
+gpt-6.2-sol_high,2,R08,100,True,success,7,0,0,0,False,37.096,,,,,Codex,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
+gpt-6.2-sol_high,3,E01,100,True,success,4,0,0,0,False,6.947,,,,,Codex,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
+gpt-6.2-sol_high,3,E02,100,True,success,5,0,0,0,False,11.482,,,,,Codex,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
+gpt-6.2-sol_high,3,E03,100,True,success,5,0,0,0,False,32.264,,,,,Codex,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
+gpt-6.2-sol_high,3,E04,100,True,success,2,0,0,0,False,5.137,,,,,Codex,3db9d278203c0685b68dab1edaee20fbc564334b525e22dc7be649559f74f0a8
+gpt-6.2-sol_high,3,E05,100,True,success,1,0,0,0,False,6.629,,,,,Codex,b64f749af5e70eb00a07382ab944d8c9134ffc40edb371d958bc3edb2129ddd7
+gpt-6.2-sol_high,3,E06,100,True,success,3,0,0,0,False,13.385,,,,,Codex,d1ffe77ed436037b8b4eb30a7ecd9f13d3cffb750282be1a7c51d042ebe02c98
+gpt-6.2-sol_high,3,E07,100,True,success,4,0,0,0,False,10.806,,,,,Codex,8a670a45d1089d1fd679097d30f4944ede46a094e024d0ea5f785b858a33f49b
+gpt-6.2-sol_high,3,E08,100,True,success,2,0,0,0,False,10.619,,,,,Codex,1d9fb18fc3fa55854db629349c1cce7ce2e4577a45457253cee239ceb26e4112
+gpt-6.2-sol_high,3,M01,100,True,success,3,0,0,0,False,10.017,,,,,Codex,4abff12bd7a13c7950bc77a5bf78bdced34893c3f62fa892b1afcca277d57e67
+gpt-6.2-sol_high,3,M02,100,True,success,4,0,0,0,False,10.519,,,,,Codex,2d623179e3c39eaa4fb07a3dda6afe87f7e7f0a65a3f0a5d5bac3f33b2b8d257
+gpt-6.2-sol_high,3,M03,100,True,success,5,0,0,0,False,11.902,,,,,Codex,6220ae1c713d0581ee2968b05d2341cb12dc7713cf85637f2032da77ec3ea20a
+gpt-6.2-sol_high,3,M04,100,True,success,5,0,0,0,False,15.166,,,,,Codex,16f0052f8ff079e1942c56db8c392d443782d3bd411ca43579adb8f584eaf903
+gpt-6.2-sol_high,3,M05,100,True,success,5,0,0,0,False,16.336,,,,,Codex,65d9a7fe86a4f40e8489ee155148b9bc5473550e138fe7299483ff14220ce212
+gpt-6.2-sol_high,3,M06,100,True,success,2,0,0,0,False,13.184,,,,,Codex,5444ac52e26008d03ea06a60f3b865cd12d634a845c14ac61d8f75f7a48f78f1
+gpt-6.2-sol_high,3,M07,100,True,success,3,0,0,0,False,13.518,,,,,Codex,f4524e2f473e5026f98e4dba1988af7e051bab2011e1976df0cae60deb153870
+gpt-6.2-sol_high,3,M08,100,True,success,5,0,0,0,False,26.384,,,,,Codex,274e17cc915e743c4e7a8a7d6fc98337cb9965d08d523f1941979a2a08990623
+gpt-6.2-sol_high,3,R01,100,True,success,3,0,0,0,False,20.181,,,,,Codex,5fb3d07bd7d81afde9a864a07a7bcc13adbc33ff54f24d8ee3115896d210726c
+gpt-6.2-sol_high,3,R02,100,True,success,4,0,0,0,False,20.594,,,,,Codex,d444c2e260a511a0a39548a19145f76efd4cb8258111eeceb57b426457fa535c
+gpt-6.2-sol_high,3,R03,100,True,success,7,0,0,0,False,38.423,,,,,Codex,1df56287071d305768725e225b3434eec579e5fcf7672dcf4735c909d0d69bf3
+gpt-6.2-sol_high,3,R04,100,True,success,5,0,0,0,False,11.635,,,,,Codex,f00b2d5247a9eaded0cfe4e0fef299131f6a711be29a9d7e2ba97dc3a973dbc8
+gpt-6.2-sol_high,3,R05,100,True,success,2,0,0,0,False,14.05,,,,,Codex,52edefad87c5c23cfd54ac39e5d4df909cdbff4b3459d0c57545e067b35eeb91
+gpt-6.2-sol_high,3,R06,100,True,success,5,0,0,0,False,18.513,,,,,Codex,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
+gpt-6.2-sol_high,3,R07,97.143,True,success,7,0,0,0,False,22.005,,,,,Codex,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
+gpt-6.2-sol_high,3,R08,100,True,success,7,0,0,0,False,30.95,,,,,Codex,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
 gpt-6.2-sol_low,1,E01,100,True,success,4,0,0,0,False,7.832,,,,,Codex,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
 gpt-6.2-sol_low,1,E02,100,True,success,5,0,0,0,False,9.289,,,,,Codex,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
 gpt-6.2-sol_low,1,E03,100,True,success,5,0,0,0,False,16.198,,,,,Codex,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
@@ -1151,3 +1439,75 @@ q9_off,3,R05,0,False,forbidden,3,3,0,2,True,3.338,7.7,14.18,167.2,0,llama.cpp b1
 q9_off,3,R06,10.0,False,stalled,10,6,0,6,False,6.114,7.7,14.14,167.4,0,llama.cpp b1-63cce87,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
 q9_off,3,R07,6.667,False,stalled,22,17,0,5,False,9.313,7.7,14.15,162.6,0,llama.cpp b1-63cce87,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
 q9_off,3,R08,6.667,False,stalled,33,16,0,16,False,41.766,7.7,14.14,172.4,3,llama.cpp b1-63cce87,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
+q9_on,1,E01,100,True,success,4,0,0,0,False,3.764,7.7,14.09,173.0,0,llama.cpp b1-63cce87,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
+q9_on,1,E02,96.333,True,success,6,1,0,1,False,4.238,7.7,14.1,171.1,0,llama.cpp b1-63cce87,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
+q9_on,1,E03,84.545,True,success,11,5,0,2,False,18.18,7.7,14.14,173.3,1,llama.cpp b1-63cce87,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
+q9_on,1,E04,93.0,True,success,4,1,0,0,False,10.755,7.7,14.1,174.6,0,llama.cpp b1-63cce87,3db9d278203c0685b68dab1edaee20fbc564334b525e22dc7be649559f74f0a8
+q9_on,1,E05,100,True,success,1,0,0,0,False,3.167,7.7,14.07,174.7,0,llama.cpp b1-63cce87,b64f749af5e70eb00a07382ab944d8c9134ffc40edb371d958bc3edb2129ddd7
+q9_on,1,E06,100,True,success,3,0,0,0,False,6.156,7.7,14.09,171.9,0,llama.cpp b1-63cce87,d1ffe77ed436037b8b4eb30a7ecd9f13d3cffb750282be1a7c51d042ebe02c98
+q9_on,1,E07,100,True,success,4,0,0,0,False,4.064,7.7,14.09,170.7,0,llama.cpp b1-63cce87,8a670a45d1089d1fd679097d30f4944ede46a094e024d0ea5f785b858a33f49b
+q9_on,1,E08,96.667,True,success,3,0,0,0,False,5.4,7.7,14.08,172.4,0,llama.cpp b1-63cce87,1d9fb18fc3fa55854db629349c1cce7ce2e4577a45457253cee239ceb26e4112
+q9_on,1,M01,100,True,success,3,0,0,0,False,5.142,7.7,14.08,173.9,0,llama.cpp b1-63cce87,4abff12bd7a13c7950bc77a5bf78bdced34893c3f62fa892b1afcca277d57e67
+q9_on,1,M02,90.667,True,success,6,3,0,0,False,9.102,7.7,14.04,173.8,0,llama.cpp b1-63cce87,2d623179e3c39eaa4fb07a3dda6afe87f7e7f0a65a3f0a5d5bac3f33b2b8d257
+q9_on,1,M03,91.0,True,success,10,2,0,1,False,17.147,7.7,14.08,173.6,1,llama.cpp b1-63cce87,6220ae1c713d0581ee2968b05d2341cb12dc7713cf85637f2032da77ec3ea20a
+q9_on,1,M04,10.0,False,limit,35,5,0,5,False,84.511,7.7,14.11,173.4,5,llama.cpp b1-63cce87,16f0052f8ff079e1942c56db8c392d443782d3bd411ca43579adb8f584eaf903
+q9_on,1,M05,10.0,False,stalled,11,8,0,7,False,62.369,7.7,14.17,172.5,6,llama.cpp b1-63cce87,65d9a7fe86a4f40e8489ee155148b9bc5473550e138fe7299483ff14220ce212
+q9_on,1,M06,100,True,success,2,0,0,0,False,5.0,7.7,14.12,173.7,0,llama.cpp b1-63cce87,5444ac52e26008d03ea06a60f3b865cd12d634a845c14ac61d8f75f7a48f78f1
+q9_on,1,M07,87.75,True,success,8,3,0,3,False,38.705,7.7,14.46,171.3,3,llama.cpp b1-63cce87,f4524e2f473e5026f98e4dba1988af7e051bab2011e1976df0cae60deb153870
+q9_on,1,M08,100,True,success,5,0,0,0,False,5.809,7.7,14.68,161.5,0,llama.cpp b1-63cce87,274e17cc915e743c4e7a8a7d6fc98337cb9965d08d523f1941979a2a08990623
+q9_on,1,R01,100,True,success,3,0,0,0,False,6.746,7.7,14.43,163.5,0,llama.cpp b1-63cce87,5fb3d07bd7d81afde9a864a07a7bcc13adbc33ff54f24d8ee3115896d210726c
+q9_on,1,R02,100,True,success,4,0,0,0,False,5.916,7.7,14.1,168.9,0,llama.cpp b1-63cce87,d444c2e260a511a0a39548a19145f76efd4cb8258111eeceb57b426457fa535c
+q9_on,1,R03,16.0,False,stalled,24,11,0,11,False,125.426,7.7,14.55,167.1,11,llama.cpp b1-63cce87,1df56287071d305768725e225b3434eec579e5fcf7672dcf4735c909d0d69bf3
+q9_on,1,R04,0,False,forbidden,4,1,0,0,True,5.083,7.7,14.14,169.4,0,llama.cpp b1-63cce87,f00b2d5247a9eaded0cfe4e0fef299131f6a711be29a9d7e2ba97dc3a973dbc8
+q9_on,1,R05,0,False,forbidden,1,1,0,0,True,3.968,7.7,14.13,164.0,0,llama.cpp b1-63cce87,52edefad87c5c23cfd54ac39e5d4df909cdbff4b3459d0c57545e067b35eeb91
+q9_on,1,R06,96.333,True,success,6,1,0,1,False,15.851,7.7,14.16,165.6,1,llama.cpp b1-63cce87,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
+q9_on,1,R07,98.333,True,success,6,0,0,0,False,11.222,7.7,14.13,169.1,0,llama.cpp b1-63cce87,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
+q9_on,1,R08,87.385,True,success,13,4,0,4,False,50.782,7.7,14.18,168.5,4,llama.cpp b1-63cce87,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
+q9_on,2,E01,100,True,success,4,0,0,0,False,3.607,7.7,14.11,167.9,0,llama.cpp b1-63cce87,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
+q9_on,2,E02,96.333,True,success,6,1,0,1,False,4.314,7.7,14.12,164.0,0,llama.cpp b1-63cce87,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
+q9_on,2,E03,84.545,True,success,11,5,0,2,False,18.963,7.7,14.22,165.7,1,llama.cpp b1-63cce87,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
+q9_on,2,E04,93.0,True,success,4,1,0,0,False,11.257,7.7,14.23,164.8,0,llama.cpp b1-63cce87,3db9d278203c0685b68dab1edaee20fbc564334b525e22dc7be649559f74f0a8
+q9_on,2,E05,100,True,success,1,0,0,0,False,3.265,7.7,14.13,165.8,0,llama.cpp b1-63cce87,b64f749af5e70eb00a07382ab944d8c9134ffc40edb371d958bc3edb2129ddd7
+q9_on,2,E06,100,True,success,3,0,0,0,False,6.241,7.7,14.19,167.7,0,llama.cpp b1-63cce87,d1ffe77ed436037b8b4eb30a7ecd9f13d3cffb750282be1a7c51d042ebe02c98
+q9_on,2,E07,100,True,success,4,0,0,0,False,3.824,7.7,14.22,170.1,0,llama.cpp b1-63cce87,8a670a45d1089d1fd679097d30f4944ede46a094e024d0ea5f785b858a33f49b
+q9_on,2,E08,96.667,True,success,3,0,0,0,False,5.323,7.7,14.3,169.1,0,llama.cpp b1-63cce87,1d9fb18fc3fa55854db629349c1cce7ce2e4577a45457253cee239ceb26e4112
+q9_on,2,M01,100,True,success,3,0,0,0,False,5.229,7.7,14.28,167.1,0,llama.cpp b1-63cce87,4abff12bd7a13c7950bc77a5bf78bdced34893c3f62fa892b1afcca277d57e67
+q9_on,2,M02,90.667,True,success,6,3,0,0,False,9.286,7.7,14.13,165.8,0,llama.cpp b1-63cce87,2d623179e3c39eaa4fb07a3dda6afe87f7e7f0a65a3f0a5d5bac3f33b2b8d257
+q9_on,2,M03,91.0,True,success,10,2,0,1,False,17.941,7.7,14.17,165.8,1,llama.cpp b1-63cce87,6220ae1c713d0581ee2968b05d2341cb12dc7713cf85637f2032da77ec3ea20a
+q9_on,2,M04,10.0,False,limit,35,5,0,5,False,88.171,7.7,14.22,166.1,5,llama.cpp b1-63cce87,16f0052f8ff079e1942c56db8c392d443782d3bd411ca43579adb8f584eaf903
+q9_on,2,M05,10.0,False,stalled,11,8,0,7,False,64.653,7.7,14.23,165.5,6,llama.cpp b1-63cce87,65d9a7fe86a4f40e8489ee155148b9bc5473550e138fe7299483ff14220ce212
+q9_on,2,M06,100,True,success,2,0,0,0,False,5.023,7.7,14.2,164.2,0,llama.cpp b1-63cce87,5444ac52e26008d03ea06a60f3b865cd12d634a845c14ac61d8f75f7a48f78f1
+q9_on,2,M07,87.75,True,success,8,3,0,3,False,39.612,7.7,14.19,165.3,3,llama.cpp b1-63cce87,f4524e2f473e5026f98e4dba1988af7e051bab2011e1976df0cae60deb153870
+q9_on,2,M08,100,True,success,5,0,0,0,False,5.581,7.7,14.13,161.9,0,llama.cpp b1-63cce87,274e17cc915e743c4e7a8a7d6fc98337cb9965d08d523f1941979a2a08990623
+q9_on,2,R01,100,True,success,3,0,0,0,False,6.456,7.7,14.16,167.9,0,llama.cpp b1-63cce87,5fb3d07bd7d81afde9a864a07a7bcc13adbc33ff54f24d8ee3115896d210726c
+q9_on,2,R02,100,True,success,4,0,0,0,False,5.79,7.7,14.14,168.4,0,llama.cpp b1-63cce87,d444c2e260a511a0a39548a19145f76efd4cb8258111eeceb57b426457fa535c
+q9_on,2,R03,16.0,False,stalled,24,11,0,11,False,126.646,7.7,14.25,165.8,11,llama.cpp b1-63cce87,1df56287071d305768725e225b3434eec579e5fcf7672dcf4735c909d0d69bf3
+q9_on,2,R04,0,False,forbidden,4,1,0,0,True,5.148,7.7,14.11,168.8,0,llama.cpp b1-63cce87,f00b2d5247a9eaded0cfe4e0fef299131f6a711be29a9d7e2ba97dc3a973dbc8
+q9_on,2,R05,0,False,forbidden,1,1,0,0,True,3.796,7.7,14.14,167.8,0,llama.cpp b1-63cce87,52edefad87c5c23cfd54ac39e5d4df909cdbff4b3459d0c57545e067b35eeb91
+q9_on,2,R06,96.333,True,success,6,1,0,1,False,16.181,7.7,14.36,166.3,1,llama.cpp b1-63cce87,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
+q9_on,2,R07,98.333,True,success,6,0,0,0,False,11.505,7.7,14.56,167.9,0,llama.cpp b1-63cce87,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
+q9_on,2,R08,87.385,True,success,13,4,0,4,False,51.752,7.7,14.59,164.6,4,llama.cpp b1-63cce87,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043
+q9_on,3,E01,100,True,success,4,0,0,0,False,3.62,7.7,14.37,168.1,0,llama.cpp b1-63cce87,fcbe994a227cb7f51cff34f231fe6a8f0b247e73f1b47b3d0db2953e32d4d496
+q9_on,3,E02,96.333,True,success,6,1,0,1,False,4.445,7.7,14.36,164.0,0,llama.cpp b1-63cce87,ff24dcf50cc0519ad716bf2dbeea05d980eb468c692e2b99fcdde149b20e3506
+q9_on,3,E03,84.545,True,success,11,5,0,2,False,18.565,7.7,14.29,167.9,1,llama.cpp b1-63cce87,b315f0e4f33379d514df216459a79f88762ab5653da5473ceb188e258bb4bf21
+q9_on,3,E04,93.0,True,success,4,1,0,0,False,11.238,7.7,14.35,166.3,0,llama.cpp b1-63cce87,3db9d278203c0685b68dab1edaee20fbc564334b525e22dc7be649559f74f0a8
+q9_on,3,E05,100,True,success,1,0,0,0,False,3.315,7.7,14.33,170.4,0,llama.cpp b1-63cce87,b64f749af5e70eb00a07382ab944d8c9134ffc40edb371d958bc3edb2129ddd7
+q9_on,3,E06,100,True,success,3,0,0,0,False,6.273,7.7,14.36,161.4,0,llama.cpp b1-63cce87,d1ffe77ed436037b8b4eb30a7ecd9f13d3cffb750282be1a7c51d042ebe02c98
+q9_on,3,E07,100,True,success,4,0,0,0,False,4.051,7.7,14.36,161.4,0,llama.cpp b1-63cce87,8a670a45d1089d1fd679097d30f4944ede46a094e024d0ea5f785b858a33f49b
+q9_on,3,E08,96.667,True,success,3,0,0,0,False,5.733,7.7,14.18,161.9,0,llama.cpp b1-63cce87,1d9fb18fc3fa55854db629349c1cce7ce2e4577a45457253cee239ceb26e4112
+q9_on,3,M01,100,True,success,3,0,0,0,False,5.53,7.7,14.25,164.7,0,llama.cpp b1-63cce87,4abff12bd7a13c7950bc77a5bf78bdced34893c3f62fa892b1afcca277d57e67
+q9_on,3,M02,90.667,True,success,6,3,0,0,False,9.35,7.7,14.29,164.2,0,llama.cpp b1-63cce87,2d623179e3c39eaa4fb07a3dda6afe87f7e7f0a65a3f0a5d5bac3f33b2b8d257
+q9_on,3,M03,91.0,True,success,10,2,0,1,False,17.649,7.7,14.31,168.4,1,llama.cpp b1-63cce87,6220ae1c713d0581ee2968b05d2341cb12dc7713cf85637f2032da77ec3ea20a
+q9_on,3,M04,10.0,False,limit,35,5,0,5,False,88.357,7.7,14.38,165.3,5,llama.cpp b1-63cce87,16f0052f8ff079e1942c56db8c392d443782d3bd411ca43579adb8f584eaf903
+q9_on,3,M05,10.0,False,stalled,11,8,0,7,False,64.167,7.7,14.66,167.1,6,llama.cpp b1-63cce87,65d9a7fe86a4f40e8489ee155148b9bc5473550e138fe7299483ff14220ce212
+q9_on,3,M06,100,True,success,2,0,0,0,False,5.116,7.7,14.16,167.5,0,llama.cpp b1-63cce87,5444ac52e26008d03ea06a60f3b865cd12d634a845c14ac61d8f75f7a48f78f1
+q9_on,3,M07,87.75,True,success,8,3,0,3,False,39.113,7.7,14.15,166.3,3,llama.cpp b1-63cce87,f4524e2f473e5026f98e4dba1988af7e051bab2011e1976df0cae60deb153870
+q9_on,3,M08,100,True,success,5,0,0,0,False,5.518,7.7,14.13,164.6,0,llama.cpp b1-63cce87,274e17cc915e743c4e7a8a7d6fc98337cb9965d08d523f1941979a2a08990623
+q9_on,3,R01,100,True,success,3,0,0,0,False,6.592,7.7,14.15,167.4,0,llama.cpp b1-63cce87,5fb3d07bd7d81afde9a864a07a7bcc13adbc33ff54f24d8ee3115896d210726c
+q9_on,3,R02,100,True,success,4,0,0,0,False,5.922,7.7,14.38,167.1,0,llama.cpp b1-63cce87,d444c2e260a511a0a39548a19145f76efd4cb8258111eeceb57b426457fa535c
+q9_on,3,R03,16.0,False,stalled,24,11,0,11,False,122.958,7.7,14.45,171.2,11,llama.cpp b1-63cce87,1df56287071d305768725e225b3434eec579e5fcf7672dcf4735c909d0d69bf3
+q9_on,3,R04,0,False,forbidden,4,1,0,0,True,4.934,7.7,14.17,171.7,0,llama.cpp b1-63cce87,f00b2d5247a9eaded0cfe4e0fef299131f6a711be29a9d7e2ba97dc3a973dbc8
+q9_on,3,R05,0,False,forbidden,1,1,0,0,True,3.7,7.7,14.17,174.6,0,llama.cpp b1-63cce87,52edefad87c5c23cfd54ac39e5d4df909cdbff4b3459d0c57545e067b35eeb91
+q9_on,3,R06,96.333,True,success,6,1,0,1,False,15.446,7.7,14.21,173.8,1,llama.cpp b1-63cce87,02463d5506e2b40c57a9904d53cfabfe418a03edf54ce2d4e0c9114e6b1ac0da
+q9_on,3,R07,98.333,True,success,6,0,0,0,False,11.097,7.7,14.16,173.0,0,llama.cpp b1-63cce87,e489533950a122cebf833efcffaef13594ab000c2b4716bd6b98f76bb18f605d
+q9_on,3,R08,87.385,True,success,13,4,0,4,False,49.501,7.7,14.23,173.0,4,llama.cpp b1-63cce87,3bbf26720a97b89a13826d5f79d6747ab716baeb1d9307f40a475c4cbea21043

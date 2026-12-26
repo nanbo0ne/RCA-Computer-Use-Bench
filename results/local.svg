@@ -25,13 +25,13 @@
 <rect x="32" y="183" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="218" font-size="16" font-weight="700" fill="#097A73" text-anchor="start">8GB</text>
 <text x="113" y="218" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen3.5 9B</text>
-<text x="337" y="218" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">off</text>
+<text x="337" y="218" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">on</text>
 <rect x="455" y="204" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
-<rect x="455" y="204" width="52.71" height="15" rx="4" fill="#097A73" stroke="none"/>
-<text x="808" y="218" font-size="17" font-weight="700" fill="#097A73" text-anchor="end">18.05</text>
-<text x="838" y="218" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">12 / 72</text>
-<text x="942" y="218" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">4 / 24</text>
-<text x="1123" y="218" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">165.2%</text>
+<rect x="455" y="204" width="218.33" height="15" rx="4" fill="#097A73" stroke="none"/>
+<text x="808" y="218" font-size="17" font-weight="700" fill="#097A73" text-anchor="end">74.77</text>
+<text x="838" y="218" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">57 / 72</text>
+<text x="942" y="218" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">19 / 24</text>
+<text x="1123" y="218" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">168.2%</text>
 <rect x="32" y="239" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="32" y="274" font-size="14" font-weight="400" fill="#4F677B" text-anchor="start">速度仅比较本地解码。100% 为 JonathanColetti Qwen3.8 27B 四档合并均速。</text>
 </svg>
