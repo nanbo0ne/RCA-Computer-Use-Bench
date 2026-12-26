@@ -1,13 +1,14 @@
 """Run a queue on one local GPU. Does not reconfigure installed services."""
+
 import argparse
 import contextlib
-import json
 import os
-from pathlib import Path
 import socket
 import subprocess
 import sys
 import time
+from pathlib import Path
+
 import requests
 
 from .data import live, load, put, resultfile
@@ -17,24 +18,59 @@ from .gpu import Device, Meter
 from .prepare import quiet_windows, validate_executable
 from .roster import HOME, LLAMA, LLM_PORT, MODELS, STRATA, TIDS, files, lane
 from .run import Backend, attach, run_seats
+from .warmup import visual_probe
 
 LOCAL = [k for k in MODELS if lane(k) == "gpu"]
 CACHE = {"devin": 768, "stock": 768, "sc117": 2048}
 
 
 def local_env(directory):
-    env = {k: v for k, v in os.environ.items() if not any(x in k.upper() for x in
-           ("_KEY", "TOKEN", "PASSWORD", "_SECRET", "DEEPSEEK", "API_KEY"))}
-    env.update(PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1", HF_HUB_OFFLINE="1",
-               NO_PROXY="localhost,127.0.0.1", CUDA_VISIBLE_DEVICES="0")
+    env = {
+        k: v
+        for k, v in os.environ.items()
+        if not any(
+            x in k.upper() for x in ("_KEY", "TOKEN", "PASSWORD", "_SECRET", "DEEPSEEK", "API_KEY")
+        )
+    }
+    env.update(
+        PYTHONUTF8="1",
+        PYTHONDONTWRITEBYTECODE="1",
+        HF_HUB_OFFLINE="1",
+        NO_PROXY="localhost,127.0.0.1",
+        CUDA_VISIBLE_DEVICES="0",
+    )
     return env
 
 
 def llama_cmd(key, use_mtp):
     f, projector = files(key)
-    cmd = [str(LLAMA), "-m", str(f), "--mmproj", str(projector), "--host", "127.0.0.1",
-           "--port", str(LLM_PORT), "-ngl", "999", "-c", "32768", "-np", "1", "--no-webui",
-           "--fit", "off", "--jinja", "--reasoning-format", "deepseek", "--alias", key, "-fa", "on"]
+    cmd = [
+        str(LLAMA),
+        "-m",
+        str(f),
+        "--mmproj",
+        str(projector),
+        "--host",
+        "127.0.0.1",
+        "--port",
+        str(LLM_PORT),
+        "-ngl",
+        "999",
+        "-c",
+        "32768",
+        "-np",
+        "1",
+        "--no-webui",
+        "--fit",
+        "off",
+        "--jinja",
+        "--reasoning-format",
+        "deepseek",
+        "--alias",
+        key,
+        "-fa",
+        "on",
+    ]
     if use_mtp:
         cmd += ["--spec-type", "draft-mtp", "--spec-draft-n-max", "2"]
     return cmd
@@ -60,6 +96,8 @@ def strata_config(key, directory, slots):
     cfg["lib_dirs"] = [absolute(p) for p in cfg.get("lib_dirs", [])]
     for name in ("exe", "mmproj", "model"):
         cfg["vision"][name] = absolute(cfg["vision"][name])
+    # The canonical 1280 x 832 image can exceed 1024 visual tokens.
+    cfg["vision"]["max_tokens"] = 1536
     args = cfg["args"]
     for flag in ["--pack", "--native", "--ple-gguf", "--native-dense-gguf", "--expert-profile", "--mtp"]:
         if flag in args:
@@ -78,8 +116,23 @@ def strata_config(key, directory, slots):
     meta = load(Path(cfg["exe"]).with_name("BUILD.json"), {})
     engine = "Strata {} CUDA {}".format(meta.get("version", "?"), meta.get("cuda", "?"))
     python = sys.executable if q4 else absolute("python/python.exe")
-    cmd = [python, "-B", "-X", "utf8", "-m", "serve.server", "--engine", "strata",
-           "--config", str(profile), "--host", "127.0.0.1", "--port", str(LLM_PORT), "--offline"]
+    cmd = [
+        python,
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "serve.server",
+        "--engine",
+        "strata",
+        "--config",
+        str(profile),
+        "--host",
+        "127.0.0.1",
+        "--port",
+        str(LLM_PORT),
+        "--offline",
+    ]
     return cmd, root / "terminal" if q4 else root, cfg["model_name"], engine
 
 
@@ -96,7 +149,7 @@ def wait_model(proc, alias, key, limit):
         sess.trust_env = False
         while time.monotonic() - start < limit:
             if proc.poll() is not None:
-                raise RuntimeError(f"Local engine stopped: 0x{proc.returncode & 0xffffffff:08x}")
+                raise RuntimeError(f"Local engine stopped: 0x{proc.returncode & 0xFFFFFFFF:08x}")
             try:
                 r = sess.get(f"http://127.0.0.1:{LLM_PORT}/v1/models", timeout=5)
                 if r.ok and any(m["id"] == alias for m in r.json()["data"]):
@@ -130,8 +183,22 @@ def engine(key, slots=None, limit=900):
         user = directory / "private"
         user.mkdir(exist_ok=True)
         env.update(APPDATA=str(user), LOCALAPPDATA=str(user))
-    live("local", key=key, stage="加载模型", phase="loading", engine=model["engine"],
-         done=False, retired=False, step=0, tid=None, effort=None, rd=None, tps=None, frame=None, gpu=None)
+    live(
+        "local",
+        key=key,
+        stage="加载模型",
+        phase="loading",
+        engine=model["engine"],
+        done=False,
+        retired=False,
+        step=0,
+        tid=None,
+        effort=None,
+        rd=None,
+        tps=None,
+        frame=None,
+        gpu=None,
+    )
     device = Device()
     try:
         baseline = device.used()
@@ -139,8 +206,15 @@ def engine(key, slots=None, limit=900):
         device.close()
     log = directory / f"server-{int(time.time())}.log"
     with log.open("wb") as out:
-        proc = subprocess.Popen(cmd, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
-                                stdout=out, stderr=subprocess.STDOUT, creationflags=quiet_windows())
+        proc = subprocess.Popen(
+            cmd,
+            cwd=cwd,
+            env=env,
+            stdin=subprocess.DEVNULL,
+            stdout=out,
+            stderr=subprocess.STDOUT,
+            creationflags=quiet_windows(),
+        )
         meter = None
         try:
             print(f"Starting {key}, pid={proc.pid}, see {log.name}", flush=True)
@@ -149,6 +223,8 @@ def engine(key, slots=None, limit=900):
                 backend, meter = attach(key, proc.pid, baseline)
             else:
                 backend, meter = Backend(key, alias, engine=label), Meter(proc.pid, baseline)
+            live("local", stage="检查视觉输入与思考档", phase="loading")
+            visual_probe(backend, directory)
             yield backend, meter
         finally:
             if meter:
@@ -175,7 +251,9 @@ def main():
     cli.add_argument("--slots", type=int, help="Override Strata expert count on a separate run")
     cli.add_argument("--startup", type=int, default=900)
     cli.add_argument("--check", action="store_true", help="Check assets without loading weights")
-    cli.add_argument("--continue-on-error", action="store_true", help="Keep failures for later inspection")
+    cli.add_argument(
+        "--continue-on-error", action="store_true", help="Keep failures for later inspection"
+    )
     args = cli.parse_args()
     failed = []
     for key in args.models:

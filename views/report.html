@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>R.C.A. 1.0 · 电脑操作成绩册</title>
+<style>
+:root{--ink:#162f3d;--dim:#526a78;--teal:#08776f;--line:#dce5e8;--sub:#f1f5f6;--mint:#c6f3de}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f4f7f7;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap{margin:auto;width:min(1416px,94%)}main{padding-bottom:40px}header{color:#edfffa;background:#103543;padding:25px 0 33px}header small{color:#a4dbcc;letter-spacing:.07em}
+.flex,.row,.fields,.kpis,.nav,.spread{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread{justify-content:space-between}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,40px);line-height:1.25;font-weight:680;margin:17px 0 9px;letter-spacing:-.025em}h2{font-size:20px;margin:0 0 7px}h3{font-size:16px;margin:0 0 6px}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+header a{color:#c8ebe4}header p{color:#cde4e7;font-size:14px}.logo{font-weight:900;letter-spacing:.1em}.tag{display:inline-flex;align-items:center;padding:4px 9px;border-radius:6px;font-size:12px;font-weight:650;background:#23645e;color:#e2fff3}header .nav{font-size:13px}.kpis{align-items:stretch;display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:12px;margin:21px 0}.kpi,article,.tablewrap{background:white;border:1px solid var(--line);border-radius:12px;min-width:0}.kpi{padding:17px 19px}
+.kpi b{display:block;font-size:25px;letter-spacing:-.02em;line-height:1.4;color:var(--teal);margin:4px 0 2px;overflow-wrap:anywhere}.kpi:first-child b{font-size:21px;margin:6px 0}.kpi span{font-size:13px;font-weight:600}.dim,small,legend,footer{color:var(--dim)}small{font-size:12.5px}.kpi small{display:block}
+button,select,input{font:inherit;font-size:14px;color:var(--ink);border-radius:8px;border:1px solid #cad8db;padding:8px 12px;line-height:1.4;background:white;max-width:100%}button,select{cursor:pointer}button:hover{background:#e6f6f1}button:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible{outline:3px solid #45af9c;outline-offset:-2px}
+.tabs{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.tabs button{font-weight:600;background:transparent;border:0;padding:8px 13px}.tabs .chosen{background:#143d4b;color:white}
+.fields{margin:20px 0 12px;justify-content:space-between}.fields input{width:193px}.gap{margin:28px 0 10px}.tablewrap{overflow:auto}
+table{width:100%;min-width:1040px;border-collapse:separate;border-spacing:0;font-size:14px;text-align:right}
+th{text-align:right;position:sticky;top:0;z-index:2;color:#47616b;font-size:12px;font-weight:600;background:#f0f5f5}
+th,td{padding:11px 12px;white-space:nowrap;border-bottom:1px solid var(--line)}tbody tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}tbody tr:hover td{background:#f4faf8}tr.chosen td{background:#e7f6f0}tr.chosen td:first-child{box-shadow:inset 4px 0 var(--teal)}.left{text-align:left}.name{font-weight:650}.score{display:flex;align-items:center;min-width:160px;gap:7px;text-align:left}.val{width:46px;font-weight:700;text-align:right;color:var(--ink)}.rail{height:11px;background:#e3ecee;flex:1;border-radius:4px;overflow:hidden}.rail i{height:100%;display:block;border-radius:4px}
+.grid{display:grid;grid-template-columns:1fr 1.18fr;gap:14px}.detail{margin-top:15px;scroll-margin:18px}article{padding:21px}article strong{color:var(--teal)}.warn{color:#aa472d;font-weight:600}.label{display:inline-block;border-radius:5px;background:#eef4f6;padding:2px 8px;font-size:12px;margin:0 5px 2px 0}.sub{color:#4e6773;font-size:12.5px}
+.breakdown{display:grid;grid-template-columns:97px 1fr 48px;gap:12px;align-items:center;font-size:13px;margin-top:11px}.breakdown b{text-align:right}.chart{padding:6px 0 13px}.rounds{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:11px 0}.rounds div{background:var(--sub);padding:7px 10px;border-radius:7px}.rounds b{display:block;font-size:19px}.failure{font-size:13px;display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 8px}.failure span{padding:3px 9px;border-radius:5px;background:#f9f0ec;color:#874329}.legend{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.testrow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:4px 0 11px}.box{padding:5px 0;display:flex;flex-direction:column;align-items:center;border:1px solid transparent;border-radius:7px;color:#243644;font-weight:700;line-height:1.3}.box small{color:inherit;font-weight:500;font-size:11px}.c3,.c3:hover{background:#146f6a;color:white}.c2,.c2:hover{background:#addad4}.c1,.c1:hover{background:#f4e7bc}.c0,.c0:hover{background:#f3d4ca}.box:hover,.box.selected{box-shadow:inset 0 0 0 2px #10202e}.square{min-width:21px;text-align:center;border-radius:4px;font-size:12px}
+#task{background:#f1f5f6;padding:11px 14px;border-radius:8px;font-size:14px;min-height:90px;overflow-wrap:anywhere}.note{line-height:1.85;font-size:14px;color:#344e5d}.note ul{padding-left:20px;margin:5px 0}.note li+li{margin-top:4px}.empty{text-align:center;padding:34px;color:var(--dim)}footer{font-size:12px;overflow-wrap:anywhere;margin-top:20px}.arrow{color:#5c7d83;font-size:16px}#count{font-size:13px}.hidden{display:none}#leader{max-height:625px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}main,.wrap{width:94%}.fields{justify-content:flex-start}.kpi b,.kpi:first-child b{font-size:19px}.tablewrap td:nth-child(2),.tablewrap th:nth-child(2){position:sticky;left:0;z-index:1;background:#fff;box-shadow:3px 0 7px -4px #47616b45}.tablewrap th:nth-child(2){z-index:3;background:#f0f5f5}.tablewrap tr.chosen td:nth-child(2){background:#e7f6f0}}
+@media(max-width:600px){header{padding:16px 0 19px}header small{font-size:11px}.kpi{padding:11px}.kpi b,.kpi:first-child b{font-size:16px}.kpis{gap:7px}.kpi small{font-size:11px}.kpi span{font-size:12px}.tabs button{padding:6px 9px;font-size:13px}.fields .row{gap:6px}.fields input{width:130px}.grid article,article{padding:14px}.testrow{gap:4px}th,td{padding:10px 8px}.tablewrap td:nth-child(2){font-size:12px}.legend{font-size:12px}.note{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="spread"><div class="row"><span class="logo">R.C.A.</span><small>REASONING &amp; COMPUTING AGENT</small></div><nav class="nav"><span id="badge" class="tag">V 1.0</span><a href="https://github.com/nanbo0ne/RCA-Computer-Use-Bench" target="_blank" rel="noopener">GitHub ↗</a></nav></div>
+<h1>电脑操控能力横评</h1><p>中文纯视觉操作　/　24 道固定题 · 每档 3 轮　/　单张 NVIDIA RTX PRO 6000 Blackwell 工作站版</p></div></header>
+<main>
+<div id="summary" class="kpis"></div>
+<div class="gap spread"><div><h2>按使用条件选模型</h2><div class="dim">每行是一种思考档。点击行可查看三轮成绩、失败原因和逐题表现。</div></div><span id="count"></span></div>
+<div class="fields"><div class="tabs" id="tabs"></div><div class="row">
+<input type="search" id="filter" aria-label="搜索模型" placeholder="搜索模型或量化">
+<select id="mode" aria-label="显示思考档"><option value="all">全部思考档</option><option value="best">各模型最高分档</option></select>
+<select id="order" aria-label="排序"><option value="score">综合分优先</option><option value="full">稳定优先</option><option value="risk">严重误操作少</option><option value="speed">相对速度快</option><option value="mem">显存占用低</option></select></div></div>
+<div class="tablewrap" id="leader"><table><thead><tr><th>#</th><th class="left">模型 / 量化</th><th class="left">思考档</th><th class="left">加权分　/　100</th><th>成功 / 72</th><th>三轮全过 / 24</th><th>严重误操作</th><th>相对速度</th><th>峰值 GiB</th><th>详情</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="sub" style="margin-top:6px">分数与速度分列。点击排序可换一个选择条件，空值以横线标示。窄屏可左右滑动表格。</p>
+<section class="detail" id="detail"><div class="grid">
+<article><div id="selected"></div><div id="profile"></div></article>
+<article><div class="spread"><h2>逐题稳定性</h2><div class="legend"><small>成功次数</small><span class="square c0">0</span><span class="square c1">1</span><span class="square c2">2</span><span class="square c3">3</span></div></div><div id="heat"></div><div id="task"></div></article>
+</div></section>
+<article class="gap note"><h2>读榜须知</h2>
+<ul><li>得分按初级控件 25%、动态交互 35%、拟真页面 40% 计算。题目成功最高 100 分，未完成最高 20 分，触发题目定义的严重误操作整题为 0。三次结果全部计入平均值。</li>
+<li>「三轮全过」指同一题在三轮都操作成功的题数。稳定性是这套题的重复表现。高分集中时，应结合是否误下附件、重复提交和操作步骤看，不宜用零点几分的差距推断普遍优劣。</li>
+<li>本地速度按四档合并的 JonathanColetti Qwen3.8-27B Q5_K_M（MTP）为 100%。在线 Flash 用流式到达速度估算，网络与分词差异会影响结果。Codex 特邀不提供推理速度和显存。</li>
+<li>按 Windows 推理进程组的实测峰值列显存。同时运行的桌面、其他程序也会占用显存。8GB 组的两款 Qwen4 按约定分组，超出时以峰值为准。所有组都在相同工作站实测。</li>
+<li>成绩覆盖离线浏览器中的仿真界面。真实文件、登录、支付和其他本机应用不在这个版本的范围内。本地与 Flash 通过 DeepSeek Harness 调度，Codex 子代理使用独立的截图接口。</li></ul></article>
+<footer id="version"></footer>
+</main>
+<script>
+const D=/*RESULTS*/null;
+const $=s=>document.getElementById(s),escape=s=>String(s??"").replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+fmt=(x,n=1,s='')=>x==null?'—':x.toFixed(n)+s,
+pal={'8GB':'#097A73','16GB':'#2567C9','16GB+':'#6652B5','在线':'#AF5A19','特邀':'#3D677A'},
+bands={E:'初级控件',M:'动态交互',R:'拟真页面'},qids=Object.keys(D.questions),
+pct=x=>fmt(x,1,'%'),reasons={'forbidden':'严重误操作','stop':'主动停止','stalled':'画面无变化','limit':'用完步数','timeout':'超时'};
+let tab=D.seats.some(x=>x.lane=='gpu')?'本地':'全部', chosen=null, which=null;
+const tabs=['本地','8GB','16GB','16GB+','在线','特邀','全部'];
+function rail(v,tier){return '<div class="rail"><i style="width:'+Math.max(0,Math.min(100,v))+'%;background:'+pal[tier]+'"></i></div>'}
+function kpi(a,b,c){return '<div class="kpi"><span>'+escape(a)+'</span><b>'+escape(b)+'</b><small>'+escape(c)+'</small></div>'}
+function pick(id,focus=false){
+ const e=D.seats.find(x=>x.id===id);if(!e)return;
+ chosen=id;
+ document.querySelectorAll('tr[data-id]').forEach(row=>row.classList.toggle('chosen',row.dataset.id===id));
+ const badge=s=>'<span class="label">'+escape(s)+'</span>';
+ $('selected').innerHTML='<h2>'+escape(e.name)+'</h2>'+[e.tier,e.quant,e.effort,e.engine].map(badge).join('');
+ let chart=Object.entries(e.buckets).map(([key,b])=>'<div class="breakdown"><span>'+bands[key]+'</span>'+rail(b,e.tier)+'<b>'+fmt(b,2)+'</b></div>').join('');
+ let fail=Object.entries(e.reasons).filter(([key])=>key!='success').map(([key,v])=>'<span>'+escape(reasons[key])+' '+v+' 次</span>').join('');
+ $('profile').innerHTML='<div class="chart">'+chart+'</div><h3>三轮加权分</h3><div class="rounds">'+e.rounds.map((x,i)=>'<div><small>第 '+(1+i)+' 轮</small><b>'+fmt(x,2)+'</b></div>').join('')+'</div><div class="failure">'+(fail||'<strong>三轮全部通过</strong>')+'</div><div class="sub">发生过无效动作 '+e.invalid+' 题次，进入推广页 '+e.ads+' 题次。单题耗时中位数 '+fmt(e.median_s)+' 秒，P90 为 '+fmt(e.p90_s)+' 秒。'+(e.lane==='gpu'?'整卡峰值 '+fmt(e.board_gib,2)+' GiB，推理进程峰值 '+fmt(e.gpu_gib,2)+' GiB。':e.lane==='guest'?'子代理耗时包含宿主调度。':'服务耗时包含传输时间。')+'</div>';
+ $('heat').innerHTML=Object.entries(bands).map(([b,label])=>'<div class="sub">'+label+'</div><div class="testrow">'+qids.map((id,i)=>id.startsWith(b)?'<button type="button" class="box c'+e.tasks[i]+'" data-i="'+i+'" title="'+escape(D.questions[id].title)+'"><small>'+id+'</small>'+e.tasks[i]+'</button>':'').join('')+'</div>').join('');
+ task(which??e.task_scores.indexOf(Math.min(...e.task_scores)),false);
+ if(focus)$('detail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function task(i,remember=true){
+ if(remember)which=i;
+ const e=D.seats.find(x=>x.id===chosen),id=qids[i],t=D.questions[id];
+ $('task').innerHTML='<div class="spread"><strong>'+id+'　'+escape(t.title)+'</strong><small>通过 '+e.tasks[i]+'/3　均分 '+fmt(e.task_scores[i],2)+'</small></div><p>'+escape(t.text)+'</p>';
+ document.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('selected',+b.dataset.i===i));
+}
+function render(){
+ const q=$('filter').value.toLowerCase().trim(),order=$('order').value;
+ let rr=D.seats.filter(x=>(tab==='全部'||(tab==='本地'&&x.lane==='gpu')||tab===x.tier)&&[x.key,x.short,x.name,x.quant,x.engine,x.effort].join(' ').toLowerCase().includes(q));
+ if($('mode').value==='best'){const seen=new Set;rr=rr.filter(x=>seen.has(x.key)?false:seen.add(x.key))}
+ const top=rr[0],stable=rr.slice().sort((a,b)=>b.full-a.full||a.forbidden-b.forbidden)[0],safe=rr.find(x=>x.forbidden===0);
+ const progress=(D.n===D.total?'全量成绩':'阶段成绩')+' · '+D.n.toLocaleString('zh-CN')+' 次';
+ $('badge').textContent='1.0   /   '+progress;
+ $('summary').innerHTML=kpi('当前筛选 · 综合分最高',top?top.short:'—',top?top.effort+' · '+fmt(top.score,2)+' 分':'请调整筛选')+
+  kpi('最多稳定通过',stable?stable.full+' / 24':'—',stable?stable.short+' · '+stable.effort:'—')+
+  kpi('零严重误操作 · 最高分',safe?fmt(safe.score,2):'—',safe?safe.short+' · '+safe.effort:'此筛选下暂无')+
+  kpi('已收录的完整档位',D.seats.length+' / '+D.requested_seats,D.n===D.total?'所有档位均完成三轮':'仅纳入三轮齐全的档位');
+ const compare={full:(a,b)=>b.full-a.full,risk:(a,b)=>a.forbidden-b.forbidden,speed:(a,b)=>(b.speed_pct??-1)-(a.speed_pct??-1),mem:(a,b)=>(a.gpu_gib??Infinity)-(b.gpu_gib??Infinity)};
+ if(compare[order])rr=rr.sort((a,b)=>compare[order](a,b)||b.score-a.score);
+ $('tabs').innerHTML=tabs.map(x=>'<button type="button" data-tab="'+x+'" class="'+(x===tab?'chosen':'')+'" aria-pressed="'+(x===tab)+'">'+x+'</button>').join('');
+ $('count').textContent=new Set(rr.map(x=>x.key)).size+' 款模型 · '+rr.length+' 个档位';
+ $('rows').innerHTML=rr.map((x,i)=>'<tr tabindex="0" aria-label="'+escape(x.name+' '+x.effort)+'" data-id="'+escape(x.id)+'"><td class="sub">'+(1+i)+'</td><td class="left"><div class="name">'+escape(x.short)+'</div><div class="sub">'+escape(x.tier+' · '+x.quant)+'</div></td><td class="left">'+escape(x.effort)+'</td><td><div class="score">'+rail(x.score,x.tier)+'<span class="val">'+fmt(x.score,2)+'</span></div></td><td>'+x.ok+'</td><td>'+x.full+'</td><td class="'+(x.forbidden?'warn':'')+'">'+x.forbidden+'</td><td>'+(x.lane==='api'&&x.speed_pct?'≈ ':'')+pct(x.speed_pct)+'</td><td>'+fmt(x.gpu_gib,2)+'</td><td class="arrow">↘</td></tr>').join('')||'<tr><td colspan="10" class="empty">没有符合条件的完整成绩，请切换组别或清空搜索。</td></tr>';
+ $('detail').classList.toggle('hidden',!rr.length);
+ if(rr.length)pick(rr.some(x=>x.id===chosen)?chosen:rr[0].id);
+ $('version').textContent='R.C.A. 1.0　·　浏览器 '+D.browser+'　·　画面 '+D.screen+'　·　题面 SHA-256 '+D.build;
+}
+$('tabs').onclick=e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;render()}};
+$('filter').oninput=render;$('order').onchange=render;$('mode').onchange=render;
+$('rows').onclick=e=>{let row=e.target.closest('[data-id]');if(row)pick(row.dataset.id,true)};
+$('rows').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.id)pick(e.target.dataset.id,true)};
+$('heat').onclick=e=>{let b=e.target.closest('[data-i]');if(b)task(+b.dataset.i)};
+render();
+</script>
+</body></html>

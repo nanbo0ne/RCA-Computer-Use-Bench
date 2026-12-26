@@ -64,3 +64,33 @@ Codex 特邀组需要能指定相应模型和思考档的子代理。先启动 `
 ## 可复现的边界
 
 目标是相同的题面、环境、动作和评分。推理引擎、GPU 调度、采样、云端别名及宿主上下文均可能影响输出。相同模型重跑有机会得到不同分数。以原始三轮成绩和行为记录为准。面板中的估时会随着任务难度和思考档变化，未开跑的项目参考同一通道的实测耗时。运行目录中含原始速度和本机路径，请保留在本地。
+## 导出与核验
+
+```powershell
+# 不需要接入推理服务的规则检查
+.\.venv\Scripts\python.exe -m unittest discover -s tests
+
+# 对照固定版本检查单题记录、首屏、三轮编号、速度计算与显存采样
+.\.venv\Scripts\python.exe -m rca.audit
+
+# 只导出已经跑完三轮的选手。默认保存在运行目录里的 public
+.\.venv\Scripts\python.exe -m rca.report --partial
+
+# 全部选手参加时，强制缺数失败
+.\.venv\Scripts\python.exe -m rca.audit --strict
+.\.venv\Scripts\python.exe -m rca.report --out results
+
+# 用隔离的浏览器执行公开动作，不调用模型或联网服务
+.\.venv\Scripts\python.exe -m rca.replay results/traces.json
+```
+
+面板的 [阶段成绩册](http://127.0.0.1:17870/report) 自动收录已完成三轮的档位。页面打开后可按需刷新，导出的 `index.html` 可单独保存并离线打开。发布前要检查 `traces.json` 中由模型键入的文本。若字体或浏览器不同导致首帧不一致，可以加 `--ignore-image-hash` 仅复核行为，需在报告中标注跳过了图像核对。
+
+复核会按题面指纹、浏览器版本、首帧及动作序列去重，对应多个题次的相同轨迹只需实际执行一次，每条记录都要与重放结果比对。默认每次重新执行，可用 `--cache` 复用本机此前做过的校验。单独核对一档可用 `--seat jc_off`。结论与异常记录写到私有运行目录中的 `replay-check.json`。
+
+## 计分数据格式
+
+- `summary.json` 汇总版本、题面、类别权重、全三轮得分和风险。榜单只接纳每档有 72 条完整记录的选手。若基准模型四档尚未全部完成，相对速度先留空。
+- `trials.csv` 每行一次操作任务，含题号、轮次、得分、成功状态、停止原因、步数、错误计数、耗时、显存、速度百分比、引擎和首帧指纹。
+- `traces.json` 除单题结果外还保留实际执行的动作与四项分数。仅记录可观察的输入，未保存内部思维文本。
+- `local.svg`、`guest.svg` 和 `tasks.svg` 为 GitHub 自带的静态榜单与热力图。离线网页从导出的汇总数据生成，无第三方脚本或网络依赖。

@@ -12,6 +12,6 @@
 - 本地均速以 JonathanColetti Qwen3.8-27B Uncensored Q5_K_M（带 MTP）的各有效档实测汇总为 100%。只在本机进度面板显示具体 TPS。云端不估算显存。
 - DeepSeek Harness 通过受限视觉工具执行本地和 DeepSeek 选手的决策。GPT 特邀使用 Codex 子代理单列。没有高级题，所有参与者的题面完全相同。
 
-[在自己的机器上复测](REPRODUCE.md)　·　[开源许可](LICENSE)
+[评分和测量口径](METHODOLOGY.md)　·　[在自己的机器上复测](REPRODUCE.md)　·　[开源许可](LICENSE)
 
 灵感来自 [The Internet](https://the-internet.herokuapp.com/)、[DemoQA](https://demoqa.com/) 与 [UI Testing Playground](https://www.uitestingplayground.com/)。本站题面、干扰事件、操作判定均为本项目独立实现。
