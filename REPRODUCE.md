@@ -53,7 +53,7 @@ python -m venv .venv
 
 - llama.cpp 使用单路、32,768 上下文、全层 GPU、Flash Attention。MTP 模型配置在名册标注，草稿上限为 2。视觉输入由同一模型的 mmproj 处理。
 - Strata 读取既有离线 profile 并在运行目录另存本机配置。本机 Qwen4 使用 `Qwen4-Arena-1219/config/{devin,stock}.json`、配套专家包、PLE、视觉、MTP 和 0.1.84 引擎。SC117 使用 `strata-sc117-iq3_s.json`、配套分片与 0.1.73 引擎。单独的主干 GGUF 不够。自建模型库需要将 profile 及路径适配到本机，可先运行 `--check`。不要直接使用他人来源不明的可执行程序或配置。
-- Strata 两个 Qwen4 版本使用相同的 768 个专家缓存槽、FP16 KV 和 MTP spec 2。SC117 使用 2,048 个专家缓存槽、INT8 KV 和 MTP spec 4。三者的本次配置将视觉 token 上限设为 1,536。引擎读取的专家画像来自运行目录中的独立副本，原 profile 不改写。
+- Strata 两个 Qwen4 版本使用相同的 `--expert-cache 768`、FP16 KV 和 MTP spec 2。引擎实际分配可能与参数有出入，Devin 的加载日志记录为 792 槽。SC117 设置 `--expert-cache 2048`、INT8 KV 和 MTP spec 4。三者的本次配置将视觉 token 上限设为 1,536。引擎读取的专家画像来自运行目录中的独立副本，原 profile 不改写。
 - Windows 独占显存由 WDDM 的 GPU Process Memory 计数器采样，包含服务进程及子进程。整卡同时用 NVML 采样，缺少进程计数时另标整卡增量。采样周期约 250 ms，极短峰值可能未捕获。显卡推理设备为索引 0。
 
 ## 云端与特邀模型
