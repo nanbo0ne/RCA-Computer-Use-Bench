@@ -1,0 +1,66 @@
+# 在本机复测 R.C.A. Computer-Use Bench 1.0
+
+## 先跑不需要模型的部分
+
+首发环境是 Windows 11（26200）、Python 3.13.15、Edge 159.0.4402.78 和 Playwright 1.65.3。安装依赖后可以直接做题和检查评分。以下命令在仓库根目录的 PowerShell 运行。无需连接真人账号或打开目标站点。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m tests.referee
+.\.venv\Scripts\python.exe -m rca.panel
+```
+
+打开 [本机面板](http://127.0.0.1:17870/) 或 [手动练习](http://127.0.0.1:17870/practice)。面板是独立进程，重载网页不影响考试。另开一个 PowerShell 窗口操作引擎。没有 Edge 时可安装 Playwright Chromium，并将环境变量 `RCA_BROWSER` 设为 `chromium`。不同浏览器、字体、系统和缩放条件可能让像素发生变化，成绩应另标环境。验收脚本用固定动作检查 24 个关卡，不写正式成绩。
+
+## 用 DeepSeek Harness 跑本地模型
+
+本次采用 DeepSeek Harness 0.3.0-rc.5 的 Windows 本地 CLI（`dsh.cmd`）。RCA 为每道题启动独立的 headless 会话，禁用终端、文件、网页和子代理等通用工具。模型看原始 PNG、题目、动作说明及至多 12 个最近动作。RCA 将返回的动作绑定到一次性的工具调用，DSH 调度 `rca_screen`，裁判在隔离的浏览器中执行并重新截图。运行时不会把页面 DOM、目标框、坐标提示、判题状态、真实桌面或答案传给参赛模型。
+
+需要具备图像输入能力的模型和匹配的视觉投影。权重和引擎需要自行准备。仓库不分发模型、CUDA 动态库或应用程序。默认模型目录及相对路径见 [roster.py](rca/roster.py)，自有目录可通过环境变量指定。为复测不同版本，**每个版本使用不同的运行目录**。所有窗口都要使用相同的运行目录。默认是仓库下的 `.runs`。
+
+| 环境变量 | 用途 |
+|---|---|
+| `RCA_RUN_DIR` | 状态、私有成绩、最新画面及日志，默认 `.runs` |
+| `RCA_DSH` | 指向 DeepSeek Harness 自带的 `dsh.cmd`，默认从本机应用目录查找 |
+| `RCA_MODELS` | GGUF 模型库根目录，按发布者和模型目录排列，每个目录仅匹配一个 mmproj |
+| `RCA_LLAMA` | 已可独立启动且依赖齐全的 llama-server，默认使用运行目录下的 `llama/llama-server.exe` |
+| `RCA_STRATA` | 已完成转换的 Strata 安装目录 |
+| `RCA_PORT` / `RCA_ENGINE_PORT` | 本机面板默认 17870，特邀通道使用面板端口加一，推理端口默认 17874 |
+
+### 验证工具与 CUDA 依赖
+
+```powershell
+.\.venv\Scripts\python.exe -m rca.dsh
+.\.venv\Scripts\python.exe -m rca.prepare
+.\.venv\Scripts\python.exe -m rca.prepare --check
+.\.venv\Scripts\python.exe -m rca.launch q9 --check
+```
+
+首发使用 LM Studio Windows CUDA 12 后端 2.90.0 的 llama.cpp（63cce87）。`rca.prepare` 把该后端的 EXE、DLL 与同版本 vendor 中的 cudart、cuBLAS、cuBLASLt 放入独立目录，预检版本。可通过 `--engine` 和 `--vendor` 指定两个来源目录。不会改全局 PATH。若已有完整的独立 llama-server，可指定 `RCA_LLAMA` 并只执行 `--check`。不要从第三方 DLL 下载站补库。
+
+### 运行和续跑
+
+```powershell
+# 单模型，所有实际支持的思考档，每档完整三遍
+.\.venv\Scripts\python.exe -m rca.launch q9
+
+# 串行队列，结束后卸载本次启动的进程
+.\.venv\Scripts\python.exe -m rca.launch jc q9 devin stock iq3 sc117 muse museu chimera scarlet
+```
+
+启动器检查本地端口和配置。如果端口忙，不会去终止已有进程。外部已启动的同一模型也可通过 `python -m rca.run jc --pid <llama-server进程号>` 连接，模型别名、路径和视觉能力会先经过校验。运行器按模型、思考档、轮次和题号落盘，启动同一命令会跳过已完成记录。仅对基础设施中断重试，操作错误、超时和得分低都保留。若需要暂停，可在运行目录的 `control` 下创建空文件 `pause-local` 或 `pause-flash`，当前题完成后退出。续跑前移除对应标记。
+
+- llama.cpp 使用单路、32,768 上下文、全层 GPU、Flash Attention。MTP 模型配置在名册标注，草稿上限为 2。视觉输入由同一模型的 mmproj 处理。
+- Strata 读取既有离线 profile 并在运行目录另存本机配置。本机 Qwen4 使用 `Qwen4-Arena-1219/config/{devin,stock}.json`、配套专家包、PLE、视觉、MTP 和 0.1.84 引擎。SC117 使用 `strata-sc117-iq3_s.json`、配套分片与 0.1.73 引擎。单独的主干 GGUF 不够。自建模型库需要将 profile 及路径适配到本机，可先运行 `--check`。不要直接使用他人来源不明的可执行程序或配置。
+- Windows 独占显存由 WDDM 的 GPU Process Memory 计数器采样，包含服务进程及子进程。整卡同时用 NVML 采样，缺少进程计数时另标整卡增量。采样周期约 250 ms，极短峰值可能未捕获。显卡推理设备为索引 0。
+
+## 云端与特邀模型
+
+`python -m rca.run flash` 读取进程环境中的 `DEEPSEEK_API_KEY`。请用自己的密钥，注意调用会计费。只通过官方接口发送合成题面与本题的动作历史。不要把密钥放在仓库、命令参数、截图或公开日志中。模型采用服务商的 `deepseek-flash` 别名，服务更新后请记录实际版本及运行日期。
+
+Codex 特邀组需要能指定相应模型和思考档的子代理。先启动 `python -m rca.guest`。每次给新选手分配一个空闲槽位（g1、g2、g3 之一）、一个思考档和一个轮次。例如使用 `python step.py g1 gpt-6.2-sol_low 1 '[]'` 获取当前题目和截图文件路径，再用相同参数把最后一项换成动作 JSON。只允许读取当前任务的题面、截图与本人的操作历史。每题自动重置，完成 24 题返回 `finished`。特邀模型的上下文管理和推理预算由宿主控制。该组独立展示，不能用普通本地 CLI 直接复刻其推理后端。
+
+## 可复现的边界
+
+目标是相同的题面、环境、动作和评分。推理引擎、GPU 调度、采样、云端别名及宿主上下文均可能影响输出。相同模型重跑有机会得到不同分数。以原始三轮成绩和行为记录为准。面板中的估时会随着任务难度和思考档变化，未开跑的项目参考同一通道的实测耗时。运行目录中含原始速度和本机路径，请保留在本地。
