@@ -6,7 +6,7 @@
 
 用户在屏幕上能看到什么，参赛模型就看到什么。选手根据截图决定点击、拖放、滚动、输入、等待或停止。执行端只允许对隔离练习场施加上述输入，不能访问用户桌面或真实网站。判分端检查实际状态，单纯回复「已完成」不能得分。
 
-- [24 道公开题目及原始截图](questions/README.md)　·　[练习场](views/arena.html)　·　[参赛模型与量化](rca/roster.py)
+- [24 道公开题目及原始截图](questions/README.md)　·　[练习场](views/arena.html)　·　[模型、量化和文件指纹](models/README.md)
 - 本地引擎使用单张 RTX PRO 6000 Blackwell Workstation Edition。8GB、16GB、16GB+ 是建议配置组别。Qwen4 的两种 Strata 配置按约定归在 8GB 组，另列实际占用。
 - 每题重新初始化。三次题面和障碍相同，初级、动态交互、情境挑战分别占 25%、35%、40%。正式榜以任务表现优先，另报成功率和稳定性。
 - 本地均速以 JonathanColetti Qwen3.8-27B Uncensored Q5_K_M（带 MTP）的各有效档实测汇总为 100%。只在本机进度面板显示具体 TPS。云端不估算显存。

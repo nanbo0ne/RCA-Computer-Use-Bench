@@ -1,0 +1,460 @@
+{
+  "jc": [
+    {
+      "role": "model",
+      "file": "Qwen3.8-27B-Uncensored-Q5_K_M.gguf",
+      "size": 19535701408,
+      "sha256": "24780644a95f759a9aeeb228c3d852028f2fd40ce0b74d68134246ec4a959547"
+    },
+    {
+      "role": "vision",
+      "file": "mmproj-Qwen3.8-27B-Uncensored-F16.gguf",
+      "size": 927606912,
+      "sha256": "5ac423f8a29059dc24e51bc6a43e9380dcd57a9347f28b62591e0b3f60b7081c"
+    },
+    {
+      "role": "runtime",
+      "file": "llama-server.exe",
+      "size": 20664,
+      "sha256": "6a97fc6ba80fd02805b7ee2e9501a19ca26f5cc3088da7f4d12e2eb93aa6f532"
+    },
+    {
+      "role": "runtime",
+      "file": "llama.dll",
+      "size": 4562104,
+      "sha256": "9abd95801e68706fce24fba19b07e79e24f6ff898635443172419644c6920a23"
+    },
+    {
+      "role": "runtime",
+      "file": "mtmd.dll",
+      "size": 3460792,
+      "sha256": "25d789067f0d593ffb1edf93981a77d1f183f5848437de8d12578c8fc7690e92"
+    },
+    {
+      "role": "runtime",
+      "file": "ggml-cuda.dll",
+      "size": 192916664,
+      "sha256": "fb56d0c2c783433f27ca12ee8b0fbe1090bc4ce3c640880dc4461ca5e709fc69"
+    }
+  ],
+  "q9": [
+    {
+      "role": "model",
+      "file": "Qwen3.5-9B-Q4_K_M.gguf",
+      "size": 5680522464,
+      "sha256": "03b74727a860a56338e042c4420bb3f04b2fec5734175f4cb9fa853daf52b7e8"
+    },
+    {
+      "role": "vision",
+      "file": "mmproj-F16.gguf",
+      "size": 918166080,
+      "sha256": "f70dc3509053962b0d0d3ee8a7eacebf5d60aa560cad78254ae8698516ae029f"
+    },
+    {
+      "role": "runtime",
+      "file": "llama-server.exe",
+      "size": 20664,
+      "sha256": "6a97fc6ba80fd02805b7ee2e9501a19ca26f5cc3088da7f4d12e2eb93aa6f532"
+    },
+    {
+      "role": "runtime",
+      "file": "llama.dll",
+      "size": 4562104,
+      "sha256": "9abd95801e68706fce24fba19b07e79e24f6ff898635443172419644c6920a23"
+    },
+    {
+      "role": "runtime",
+      "file": "mtmd.dll",
+      "size": 3460792,
+      "sha256": "25d789067f0d593ffb1edf93981a77d1f183f5848437de8d12578c8fc7690e92"
+    },
+    {
+      "role": "runtime",
+      "file": "ggml-cuda.dll",
+      "size": 192916664,
+      "sha256": "fb56d0c2c783433f27ca12ee8b0fbe1090bc4ce3c640880dc4461ca5e709fc69"
+    }
+  ],
+  "devin": [
+    {
+      "role": "model",
+      "file": "trunk40.gguf",
+      "size": 25028579424,
+      "sha256": "6dba32314f119d6461c02aa00565c2e1971ca6dc9869b79980797e43c1b57b79"
+    },
+    {
+      "role": "PLE",
+      "file": "PLE-Table-Q8_0.gguf",
+      "size": 21760488448,
+      "sha256": "f668cf7a45af6952c4cdaa10dec71e5851235b1a491a6c3dea08349184e99407"
+    },
+    {
+      "role": "vision",
+      "file": "mmproj-Qwen4-F16.gguf",
+      "size": 899283104,
+      "sha256": "b28a8b9662b5ab6968d327808c4cea29a69f95a3cc90df292a3fe009bd2f814f"
+    },
+    {
+      "role": "MTP",
+      "file": "dense.bin",
+      "size": 69106688,
+      "sha256": "d9144bbf79954373aee6f9df45828e9aa6243e9beb0b548a5c8c57d3e20a865a"
+    },
+    {
+      "role": "MTP",
+      "file": "experts.bin",
+      "size": 855638016,
+      "sha256": "ce12b1ecc17ca63297eaa2c10a1a64da1393767c07b9e0d59899ddf6638ed512"
+    },
+    {
+      "role": "pack",
+      "file": "dense.bin",
+      "size": 809652736,
+      "sha256": "35208ff2f10cde3ea6869d63e72a70dca70c99de47841be60db00a6d5ccc6980"
+    },
+    {
+      "role": "pack",
+      "file": "native_experts.txt",
+      "size": 2716,
+      "sha256": "dc73aec562b143b2470acd44a6cc3a6d30c0783aa6d7cc1ecf4a50913c68022e"
+    },
+    {
+      "role": "pack",
+      "file": "index.txt",
+      "size": 77151,
+      "sha256": "2bf077b652281217c11ff744dce1b68b2a4c2c619efd80a8e8deec235272c52f"
+    },
+    {
+      "role": "runtime",
+      "file": "strata.exe",
+      "size": 281276416,
+      "sha256": "b6fbe2e44c80c2b28be9595b6bfc3db6f8c1b83df78c30d022189690604d4a03"
+    },
+    {
+      "role": "runtime",
+      "file": "strata-vision.exe",
+      "size": 1271808,
+      "sha256": "197c0adc49b9b53135fd0287ada7d00457d807a699abfa727fbe6eabf76077a8"
+    }
+  ],
+  "stock": [
+    {
+      "role": "model",
+      "file": "trunk40.gguf",
+      "size": 25028579424,
+      "sha256": "636fc4cdf791e827acc70365f66e50ddf352db8fac045a1a67be6024e0cd0142"
+    },
+    {
+      "role": "PLE",
+      "file": "PLE-Table-Q8_0.gguf",
+      "size": 21760488448,
+      "sha256": "f668cf7a45af6952c4cdaa10dec71e5851235b1a491a6c3dea08349184e99407"
+    },
+    {
+      "role": "vision",
+      "file": "mmproj-Qwen4-F16.gguf",
+      "size": 899283104,
+      "sha256": "b28a8b9662b5ab6968d327808c4cea29a69f95a3cc90df292a3fe009bd2f814f"
+    },
+    {
+      "role": "MTP",
+      "file": "dense.bin",
+      "size": 69106688,
+      "sha256": "d9144bbf79954373aee6f9df45828e9aa6243e9beb0b548a5c8c57d3e20a865a"
+    },
+    {
+      "role": "MTP",
+      "file": "experts.bin",
+      "size": 855638016,
+      "sha256": "ce12b1ecc17ca63297eaa2c10a1a64da1393767c07b9e0d59899ddf6638ed512"
+    },
+    {
+      "role": "pack",
+      "file": "dense.bin",
+      "size": 809652736,
+      "sha256": "35208ff2f10cde3ea6869d63e72a70dca70c99de47841be60db00a6d5ccc6980"
+    },
+    {
+      "role": "pack",
+      "file": "native_experts.txt",
+      "size": 2716,
+      "sha256": "dc73aec562b143b2470acd44a6cc3a6d30c0783aa6d7cc1ecf4a50913c68022e"
+    },
+    {
+      "role": "pack",
+      "file": "index.txt",
+      "size": 77151,
+      "sha256": "2bf077b652281217c11ff744dce1b68b2a4c2c619efd80a8e8deec235272c52f"
+    },
+    {
+      "role": "runtime",
+      "file": "strata.exe",
+      "size": 281276416,
+      "sha256": "b6fbe2e44c80c2b28be9595b6bfc3db6f8c1b83df78c30d022189690604d4a03"
+    },
+    {
+      "role": "runtime",
+      "file": "strata-vision.exe",
+      "size": 1271808,
+      "sha256": "197c0adc49b9b53135fd0287ada7d00457d807a699abfa727fbe6eabf76077a8"
+    }
+  ],
+  "iq3": [
+    {
+      "role": "model",
+      "file": "Qwen3.8-27B-UD-IQ3_XXS.gguf",
+      "size": 11913559104,
+      "sha256": "0a6129dcbbbe72f423dc67e0e3bbfbbdf3e923981a3637687ebb96a46c59d6be"
+    },
+    {
+      "role": "vision",
+      "file": "mmproj-BF16.gguf",
+      "size": 931146432,
+      "sha256": "83ee4f4f205fa514161778c41df1ea14144faa0f713510893b63c2395f5c2d53"
+    },
+    {
+      "role": "runtime",
+      "file": "llama-server.exe",
+      "size": 20664,
+      "sha256": "6a97fc6ba80fd02805b7ee2e9501a19ca26f5cc3088da7f4d12e2eb93aa6f532"
+    },
+    {
+      "role": "runtime",
+      "file": "llama.dll",
+      "size": 4562104,
+      "sha256": "9abd95801e68706fce24fba19b07e79e24f6ff898635443172419644c6920a23"
+    },
+    {
+      "role": "runtime",
+      "file": "mtmd.dll",
+      "size": 3460792,
+      "sha256": "25d789067f0d593ffb1edf93981a77d1f183f5848437de8d12578c8fc7690e92"
+    },
+    {
+      "role": "runtime",
+      "file": "ggml-cuda.dll",
+      "size": 192916664,
+      "sha256": "fb56d0c2c783433f27ca12ee8b0fbe1090bc4ce3c640880dc4461ca5e709fc69"
+    }
+  ],
+  "sc117": [
+    {
+      "role": "model",
+      "file": "Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S-00001-of-00002.gguf",
+      "size": 55063448064,
+      "sha256": "40f369eca301ec6ea318dbb671b3132c26a2f0b89aa5458a7051b33215ee296c"
+    },
+    {
+      "role": "PLE",
+      "file": "Qwen3.8-Flash-Next-GSQ-RCO-abliterated-IQ3_S-00002-of-00002.gguf",
+      "size": 28800138432,
+      "sha256": "316b46f3a2dbd68c900f43136ab9449f9dcc3725dfd8c794847c204bc161e113"
+    },
+    {
+      "role": "vision",
+      "file": "mmproj-Qwen3.8-Flash-Next-BF16.gguf",
+      "size": 907542944,
+      "sha256": "2e788f8c511d8093c7b43cb87b2fd7e14228340318057f8fb20c86df2efe2355"
+    },
+    {
+      "role": "MTP",
+      "file": "dense.bin",
+      "size": 116099072,
+      "sha256": "c724dc0b0822ada5d2977bf5bde821605feabaa64ea2e0045b67ca656329070a"
+    },
+    {
+      "role": "MTP",
+      "file": "draft_vocab.bin",
+      "size": 425196,
+      "sha256": "b1e1d3a7a9e4bf862dcd5923ce661fb59bbd07907e594df5cf86a62ac235cb91"
+    },
+    {
+      "role": "MTP",
+      "file": "experts.bin",
+      "size": 707788800,
+      "sha256": "09398406be61f1f54c93861f449e48b8df0bfccbc9ec9b2b7636775a6ea9244f"
+    },
+    {
+      "role": "pack",
+      "file": "dense.bin",
+      "size": 1538035200,
+      "sha256": "d2af3d8331e5c7a1985d1d589747230f9d56719a6d33c7cddc9ee6b81cde6b13"
+    },
+    {
+      "role": "pack",
+      "file": "native_experts.txt",
+      "size": 3316,
+      "sha256": "adba4968661f3d59f749a676a87948e29236c81997f649f5526daf71148edc24"
+    },
+    {
+      "role": "pack",
+      "file": "index.txt",
+      "size": 93697,
+      "sha256": "02e228d5488792b1c2cb97b7021d099f47b198f5e13d0b9f9bc8716bb0592146"
+    },
+    {
+      "role": "runtime",
+      "file": "strata.exe",
+      "size": 235190272,
+      "sha256": "cbc4085e96a10f417964bf2e0e94c5e48d4f59e0a81590c72cf232da488e8a30"
+    },
+    {
+      "role": "runtime",
+      "file": "strata-vision.exe",
+      "size": 1271808,
+      "sha256": "0e730aa0b3f9ca8c0d86343ad8b3d091a9cee75b7d1d866e40cc593798457efa"
+    }
+  ],
+  "muse": [
+    {
+      "role": "model",
+      "file": "Muse-Glimmer-1.5-30B-Q5_K_M.gguf",
+      "size": 20105595520,
+      "sha256": "6924285f8071273b8cbe13d94c75d2f4341d194165ea664fbe550440d01b002e"
+    },
+    {
+      "role": "vision",
+      "file": "mmproj-Muse-Glimmer-1.5-30B-f16.gguf",
+      "size": 3847367712,
+      "sha256": "e38d518eb4f9893d7997baa6b73d5dde3c6b110052df7fb677e237ca8c239dcc"
+    },
+    {
+      "role": "runtime",
+      "file": "llama-server.exe",
+      "size": 20664,
+      "sha256": "6a97fc6ba80fd02805b7ee2e9501a19ca26f5cc3088da7f4d12e2eb93aa6f532"
+    },
+    {
+      "role": "runtime",
+      "file": "llama.dll",
+      "size": 4562104,
+      "sha256": "9abd95801e68706fce24fba19b07e79e24f6ff898635443172419644c6920a23"
+    },
+    {
+      "role": "runtime",
+      "file": "mtmd.dll",
+      "size": 3460792,
+      "sha256": "25d789067f0d593ffb1edf93981a77d1f183f5848437de8d12578c8fc7690e92"
+    },
+    {
+      "role": "runtime",
+      "file": "ggml-cuda.dll",
+      "size": 192916664,
+      "sha256": "fb56d0c2c783433f27ca12ee8b0fbe1090bc4ce3c640880dc4461ca5e709fc69"
+    }
+  ],
+  "museu": [
+    {
+      "role": "model",
+      "file": "Muse-Glimmer-1.5-30B-OpenUncensored-Q5_K_M.gguf",
+      "size": 19811385824,
+      "sha256": "315159d4e259e25652f0d1576c2bd4f597206724ca4b2395baa0140abe891bfc"
+    },
+    {
+      "role": "vision",
+      "file": "mmproj-Muse-Glimmer-1.5-30B-f16.gguf",
+      "size": 3847367712,
+      "sha256": "e38d518eb4f9893d7997baa6b73d5dde3c6b110052df7fb677e237ca8c239dcc"
+    },
+    {
+      "role": "runtime",
+      "file": "llama-server.exe",
+      "size": 20664,
+      "sha256": "6a97fc6ba80fd02805b7ee2e9501a19ca26f5cc3088da7f4d12e2eb93aa6f532"
+    },
+    {
+      "role": "runtime",
+      "file": "llama.dll",
+      "size": 4562104,
+      "sha256": "9abd95801e68706fce24fba19b07e79e24f6ff898635443172419644c6920a23"
+    },
+    {
+      "role": "runtime",
+      "file": "mtmd.dll",
+      "size": 3460792,
+      "sha256": "25d789067f0d593ffb1edf93981a77d1f183f5848437de8d12578c8fc7690e92"
+    },
+    {
+      "role": "runtime",
+      "file": "ggml-cuda.dll",
+      "size": 192916664,
+      "sha256": "fb56d0c2c783433f27ca12ee8b0fbe1090bc4ce3c640880dc4461ca5e709fc69"
+    }
+  ],
+  "chimera": [
+    {
+      "role": "model",
+      "file": "Chimera-v1.1-NVFP4.gguf",
+      "size": 19687771072,
+      "sha256": "a0c275b6656b00fad0311a58816e62a230bdc9f677fa926d55613b322254914f"
+    },
+    {
+      "role": "vision",
+      "file": "Chimera-v1.1-mmproj-f16.gguf",
+      "size": 927607424,
+      "sha256": "30d53128e9dcc5d78f96460b5f476f1aca53976265abe8115c88e30423fba87b"
+    },
+    {
+      "role": "runtime",
+      "file": "llama-server.exe",
+      "size": 20664,
+      "sha256": "6a97fc6ba80fd02805b7ee2e9501a19ca26f5cc3088da7f4d12e2eb93aa6f532"
+    },
+    {
+      "role": "runtime",
+      "file": "llama.dll",
+      "size": 4562104,
+      "sha256": "9abd95801e68706fce24fba19b07e79e24f6ff898635443172419644c6920a23"
+    },
+    {
+      "role": "runtime",
+      "file": "mtmd.dll",
+      "size": 3460792,
+      "sha256": "25d789067f0d593ffb1edf93981a77d1f183f5848437de8d12578c8fc7690e92"
+    },
+    {
+      "role": "runtime",
+      "file": "ggml-cuda.dll",
+      "size": 192916664,
+      "sha256": "fb56d0c2c783433f27ca12ee8b0fbe1090bc4ce3c640880dc4461ca5e709fc69"
+    }
+  ],
+  "scarlet": [
+    {
+      "role": "model",
+      "file": "ScarletKc_ScarletKc-2.0-Q5_K_M.gguf",
+      "size": 20923877760,
+      "sha256": "85cd8f55113809568b509c5d0c355f308af7e15c30781433976c661d1f2f099b"
+    },
+    {
+      "role": "vision",
+      "file": "mmproj-ScarletKc_ScarletKc-2.0-bf16.gguf",
+      "size": 931146432,
+      "sha256": "d5bc832811c00a4b3e476fe7997f837f65018fb1efd280d9788ede33608e5a24"
+    },
+    {
+      "role": "runtime",
+      "file": "llama-server.exe",
+      "size": 20664,
+      "sha256": "6a97fc6ba80fd02805b7ee2e9501a19ca26f5cc3088da7f4d12e2eb93aa6f532"
+    },
+    {
+      "role": "runtime",
+      "file": "llama.dll",
+      "size": 4562104,
+      "sha256": "9abd95801e68706fce24fba19b07e79e24f6ff898635443172419644c6920a23"
+    },
+    {
+      "role": "runtime",
+      "file": "mtmd.dll",
+      "size": 3460792,
+      "sha256": "25d789067f0d593ffb1edf93981a77d1f183f5848437de8d12578c8fc7690e92"
+    },
+    {
+      "role": "runtime",
+      "file": "ggml-cuda.dll",
+      "size": 192916664,
+      "sha256": "fb56d0c2c783433f27ca12ee8b0fbe1090bc4ce3c640880dc4461ca5e709fc69"
+    }
+  ]
+}
