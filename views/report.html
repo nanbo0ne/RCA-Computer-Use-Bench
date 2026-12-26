@@ -34,6 +34,31 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:#f4faf8}tr.chosen td{backgr
 #suggestions strong{display:block;font-size:20px;font-weight:680;color:#08776f;margin:5px 0}
 #suggestions .no-match{grid-column:1/-1;padding:8px 0;color:#785327}
 @media(max-width:850px){#suggestions{grid-template-columns:1fr}.finder{padding:11px}.finder label{width:100%}}
+.duel .pair-controls,.pair-row{display:grid;grid-template-columns:28% minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:center}
+.duel .pair-controls{margin:16px 0 9px}
+@media(min-height:610px){.duel .pair-controls{position:sticky;top:0;background:#f9fdfb;z-index:3;padding:9px 0 12px;border-bottom:1px solid #dbe6e4}}
+.pair-controls label{display:block;min-width:0;font-weight:600;font-size:13px}
+.pair-controls select{display:block;margin-top:5px;width:100%;text-overflow:ellipsis}
+.pair-row{border-top:1px solid #dbe6e4;padding:11px 0;font-size:14px}
+.pair-row:first-child{border:0}
+.pair-row .rail{margin:6px 0;height:7px}
+.pair-row b{font-weight:650}
+.pair-label{font-size:13px;color:#526676}
+.pair-label summary{font-size:14px;color:var(--ink)}
+.pair-label p{margin:7px 0}
+.pair-heading{font-size:17px;color:#134b50;font-weight:680}
+.pair-a,.pair-b{inline-size:fit-content;display:inline-block;font-size:12px;border-radius:4px;font-weight:600;padding:1px 7px;margin-right:6px;background:#097A73;color:#fff}
+.pair-b{background:#6652B5}
+#versus{line-height:1.7;margin:15px 0 10px;font-size:14px}
+#versus b{color:#0c655e}
+#pairCompare{font-variant-numeric:tabular-nums}
+.duel .sub{margin-top:7px}
+@media(max-width:780px){
+ .duel .pair-controls,.pair-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .duel .pair-controls>label:first-child,.pair-label{grid-column:1/-1}
+ .pair-controls select{font-size:13px;padding:8px 4px}
+ .pair-row{font-size:13px}.pair-row small{font-size:12px}.pair-heading{font-size:14px}
+}
 </style>
 </head>
 <body>
@@ -49,6 +74,17 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:#f4faf8}tr.chosen td{backgr
 <div id="suggestions"></div>
 <p class="sub">从所有本地档位按该题完成次数更多、严重误操作更少、单题均分更高、综合得分更高的顺序选取。每个模型最多一档。点击建议可在下方看该档的完整成绩。这里独立于下方筛选，不改动综合榜。每个选手只有三次样本，实际操作仍需复核。</p>
 <p class="sub">显存上限按本次推理进程的实测峰值过滤，需自行扣除系统与其他软件占用。中位耗时包含失败尝试。</p>
+</details>
+<details class="finder duel" id="pairCompare">
+<summary>对照两个档位，看看差距出在哪些题</summary>
+<div class="pair-controls">
+ <label>显示范围<select id="pairShow"><option value="change">成功或严重误操作次数不同</option><option value="all">全部 24 题</option><option value="stable">两边三轮全过</option><option value="risk">任一方出现严重误操作</option></select></label>
+ <label><span class="pair-a">A</span>配置<select id="pairA" aria-label="配置 A"></select></label>
+ <label><span class="pair-b">B</span>配置<select id="pairB" aria-label="配置 B"></select></label>
+</div>
+<div id="versus" aria-live="polite"></div>
+<div id="pairLines"></div>
+<p class="sub">点击题名可展开原题。横条表示单题三轮平均分，最长为 100 分。每题耗时取三轮中位数，包含失败。不同宿主的推理预算和等待时间有差异。单题只重复三次，结果仅供参考。</p>
 </details>
 <div class="gap spread"><div><h2>按使用条件选模型</h2><div class="dim">每行是一种思考档。点击行可查看三轮成绩、失败原因和逐题表现。</div></div><span id="count"></span></div>
 <div class="fields"><div class="tabs" id="tabs"></div><div class="row">
@@ -78,7 +114,7 @@ bands={E:'初级控件',M:'动态交互',R:'拟真页面'},qids=Object.keys(D.qu
 pct=x=>fmt(x,1,'%'),reasons={'forbidden':'严重误操作','stop':'主动停止','stalled':'画面无变化','limit':'用完步数','timeout':'超时'};
 let tab=D.seats.some(x=>x.lane=='gpu')?'本地':'全部', chosen=null, which=null;
 const tabs=['本地','8GB','16GB','16GB+','在线','特邀','全部'];
-function rail(v,tier){return '<div class="rail"><i style="width:'+Math.max(0,Math.min(100,v))+'%;background:'+pal[tier]+'"></i></div>'}
+function rail(v,tier,color=pal[tier]){return '<div class="rail"><i style="width:'+Math.max(0,Math.min(100,v))+'%;background:'+color+'"></i></div>'}
 function kpi(a,b,c){return '<div class="kpi"><span>'+escape(a)+'</span><b>'+escape(b)+'</b><small>'+escape(c)+'</small></div>'}
 function pick(id,focus=false){
  const e=D.seats.find(x=>x.id===id);if(!e)return;
@@ -120,6 +156,48 @@ if(D.seats.some(x=>x.lane==='gpu'&&x.task_seconds)){
  };
  suggest();
 }else $('finder').hidden=true;
+function comparePair(){
+ const [a,b]=['pairA','pairB'].map(name=>D.seats.find(x=>x.id===$(name).value));
+ if(!a||!b||a.id===b.id){
+  $('versus').textContent='当前两列是同一个档位。请选择另一个思考档或模型。';
+  $('pairLines').textContent='';
+  return;
+ }
+ const series=qids.map((id,i)=>({id,i,delta:a.tasks[i]-b.tasks[i],change:a.task_forbidden[i]!==b.task_forbidden[i]}));
+ const mode=$('pairShow').value;
+ const rows=series.filter(({delta,change,i})=>mode==='all'||(mode==='stable'&&a.tasks[i]===3&&b.tasks[i]===3)
+  ||(mode==='risk'&&(a.task_forbidden[i]||b.task_forbidden[i]))||(mode==='change'&&(delta||change)));
+ const more=series.filter(x=>x.delta>0).length,less=series.filter(x=>x.delta<0).length;
+ $('versus').innerHTML='<b>A 领先 '+more+' 题</b>　<b>B 领先 '+less+' 题</b>　持平 '+(24-more-less)+' 题。按三轮成功次数比较，当前显示 '+rows.length+' / 24 题。';
+ function metric(x,i){
+  const whole=i==null, risk=whole?x.forbidden:x.task_forbidden[i];
+  const v=whole?x.score:x.task_scores[i],ok=whole?x.ok:x.tasks[i];
+  const time=whole?x.median_s:x.task_seconds[i],color=x===a?'#097A73':'#6652B5';
+  return '<div><b class="'+(whole?'pair-heading':'')+'">'+fmt(v,2)+' 分</b>　'+ok+'/'+(whole?72:3)+' 成功'+
+   rail(v,null,color)+'<small><span class="'+(risk?'warn':'')+'">严重误操作 '+risk+' 次</span>　'+fmt(time)+' 秒</small></div>';
+ }
+ $('pairLines').innerHTML='<div class="pair-row"><div class="pair-label"><b class="pair-heading">综合表现</b><br>全部 72 次</div>'+metric(a)+metric(b)+'</div>'+
+  rows.map(({id,i})=>'<div class="pair-row" data-tid="'+id+'"><details class="pair-label"><summary>'+id+'　'+escape(D.questions[id].title)+
+   '</summary><p>'+escape(D.questions[id].text)+'</p></details>'+metric(a,i)+metric(b,i)+'</div>').join('')+
+  (!rows.length?'<div class="sub">没有符合条件的题目，可以改看全部 24 题。</div>':'');
+}
+if(D.seats.length>1&&D.seats.every(x=>x.task_seconds&&x.task_forbidden)){
+ const groups=new Map();
+ for(const x of D.seats){
+  if(!groups.has(x.key))groups.set(x.key,[]);
+  groups.get(x.key).push(x);
+ }
+ const order=['off','on','low','medium','high','xhigh','max','persistent'];
+ const options=[...groups.values()].map(group=>'<optgroup label="'+escape(group[0].name)+'">'+
+  group.sort((a,b)=>order.indexOf(a.effort)-order.indexOf(b.effort)).map(x=>'<option value="'+escape(x.id)+'">'+
+  escape(x.short+' · '+x.effort)+'</option>').join('')+'</optgroup>').join('');
+ $('pairA').innerHTML=options;$('pairB').innerHTML=options;
+ const demo=['q9_off','q9_on'].every(id=>D.seats.some(x=>x.id===id));
+ $('pairA').value=demo?'q9_off':D.seats[0].id;
+ $('pairB').value=demo?'q9_on':D.seats[1].id;
+ for(const name of ['pairA','pairB','pairShow'])$(name).onchange=comparePair;
+ comparePair();
+}else $('pairCompare').hidden=true;
 function render(){
  const q=$('filter').value.toLowerCase().trim(),order=$('order').value;
  let rr=D.seats.filter(x=>(tab==='全部'||(tab==='本地'&&x.lane==='gpu')||tab===x.tier)&&[x.key,x.short,x.name,x.quant,x.engine,x.effort].join(' ').toLowerCase().includes(q));

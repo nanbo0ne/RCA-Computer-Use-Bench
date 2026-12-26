@@ -54,9 +54,34 @@ def run():
         assert "软件设置" in pg.inner_text("#task")
         pg.select_option("#useCase", "23")
         assert "巡检包" in pg.inner_text("#goal")
+        pg.locator("#pairCompare > summary").click()
+        models = {row["id"]: row for row in seats}
+        matches = pg.locator("#pairLines [data-tid]")
+        for left, right in [("q9_off", "q9_on"), ("jc_xhigh", "iq3_xhigh")]:
+            a, b = models[left], models[right]
+            pg.select_option("#pairA", left)
+            pg.select_option("#pairB", right)
+            for mode in ("change", "stable", "risk", "all"):
+                pg.select_option("#pairShow", mode)
+                expected = []
+                for i in range(24):
+                    x, y = a["tasks"][i], b["tasks"][i]
+                    u, v = a["task_forbidden"][i], b["task_forbidden"][i]
+                    if (
+                        mode == "all"
+                        or (mode == "stable" and x == y == 3)
+                        or (mode == "risk" and (u or v))
+                        or (mode == "change" and (x != y or u != v))
+                    ):
+                        expected.append("EMR"[i // 8] + f"{i % 8 + 1:02}")
+                assert matches.evaluate_all("els=>els.map(el=>el.dataset.tid)") == expected
+        pg.locator('[data-tid="R08"] summary').click()
+        assert "巡检包" in pg.inner_text('[data-tid="R08"] p')
         for width in (1440, 390):
             pg.set_viewport_size(dict(width=width, height=920))
             assert pg.evaluate("document.body.scrollWidth<=innerWidth")
+        pg.select_option("#pairB", "jc_xhigh")
+        assert not matches.count() and "同一个档位" in pg.inner_text("#versus")
         pg.close()
         pg = ctx.new_page()
         pg.on("pageerror", lambda error: errors.append(str(error)))
@@ -92,7 +117,9 @@ def run():
         assert "步数用尽" in pg.locator(".action").last.inner_text()
         assert not errors, errors
         browser.close()
-    print("Passed desktop and phone layout checks, filter/sort, 24-task grid and both replays.")
+    print(
+        "Passed desktop and phone layout checks, filter/sort, 24-task grid, pairwise comparison and both replays."
+    )
 
 
 if __name__ == "__main__":
