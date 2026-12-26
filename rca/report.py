@@ -94,6 +94,7 @@ def summarize(seat, rr, ref):
         lane=lane(k),
         effort=effort,
         speed_pct=speed_pct(rr, ref),
+        all_invalid=sum(x["steps"] > 0 and x["invalid"] == x["steps"] for x in rr),
         capped_trials=sum(bool(caps(x)) for x in rr) if lane(k) != "guest" else None,
         capped_calls=sum(caps(x) or 0 for x in rr) if lane(k) != "guest" else None,
         gpu_gib=gib(max(x.get("gpu_delta", 0) for x in rr)),
@@ -102,6 +103,10 @@ def summarize(seat, rr, ref):
         median_s=round(statistics.median(x["elapsed"] for x in rr), 1),
         p90_s=round(sorted(x["elapsed"] for x in rr)[math.ceil(0.9 * len(rr)) - 1], 1),
         tasks=[sum(x["ok"] for x in rr if x["tid"] == t) for t in TIDS],
+        task_forbidden=[sum(x["severe"] for x in rr if x["tid"] == t) for t in TIDS],
+        task_seconds=[
+            round(statistics.median(x["elapsed"] for x in rr if x["tid"] == t), 1) for t in TIDS
+        ],
         task_scores=[rounded(weighted([x for x in rr if x["tid"] == t]), 2) for t in TIDS],
     )
     return summary

@@ -6,6 +6,7 @@ import hashlib
 import json
 import math
 import re
+import statistics
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
@@ -69,6 +70,10 @@ def check_report(folder, strict=False, questions=None):
     public_only(summary)
     public_only(rows)
     check(summary["n"] == len(rows), "row count")
+    check(summary["total"] == TOTAL * len(seats()), "declared trial count")
+    check(summary["requested_seats"] == len(seats()) and summary["rounds"] == 3, "field size")
+    check(summary["questions"] == load(ROOT / "views/tests.json"), "task definitions")
+    check(summary["weights"] == {"E": 0.25, "M": 0.35, "R": 0.40}, "weights")
     by_seat = defaultdict(list)
     frames = {}
     if questions:
@@ -107,6 +112,11 @@ def check_report(folder, strict=False, questions=None):
             len(rr) == TOTAL and len({(r["rd"], r["tid"]) for r in rr}) == TOTAL,
             "missing or duplicate trial " + key,
         )
+        if "all_invalid" in item:
+            check(
+                item["all_invalid"] == sum(x["steps"] > 0 and x["invalid"] == x["steps"] for x in rr),
+                "only invalid actions " + key,
+            )
         if "capped_trials" in item:
             if item["lane"] == "guest":
                 check(
@@ -129,6 +139,18 @@ def check_report(folder, strict=False, questions=None):
             item["task_scores"] == [round(weighted([r for r in rr if r["tid"] == t]), 2) for t in TIDS],
             "task scores " + key,
         )
+        if "task_forbidden" in item or "task_seconds" in item:
+            check(
+                item["task_forbidden"] == [sum(r["severe"] for r in rr if r["tid"] == t) for t in TIDS],
+                "task risks " + key,
+            )
+            check(
+                item["task_seconds"]
+                == [
+                    round(statistics.median(r["elapsed"] for r in rr if r["tid"] == t), 1) for t in TIDS
+                ],
+                "task times " + key,
+            )
         check(
             item["gpu_gib"] == max((x["gpu_gib"] for x in rr if x["gpu_gib"]), default=None),
             "peak " + key,
@@ -145,7 +167,9 @@ def check_report(folder, strict=False, questions=None):
             check(by_model[key]["best"] == group[0]["id"], "best effort " + key)
             check(
                 by_model[key]["score"]
-                == round(weighted([r for item in group for r in by_seat[item["id"]]]), 3),
+                == round(
+                    weighted([r for effort in m["efforts"] for r in by_seat[key + "_" + effort]]), 3
+                ),
                 "model score " + key,
             )
     if summary["reference_ready"]:

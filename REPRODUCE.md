@@ -65,6 +65,7 @@ Codex 特邀组需要能指定相应模型和思考档的子代理。先启动 `
 ## 可复现的边界
 
 目标是相同的题面、环境、动作和评分。推理引擎、GPU 调度、采样、云端别名及宿主上下文均可能影响输出。相同模型重跑有机会得到不同分数。以原始三轮成绩和行为记录为准。面板中的估时会随着任务难度和思考档变化，未开跑的项目参考同一通道的实测耗时。运行目录中含原始速度和本机路径，请保留在本地。
+
 ## 导出与核验
 
 ```powershell
@@ -98,11 +99,12 @@ Codex 特邀组需要能指定相应模型和思考档的子代理。先启动 `
 
 ## 复核别人发布的成绩
 
-无需提供密钥或本地模型。下载完整仓库后运行以下命令即可检查 PNG 首帧、每个档位三轮数据是否齐全、分项加总、逐题热力图、CSV 和交互页是否一致。有些操作会让浏览器产生原生滚动，回放会在滚动键后等待视口停稳。
+无需密钥或本地模型。下载完整仓库并在根目录执行。第一条命令只使用 Python 标准库，可在没有安装其他依赖的机器上运行。它检查 PNG 首帧、每个档位三轮数据是否齐全、分项加总、逐题热力图、CSV 和交互页是否一致。第二条使用上面安装好的 Playwright 回放题目，遇到原生滚动时等待视口停稳。第三条检查横评页的筛选、任务推荐与并排回放。
 
 ```powershell
-.\.venv\Scripts\python.exe -m rca.check_public results --questions questions
+python -m rca.check_public results --questions questions
 .\.venv\Scripts\python.exe -m rca.replay results/traces.json
+.\.venv\Scripts\python.exe -m tests.output_ui
 ```
 
 完整的[首发文件指纹](models/artifacts.json)可用于对照。若要检查模型是否是同一份量化与视觉组件，可运行 `python -m rca.fingerprints jc`。省略模型代号将顺序读取所有本地模型的主权重、指定配套组件与引擎，耗时取决于存储速度，只写出文件名、角色、字节数和 SHA-256，不复制模型。特邀组在 [GUEST.md](GUEST.md) 中给出了与预设接口配套的参赛说明，示例命令假定当前目录是仓库根目录。

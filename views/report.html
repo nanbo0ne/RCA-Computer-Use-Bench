@@ -23,6 +23,17 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:#f4faf8}tr.chosen td{backgr
 #task{background:#f1f5f6;padding:11px 14px;border-radius:8px;font-size:14px;min-height:90px;overflow-wrap:anywhere}.note{line-height:1.85;font-size:14px;color:#344e5d}.note ul{padding-left:20px;margin:5px 0}.note li+li{margin-top:4px}.empty{text-align:center;padding:34px;color:var(--dim)}footer{font-size:12px;overflow-wrap:anywhere;margin-top:20px}.arrow{color:#5c7d83;font-size:16px}#count{font-size:13px}.hidden{display:none}#leader{max-height:625px}
 @media(max-width:1000px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}main,.wrap{width:94%}.fields{justify-content:flex-start}.kpi b,.kpi:first-child b{font-size:19px}.tablewrap td:nth-child(2),.tablewrap th:nth-child(2){position:sticky;left:0;z-index:1;background:#fff;box-shadow:3px 0 7px -4px #47616b45}.tablewrap th:nth-child(2){z-index:3;background:#f0f5f5}.tablewrap tr.chosen td:nth-child(2){background:#e7f6f0}}
 @media(max-width:600px){header{padding:16px 0 19px}header small{font-size:11px}.kpi{padding:11px}.kpi b,.kpi:first-child b{font-size:16px}.kpis{gap:7px}.kpi small{font-size:11px}.kpi span{font-size:12px}.tabs button{padding:6px 9px;font-size:13px}.fields .row{gap:6px}.fields input{width:130px}.grid article,article{padding:14px}.testrow{gap:4px}th,td{padding:10px 8px}.tablewrap td:nth-child(2){font-size:12px}.legend{font-size:12px}.note{font-size:13px}}
+.finder{margin:20px 0 0;padding:15px 18px;border:1px solid #bfdbd1;background:#f9fdfb;border-radius:14px}
+.finder summary{font-weight:650;font-size:16px;color:#0c655e;cursor:pointer}
+.finder .row{margin:15px 0 9px}.finder label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.finder select{background:white;max-width:100%}.finder #limit{width:105px;background:#fff}
+#suggestions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+#suggestions button{display:block;min-width:0;padding:14px;color:var(--ink);background:#fff;border:1px solid #cde1dc;border-radius:10px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#suggestions button:hover{border-color:#108070;background:#f2fffa}
+#suggestions b,#suggestions small{display:block;line-height:1.6}#suggestions small{color:#526a78;font-size:13px}
+#suggestions strong{display:block;font-size:20px;font-weight:680;color:#08776f;margin:5px 0}
+#suggestions .no-match{grid-column:1/-1;padding:8px 0;color:#785327}
+@media(max-width:850px){#suggestions{grid-template-columns:1fr}.finder{padding:11px}.finder label{width:100%}}
 </style>
 </head>
 <body>
@@ -30,6 +41,15 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:#f4faf8}tr.chosen td{backgr
 <h1>电脑操控能力横评</h1><p>中文纯视觉操作　/　24 道固定题 · 每档 3 轮　/　单张 NVIDIA RTX PRO 6000 Blackwell 工作站版</p></div></header>
 <main>
 <div id="summary" class="kpis"></div>
+<details id="finder" class="finder">
+<summary>按具体任务和可用显存选本地模型</summary>
+<div class="row"><label>我需要做 <select id="useCase" aria-label="选择场景"></select></label>
+<label>可留给推理进程的显存 <input type="number" min="0" max="1024" step="0.1" id="limit" placeholder="不限" aria-label="进程峰值上限"> GiB</label></div>
+<p id="goal" class="dim"></p>
+<div id="suggestions"></div>
+<p class="sub">从所有本地档位按该题完成次数更多、严重误操作更少、单题均分更高、综合得分更高的顺序选取。每个模型最多一档。点击建议可在下方看该档的完整成绩。这里独立于下方筛选，不改动综合榜。每个选手只有三次样本，实际操作仍需复核。</p>
+<p class="sub">显存上限按本次推理进程的实测峰值过滤，需自行扣除系统与其他软件占用。中位耗时包含失败尝试。</p>
+</details>
 <div class="gap spread"><div><h2>按使用条件选模型</h2><div class="dim">每行是一种思考档。点击行可查看三轮成绩、失败原因和逐题表现。</div></div><span id="count"></span></div>
 <div class="fields"><div class="tabs" id="tabs"></div><div class="row">
 <input type="search" id="filter" aria-label="搜索模型" placeholder="搜索模型或量化">
@@ -68,7 +88,7 @@ function pick(id,focus=false){
  $('selected').innerHTML='<h2>'+escape(e.name)+'</h2>'+[e.tier,e.quant,e.effort,e.engine].map(badge).join('');
  let chart=Object.entries(e.buckets).map(([key,b])=>'<div class="breakdown"><span>'+bands[key]+'</span>'+rail(b,e.tier)+'<b>'+fmt(b,2)+'</b></div>').join('');
  let fail=Object.entries(e.reasons).filter(([key])=>key!='success').map(([key,v])=>'<span>'+escape(reasons[key])+' '+v+' 次</span>').join('');
- $('profile').innerHTML='<div class="chart">'+chart+'</div><h3>三轮加权分</h3><div class="rounds">'+e.rounds.map((x,i)=>'<div><small>第 '+(1+i)+' 轮</small><b>'+fmt(x,2)+'</b></div>').join('')+'</div><div class="failure">'+(fail||'<strong>三轮全部通过</strong>')+'</div><div class="sub">发生过无效动作 '+e.invalid+' 题次，进入推广页 '+e.ads+' 题次。'+(e.capped_trials==null?'':'至少一次触及输出上限的任务共 '+e.capped_trials+' 题次。')+'单题耗时中位数 '+fmt(e.median_s)+' 秒，P90 为 '+fmt(e.p90_s)+' 秒。'+(e.lane==='gpu'?'整卡峰值 '+fmt(e.board_gib,2)+' GiB，推理进程峰值 '+fmt(e.gpu_gib,2)+' GiB。':e.lane==='guest'?'子代理耗时包含宿主调度。':'服务耗时包含传输时间。')+'</div>';
+ $('profile').innerHTML='<div class="chart">'+chart+'</div><h3>三轮加权分</h3><div class="rounds">'+e.rounds.map((x,i)=>'<div><small>第 '+(1+i)+' 轮</small><b>'+fmt(x,2)+'</b></div>').join('')+'</div><div class="failure">'+(fail||'<strong>三轮全部通过</strong>')+'</div><div class="sub">发生过无效动作 '+e.invalid+' 题次'+(e.all_invalid==null?'':'，其中每一步都无效的有 '+e.all_invalid+' 题次')+'。进入推广页 '+e.ads+' 题次。'+(e.capped_trials==null?'':'至少一次触及输出上限的任务共 '+e.capped_trials+' 题次。')+'单题耗时中位数 '+fmt(e.median_s)+' 秒，P90 为 '+fmt(e.p90_s)+' 秒。'+(e.lane==='gpu'?'整卡峰值 '+fmt(e.board_gib,2)+' GiB，推理进程峰值 '+fmt(e.gpu_gib,2)+' GiB。':e.lane==='guest'?'子代理耗时包含宿主调度。':'服务耗时包含传输时间。')+'</div>';
  $('heat').innerHTML=Object.entries(bands).map(([b,label])=>'<div class="sub">'+label+'</div><div class="testrow">'+qids.map((id,i)=>id.startsWith(b)?'<button type="button" class="box c'+e.tasks[i]+'" data-i="'+i+'" title="'+escape(D.questions[id].title)+'"><small>'+id+'</small>'+e.tasks[i]+'</button>':'').join('')+'</div>').join('');
  task(which??e.task_scores.indexOf(Math.min(...e.task_scores)),false);
  if(focus)$('detail').scrollIntoView({behavior:'smooth',block:'start'});
@@ -79,6 +99,27 @@ function task(i,remember=true){
  $('task').innerHTML='<div class="spread"><strong>'+id+'　'+escape(t.title)+'</strong><small>通过 '+e.tasks[i]+'/3　均分 '+fmt(e.task_scores[i],2)+'</small></div><p>'+escape(t.text)+'</p>';
  document.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('selected',+b.dataset.i===i));
 }
+function suggest(){
+ const i=Number($('useCase').value),tid=qids[i],limit=$('limit').value===''?Infinity:Number($('limit').value);
+ const candidates=D.seats.filter(x=>x.lane==='gpu'&&x.gpu_gib!=null&&x.gpu_gib<=limit);
+ candidates.sort((a,b)=>b.tasks[i]-a.tasks[i]||a.task_forbidden[i]-b.task_forbidden[i]||b.task_scores[i]-a.task_scores[i]||b.score-a.score);
+ const seen=new Set, picked=candidates.filter(x=>x.tasks[i]>0&&!seen.has(x.key)&&seen.add(x.key)).slice(0,3);
+ $('goal').textContent=D.questions[tid].text;
+ const noMatch=candidates.length?'符合显存条件的档位在这题上都未成功，暂不推荐。':'没有符合显存条件的本地实测配置。';
+ $('suggestions').innerHTML=picked.map(x=>'<button type="button" data-choice="'+escape(x.id)+'"><b>'+escape(x.short)+' · '+escape(x.effort)+'　↘</b><small>'+escape(x.quant)+'　/　峰值 '+fmt(x.gpu_gib,2)+' GiB</small><strong>'+x.tasks[i]+' / 3　·　'+fmt(x.task_scores[i],2)+' 分</strong><small>本题严重误操作 '+x.task_forbidden[i]+' 次　·　耗时中位数 '+fmt(x.task_seconds[i])+' 秒</small></button>').join('')||'<div class="no-match">'+noMatch+'</div>';
+}
+if(D.seats.some(x=>x.lane==='gpu'&&x.task_seconds)){
+ $('useCase').innerHTML=qids.map((id,i)=>'<option value="'+i+'">'+id+'　'+escape(D.questions[id].title)+'</option>').join('');
+ $('useCase').value='21';
+ $('useCase').onchange=suggest;
+ $('limit').oninput=suggest;
+ $('suggestions').onclick=e=>{
+  const b=e.target.closest('[data-choice]');if(!b)return;
+  tab='本地';which=Number($('useCase').value);chosen=b.dataset.choice;
+  $('filter').value='';$('mode').value='all';$('order').value='score';render();pick(chosen,true);
+ };
+ suggest();
+}else $('finder').hidden=true;
 function render(){
  const q=$('filter').value.toLowerCase().trim(),order=$('order').value;
  let rr=D.seats.filter(x=>(tab==='全部'||(tab==='本地'&&x.lane==='gpu')||tab===x.tier)&&[x.key,x.short,x.name,x.quant,x.engine,x.effort].join(' ').toLowerCase().includes(q));

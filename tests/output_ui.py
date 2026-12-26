@@ -43,6 +43,17 @@ def run():
         assert pg.locator("#heat button").count() == 24
         pg.locator('#heat [data-i="21"]').click()
         assert "软件设置" in pg.inner_text("#task")
+        pg.locator("#finder summary").click()
+        pg.fill("#limit", "0.5")
+        assert not pg.locator("[data-choice]").count()
+        pg.fill("#limit", "")
+        pg.select_option("#useCase", "21")
+        assert 1 <= pg.locator("[data-choice]").count() <= 3
+        assert "软件设为" in pg.inner_text("#goal")
+        pg.locator("[data-choice]").first.click()
+        assert "软件设置" in pg.inner_text("#task")
+        pg.select_option("#useCase", "23")
+        assert "巡检包" in pg.inner_text("#goal")
         for width in (1440, 390):
             pg.set_viewport_size(dict(width=width, height=920))
             assert pg.evaluate("document.body.scrollWidth<=innerWidth")
