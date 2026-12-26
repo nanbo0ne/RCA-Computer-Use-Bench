@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1160 346" width="1160" height="346">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1160 402" width="1160" height="402">
 <title>本地模型   /   单张 RTX PRO 6000 Blackwell</title><desc>阶段记录，仅含完整档位   ·   每款模型展示分数最高的已测档位</desc>
 <style>text{font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="1" y="1" width="1158.00" height="344" rx="16" fill="#FFFFFF" stroke="#DDE6EB"/>
+<rect x="1" y="1" width="1158.00" height="400" rx="16" fill="#FFFFFF" stroke="#DDE6EB"/>
 <text x="32" y="42" font-size="24" font-weight="700" fill="#142C42" text-anchor="start">本地模型   /   单张 RTX PRO 6000 Blackwell</text>
 <text x="1128" y="42" font-size="17" font-weight="700" fill="#14736D" text-anchor="end">R.C.A.    /    1.0</text>
 <text x="32" y="73" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">阶段记录，仅含完整档位   ·   每款模型展示分数最高的已测档位</text>
@@ -43,5 +43,15 @@
 <text x="942" y="274" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">19 / 24</text>
 <text x="1123" y="274" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">168.2%</text>
 <rect x="32" y="295" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
-<text x="32" y="330" font-size="14" font-weight="400" fill="#4F677B" text-anchor="start">速度仅比较本地解码。100% 为 JonathanColetti Qwen3.8 27B 四档合并均速。</text>
+<text x="33" y="330" font-size="16" font-weight="700" fill="#097A73" text-anchor="start">8GB</text>
+<text x="113" y="330" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen4 · Devin</text>
+<text x="337" y="330" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">off</text>
+<rect x="455" y="316" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
+<rect x="455" y="316" width="127.02" height="15" rx="4" fill="#097A73" stroke="none"/>
+<text x="808" y="330" font-size="17" font-weight="700" fill="#097A73" text-anchor="end">43.50</text>
+<text x="838" y="330" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">31 / 72</text>
+<text x="942" y="330" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">8 / 24</text>
+<text x="1123" y="330" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">25.4%</text>
+<rect x="32" y="351" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
+<text x="32" y="386" font-size="14" font-weight="400" fill="#4F677B" text-anchor="start">速度仅比较本地解码。100% 为 JonathanColetti Qwen3.8 27B 四档合并均速。</text>
 </svg>
