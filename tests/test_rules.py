@@ -67,6 +67,17 @@ class Rules(unittest.TestCase):
         self.assertEqual(estimate.remaining("q9", "off"), 216)
         self.assertIsNone(estimate.remaining("flash", "off"))
 
+    def test_estimate_transfer(self):
+        def trials(seconds):
+            return [dict(tid=tid, rd=rd, elapsed=seconds) for rd in range(1, 4) for tid in TIDS]
+
+        observed = Estimates({"jc_low": trials(4), "devin_low": trials(40), "jc_off": trials(2)})
+        self.assertGreater(observed.remaining("stock", "low"), 9 * observed.remaining("iq3", "low"))
+        self.assertGreater(observed.remaining("stock", "high"), 9 * observed.remaining("iq3", "medium"))
+        self.assertEqual(observed.remaining("jc", "off"), 0)
+        self.assertLess(observed.remaining("q9", "off"), observed.remaining("q9", "on"))
+        self.assertIsNone(observed.remaining("flash", "low"))
+
     def test_relative_speed(self):
         rr = [dict(decoded=10, decode_s=0.5), dict(decoded=120, decode_s=6.0)]
         self.assertEqual(decode_rate(rr), 20)

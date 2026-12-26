@@ -2,7 +2,7 @@
 
 from collections import Counter, defaultdict
 
-from .roster import TIDS, lane
+from .roster import MODELS, TIDS, lane
 
 WEIGHTS = {"E": 0.25, "M": 0.35, "R": 0.40}
 
@@ -64,6 +64,22 @@ class Estimates:
     @staticmethod
     def groups(key, level, tid):
         path = lane(key)
+        if path == "gpu":
+            # A new thinking level inherits this engine's other thinking runs.
+            # Its off runs and the timings of unrelated engines stay separate.
+            engine = MODELS[key]["engine"]
+            thinking = level != "off"
+            return [
+                (path,),
+                ("gpu-mode", thinking),
+                ("engine", engine, thinking),
+                ("engine-section", engine, thinking, tid[0]),
+                ("engine-task", engine, thinking, tid),
+                ("engine-effort-section", engine, level, tid[0]),
+                ("engine-effort-task", engine, level, tid),
+                ("section", key, level, tid[0]),
+                ("question", key, level, tid),
+            ]
         return [
             (path,),
             (path, level),
@@ -76,7 +92,10 @@ class Estimates:
 
     def seconds(self, key, level, tid):
         estimate = None
-        for group, prior in zip(self.groups(key, level, tid), (0, 8, 3, 1, 18, 4, 0.15)):
+        # Shrink small groups towards broader historical averages. Once a task
+        # has been seen for this exact seat, the observed duration dominates.
+        priors = (0, 8, 4, 3, 1, 15, 2, 4, 0.15) if lane(key) == "gpu" else (0, 8, 3, 1, 18, 4, 0.15)
+        for group, prior in zip(self.groups(key, level, tid), priors, strict=True):
             count = self.counts[group]
             if count:
                 estimate = (self.sums[group] + prior * (estimate or 0)) / (count + prior)
