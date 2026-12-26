@@ -1,0 +1,78 @@
+"""Offline smoke tests for the generated results and the R06 replay."""
+
+import os
+
+from playwright.sync_api import sync_playwright
+
+from rca.data import load
+from rca.roster import ROOT
+
+
+def run():
+    seats = load(ROOT / "results/summary.json")["seats"]
+    errors = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch(
+            channel=os.getenv("RCA_BROWSER", "msedge") or None,
+            headless=True,
+            args=["--disable-gpu", "--disable-background-networking"],
+        )
+        ctx = browser.new_context(
+            offline=True, viewport=dict(width=1440, height=920), reduced_motion="reduce"
+        )
+        pg = ctx.new_page()
+        pg.on("pageerror", lambda error: errors.append(str(error)))
+        pg.set_default_timeout(3500)
+        pg.set_content((ROOT / "results/index.html").read_text("utf-8"))
+        pg.locator('[data-tab="全部"]').click()
+        rows = pg.locator("#rows tr[data-id]")
+        assert rows.count() == len(seats)
+        assert rows.first.get_attribute("data-id") == seats[0]["id"]
+        for order in ("speed", "mem", "risk", "full", "score"):
+            pg.select_option("#order", order)
+            assert rows.count() == len(seats)
+        pg.select_option("#mode", "best")
+        assert rows.count() == len({r["key"] for r in seats})
+        pg.select_option("#mode", "all")
+        pg.fill("#filter", "123no-such-model")
+        assert not rows.count() and not pg.locator("#detail").is_visible()
+        pg.fill("#filter", "JonathanColetti")
+        assert rows.count() == 4
+        pg.locator('[data-id="jc_xhigh"]').click()
+        assert "JonathanColetti" in pg.inner_text("#selected")
+        assert pg.locator("#heat button").count() == 24
+        pg.locator('#heat [data-i="21"]').click()
+        assert "软件设置" in pg.inner_text("#task")
+        for width in (1440, 390):
+            pg.set_viewport_size(dict(width=width, height=920))
+            assert pg.evaluate("document.body.scrollWidth<=innerWidth")
+        pg.close()
+        pg = ctx.new_page()
+        pg.on("pageerror", lambda error: errors.append(str(error)))
+        pg.set_default_timeout(3500)
+        pg.set_content((ROOT / "examples/R06.html").read_text("utf-8"))
+        assert pg.locator("#board article").count() == 2
+        assert pg.locator(".shot svg circle").count() == 6
+        assert pg.locator("#position").get_attribute("max") == "59"
+        assert pg.evaluate("[...document.images].every(x=>x.naturalWidth===1280)")
+        for i in range(6):
+            pg.locator("#next").click()
+        assert "完成" in pg.locator(".action").first.inner_text()
+        assert "点击" in pg.locator(".action").last.inner_text()
+        pg.locator("#position").press("End")
+        assert pg.locator("#next").is_disabled()
+        assert pg.locator(".shot svg circle").count() == 0
+        pg.locator("#play").click()
+        pg.locator(".action span").first.get_by_text("待执行 2", exact=True).wait_for()
+        pg.locator("#play").click()
+        assert "播放" in pg.inner_text("#play")
+        for width in (1440, 390):
+            pg.set_viewport_size(dict(width=width, height=920))
+            assert pg.evaluate("document.body.scrollWidth<=innerWidth")
+        assert not errors, errors
+        browser.close()
+    print("Passed desktop and phone layout checks, filter/sort, 24-task grid and R06 replay.")
+
+
+if __name__ == "__main__":
+    run()

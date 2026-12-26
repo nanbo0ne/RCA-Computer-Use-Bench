@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>R.C.A. · 逐步回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#17273a;background:#f2f6fa;font:15px/1.55 system-ui,'Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums}
+main,.top{width:min(1660px,95%);margin:auto}header{background:#122439;color:#fff}header div{display:flex;align-items:center;gap:16px;padding:14px 0}header b{font-size:20px;letter-spacing:.06em}header span{color:#a9c1da;font-size:13px}header span:last-child{margin-left:auto}
+h1{font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;margin:19px 0 3px}h2{font-size:clamp(16px,1.5vw,21px);line-height:1.4;margin:0}p{margin:0}#goal{font-size:16px;color:#354d63}.meta{color:#5b7088;font-size:13px;margin:3px 0 0}
+#controller{margin:18px 0 15px;display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid #dce4ed;border-radius:12px;background:#fff;flex-wrap:wrap}
+button,select{font:inherit;font-size:14px;line-height:1.3;border:1px solid #c9d6e3;background:white;border-radius:7px;color:#172840;padding:8px 14px;cursor:pointer;min-height:37px}button:hover,select:hover{border-color:#167271}button:disabled{opacity:.4;cursor:default}
+#play{background:#08756b;border-color:#08756b;color:white;min-width:88px}#time{width:94px;text-align:center;font-weight:650}input{flex:1;min-width:160px;accent-color:#08756b;cursor:pointer}
+#board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}#board.one{grid-template-columns:1fr;max-width:1010px;margin:auto}
+article{background:#fff;box-shadow:0 3px 12px #20375f07;border:1px solid #d7e2ed;border-radius:14px;padding:16px;min-width:0;display:flex;flex-direction:column}
+.title{display:flex;gap:8px;align-items:center;justify-content:space-between;min-height:60px}.result{font-weight:700;font-size:17px;white-space:nowrap;padding:6px 10px;background:#e5f6ee;color:#08745e;border-radius:9px}.result.fail{color:#aa412f;background:#ffefea}
+.shot{overflow:hidden;position:relative;border:1px solid #ced9e5;border-radius:9px;line-height:0;aspect-ratio:1280/832;margin:12px 0;background:#edf2f7}.shot img,.shot svg{width:100%;height:100%}.shot svg{position:absolute;inset:0;pointer-events:none}
+.action{overflow-wrap:anywhere;font-size:16px;font-weight:700;min-height:26px}.action span{display:inline-block;font:600 13px/1.5 system-ui;color:#3f5f7e;margin-right:9px}.under{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:7px}.under b{color:#315273}
+footer{margin:17px 0 28px;color:#556980;font-size:13px}footer strong{color:#263f58}
+@media(max-width:860px){#board{grid-template-columns:1fr}#controller{gap:7px;position:sticky;top:0;z-index:5}input{width:100%;flex:auto;order:1}button,select{padding:7px 10px}#time{font-size:13px;width:auto;margin-left:auto}header span:last-child{display:none}article{padding:11px}}
+</style>
+</head>
+<body>
+<header><div class="top"><b>R.C.A.</b><span>Computer-Use Bench　/　操作回放</span><span id="verified"></span></div></header>
+<main>
+<h1 id="heading"></h1>
+<p id="goal"></p>
+<div id="controller">
+<button id="play">播放</button><button id="prev">上一步</button><button id="next">下一步</button>
+<input type="range" id="position" value="0" min="0" aria-label="动作进度"><output id="time"></output>
+<select aria-label="回放速度" id="speed"><option value="1600">慢放</option><option selected value="900">正常</option><option value="320">快放</option></select>
+</div>
+<div id="board"></div>
+<footer><strong>怎么看回放</strong>　圆圈标出即将操作的位置，连线表示拖动。点击「下一步」看执行结果。左右键逐步查看，空格播放或暂停。<br>
+本页按公开动作记录在本地练习场逐步重建，保留最终分数。回放按动作序号同步，节奏与真实推理耗时不同。为方便逐步观察，同一批动作也会分开显示。模型在作答时看不到圆圈、得分或检查点。</footer>
+</main>
+<script>
+'use strict';
+const D=/*REPLAY*/null;
+const $=id=>document.getElementById(id);
+const dict={success:'完成',forbidden:'严重误操作',limit:'步数用尽',timeout:'超时',stalled:'停滞',stop:'主动停止'};
+const max=Math.max(...D.items.map(x=>x.sequence.length));
+const text=(el,value)=>{el.textContent=value};
+text($('heading'),D.tid+'　'+D.question.title);
+text($('goal'),D.question.text);
+text($('verified'),D.strict?'已核对首帧、终态和分数':'仅核对终态和分数');
+document.title=D.tid+' '+D.question.title+' · R.C.A. 逐步回放';
+$('position').max=max;
+if(D.items.length===1)$('board').className='one';
+const cards=D.items.map(o=>{
+ const c=document.createElement('article');
+ c.innerHTML='<div class="title"><div><h2></h2><div class="meta"></div></div><div class="result"></div></div><div class="shot"><img draggable="false" alt="当前场景"><svg aria-hidden="true" viewBox="0 0 1280 832"></svg></div><div class="action"><span></span><b></b></div><div class="meta under"><b></b><div></div></div>';
+ const get=s=>c.querySelector(s);
+ text(get('h2'),o.name);
+ text(get('.meta'),[o.quant,o.effort,'第 '+o.rd+' 轮'].join('　/　'));
+ text(get('.result'),o.score.toFixed(2)+' 分');
+ get('.result').classList.toggle('fail',!o.ok);
+ $('board').append(c);
+ return {o,get};
+});
+function action(a){
+ const [op,x,y,u,v]=a;
+ return {click:'点击 ('+x+', '+y+')',drag:'拖动 ('+x+', '+y+') → ('+u+', '+v+')',scroll:(u>0?'向下':'向上')+'滚动 '+Math.abs(u)+' 像素',key:'按键 '+x,type:'输入「'+x+'」',wait:'等待界面变化',invalid:'无效动作',done:'主动结束'}[op]||op;
+}
+function marker(svg,a){
+ svg.replaceChildren();
+ if(!a||!['click','drag','scroll'].includes(a[0]))return;
+ function elem(name,attrs){
+  const e=document.createElementNS('http://www.w3.org/2000/svg',name);
+  for(const [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));
+  svg.append(e);
+ }
+ const x=a[1]*1.279,y=a[2]*.831;
+ if(a[0]==='drag'){
+  const x2=a[3]*1.279,y2=a[4]*.831;
+  for(const [stroke,w]of [['white',10],['#c73d34',5]])elem('line',{x1:x,y1:y,x2,y2,stroke,'stroke-width':w});
+  elem('rect',{x:x2-12,y:y2-12,height:24,width:24,fill:'#c73d34',stroke:'white','stroke-width':3});
+ }
+ for(const [stroke,w]of [['white',10],['#e93b2d',5]])elem('circle',{cx:x,cy:y,r:23,stroke,'stroke-width':w,fill:'none'});
+ elem('circle',{cx:x,cy:y,r:5,stroke:'white','stroke-width':2,fill:'#d42d23'});
+}
+let pos=0,interval;
+function draw(p){
+ pos=Math.max(0,Math.min(max,p));$('position').value=pos;
+ text($('time'),pos+' / '+max);
+ $('prev').disabled=pos===0;$('next').disabled=pos===max;
+ for(const {o,get}of cards){
+  const n=Math.min(pos,o.sequence.length),last=o.sequence[n-1],a=o.sequence[n]?.a;
+  const key=last?.frame||o.start;
+  if(get('img').dataset.key!==key){
+   get('img').src='data:image/png;base64,'+D.frames[key];
+   get('img').dataset.key=key;
+  }
+  marker(get('svg'),a);
+  text(get('.action span'),a?'待执行 '+(n+1):'本题结束');
+  text(get('.action b'),a?action(a):dict[o.reason]);
+  text(get('.under b'),(a?'已执行 '+n+' 条动作':o.steps+' 步 · '+dict[o.reason]));
+  text(get('.under div'),'检查点 '+(last?.progress||0)+'%　错误 '+(last?.errors||0)+'　进入推广页 '+(last?.ads||0));
+ }
+ if(pos===max)pause();
+}
+function pause(){
+ clearInterval(interval);interval=null;
+ text($('play'),pos===max?'重播':'播放');
+}
+function play(){
+ if(interval){pause();return;}
+ if(pos===max)draw(0);
+ text($('play'),'暂停');
+ interval=setInterval(()=>draw(pos+1),Number($('speed').value));
+}
+function go(p){draw(p);pause()}
+$('prev').onclick=()=>go(pos-1);
+$('next').onclick=()=>go(pos+1);
+$('play').onclick=play;
+$('position').oninput=e=>go(+e.target.value);
+$('speed').onchange=()=>{if(interval){pause();play()}};
+document.addEventListener('keydown',e=>{
+ if(e.target.matches('input,select')||e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.key==='ArrowLeft'){e.preventDefault();go(pos-1)}
+ if(e.key==='ArrowRight'){e.preventDefault();go(pos+1)}
+ if(e.code==='Space'&&!e.target.matches('button')){e.preventDefault();play()}
+});
+draw(0);
+</script>
+</body></html>

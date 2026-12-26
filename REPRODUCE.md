@@ -106,3 +106,16 @@ Codex 特邀组需要能指定相应模型和思考档的子代理。先启动 `
 ```
 
 完整的[首发文件指纹](models/artifacts.json)可用于对照。若要检查模型是否是同一份量化与视觉组件，可运行 `python -m rca.fingerprints jc`。省略模型代号将顺序读取所有本地模型的主权重、指定配套组件与引擎，耗时取决于存储速度，只写出文件名、角色、字节数和 SHA-256，不复制模型。特邀组在 [GUEST.md](GUEST.md) 中给出了与预设接口配套的参赛说明，示例命令假定当前目录是仓库根目录。
+
+## 逐步对照两份操作记录
+
+下载仓库里的 [R06 回放](examples/R06.html)，用浏览器打开即可逐步对比同一模型在 low 和 xhigh 两个思考档中的表现。红圈标出下一步目标，操作后显示当前检查点和错误数。画面由题库与动作记录重建。显式展示同批次内的每一步，时间轴与模型原始思考耗时无关。
+
+用本机的 Edge 和 Playwright 就能生成其他对照，无需模型、密钥或联网。按 [ranking.csv](results/ranking.csv) 的 `id` 选取一个或两个完整档位。下面第一条命令生成同一题第 1 轮的并排回放，第二条对照同一档在不同轮次的操作。默认输出到运行目录下的 `watch.html`，指定 `--out` 可换文件名。
+
+```powershell
+.\.venv\Scripts\python.exe -m rca.watch R06 jc_low jc_xhigh --out compare.html
+.\.venv\Scripts\python.exe -m rca.watch R05 flash_low flash_low --round 1 --other-round 3 --out rounds.html
+```
+
+默认检查题目、首帧、完成状态与分数。如果字体或浏览器不同，可加 `--ignore-image-hash` 只跳过首帧像素检查。重建结果与记录的判分不一致时停止生成。通过 `--from-dir` 可改用自己导出的目录。

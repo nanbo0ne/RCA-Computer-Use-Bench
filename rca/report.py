@@ -45,6 +45,7 @@ FIELDS = [
     "gpu_gib",
     "board_gib",
     "speed_pct",
+    "capped_calls",
     "engine",
     "initial",
 ]
@@ -59,6 +60,10 @@ def speed_pct(rows, ref):
     return round(100 * speed / ref, 1) if ref and speed else None
 
 
+def caps(x):
+    return sum(turn.get("finish") == "length" for turn in x["turns"]) if "turns" in x else None
+
+
 def public_trial(x, ref):
     # Explicit keys only. Do not pass through prompts, secrets, transcripts, timing
     # counters, absolute throughput, paths, raw engine logs, or internal identifiers.
@@ -67,6 +72,7 @@ def public_trial(x, ref):
         gpu_gib=gib(x.get("gpu_delta")),
         board_gib=gib(x.get("gpu_peak")),
         speed_pct=speed_pct([x], ref),
+        capped_calls=caps(x),
         points=x["points"],
         actions=x["actions"],
     )
@@ -88,6 +94,8 @@ def summarize(seat, rr, ref):
         lane=lane(k),
         effort=effort,
         speed_pct=speed_pct(rr, ref),
+        capped_trials=sum(bool(caps(x)) for x in rr) if lane(k) != "guest" else None,
+        capped_calls=sum(caps(x) or 0 for x in rr) if lane(k) != "guest" else None,
         gpu_gib=gib(max(x.get("gpu_delta", 0) for x in rr)),
         board_gib=gib(max(x.get("gpu_peak", 0) for x in rr)),
         gpu_method=sorted({x["gpu_method"] for x in rr if x.get("gpu_method")}),

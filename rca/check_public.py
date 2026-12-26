@@ -107,6 +107,18 @@ def check_report(folder, strict=False, questions=None):
             len(rr) == TOTAL and len({(r["rd"], r["tid"]) for r in rr}) == TOTAL,
             "missing or duplicate trial " + key,
         )
+        if "capped_trials" in item:
+            if item["lane"] == "guest":
+                check(
+                    item["capped_trials"] is None and item["capped_calls"] is None,
+                    "guest counters " + key,
+                )
+            else:
+                check(
+                    item["capped_trials"] == sum(bool(x["capped_calls"]) for x in rr),
+                    "capped trials " + key,
+                )
+                check(item["capped_calls"] == sum(x["capped_calls"] for x in rr), "capped calls " + key)
         for k, v in describe(rr).items():
             check(item[k] == v, f"summary mismatch {key} {k}")
         check(
