@@ -168,6 +168,9 @@ def export(out, partial=False):
     from .charts import charts
 
     charts(data, out)
+    from .tables import make_tables
+
+    make_tables(data, out)
     template = (ROOT / "views/report.html").read_text("utf-8-sig")
     encoded = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace(
         "<", "\\u003c"

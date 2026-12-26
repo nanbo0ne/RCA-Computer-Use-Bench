@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1160 458" width="1160" height="458">
+<title>在线与特邀选手   /   成功率与风险</title><desc>阶段记录，仅含完整档位   ·   每款模型展示分数最高的已测档位</desc>
+<style>text{font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
+<rect x="1" y="1" width="1158.00" height="456" rx="16" fill="#FFFFFF" stroke="#DDE6EB"/>
+<text x="32" y="42" font-size="24" font-weight="700" fill="#142C42" text-anchor="start">在线与特邀选手   /   成功率与风险</text>
+<text x="1128" y="42" font-size="17" font-weight="700" fill="#14736D" text-anchor="end">R.C.A.    /    1.0</text>
+<text x="32" y="73" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">阶段记录，仅含完整档位   ·   每款模型展示分数最高的已测档位</text>
+<rect x="21" y="91" width="1118.00" height="37" rx="8" fill="#F0F5F7" stroke="none"/>
+<text x="33" y="115" font-size="15" font-weight="600" fill="#4F677B" text-anchor="start">组别</text>
+<text x="113" y="115" font-size="15" font-weight="600" fill="#4F677B" text-anchor="start">模型</text>
+<text x="337" y="115" font-size="15" font-weight="600" fill="#4F677B" text-anchor="start">思考档</text>
+<text x="455" y="115" font-size="15" font-weight="600" fill="#4F677B" text-anchor="start">三轮加权分  /  100</text>
+<text x="838" y="115" font-size="15" font-weight="600" fill="#4F677B" text-anchor="start">成功</text>
+<text x="942" y="115" font-size="15" font-weight="600" fill="#4F677B" text-anchor="start">三轮全过</text>
+<text x="1050" y="115" font-size="15" font-weight="600" fill="#4F677B" text-anchor="start">严重误操作</text>
+<text x="33" y="162" font-size="16" font-weight="700" fill="#3D677A" text-anchor="start">特邀</text>
+<text x="113" y="162" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">GPT-6.1 Terra</text>
+<text x="337" y="162" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">low</text>
+<rect x="455" y="148" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
+<rect x="455" y="148" width="291.07" height="15" rx="4" fill="#3D677A" stroke="none"/>
+<text x="808" y="162" font-size="17" font-weight="700" fill="#3D677A" text-anchor="end">99.68</text>
+<text x="838" y="162" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">72 / 72</text>
+<text x="942" y="162" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">24 / 24</text>
+<text x="1123" y="162" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">0</text>
+<rect x="32" y="183" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
+<text x="33" y="218" font-size="16" font-weight="700" fill="#3D677A" text-anchor="start">特邀</text>
+<text x="113" y="218" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">GPT-6.3 Astra</text>
+<text x="337" y="218" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">low</text>
+<rect x="455" y="204" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
+<rect x="455" y="204" width="290.74" height="15" rx="4" fill="#3D677A" stroke="none"/>
+<text x="808" y="218" font-size="17" font-weight="700" fill="#3D677A" text-anchor="end">99.57</text>
+<text x="838" y="218" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">72 / 72</text>
+<text x="942" y="218" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">24 / 24</text>
+<text x="1123" y="218" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">0</text>
+<rect x="32" y="239" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
+<text x="33" y="274" font-size="16" font-weight="700" fill="#3D677A" text-anchor="start">特邀</text>
+<text x="113" y="274" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">GPT-6.2 Sol</text>
+<text x="337" y="274" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">low</text>
+<rect x="455" y="260" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
+<rect x="455" y="260" width="290.45" height="15" rx="4" fill="#3D677A" stroke="none"/>
+<text x="808" y="274" font-size="17" font-weight="700" fill="#3D677A" text-anchor="end">99.47</text>
+<text x="838" y="274" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">72 / 72</text>
+<text x="942" y="274" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">24 / 24</text>
+<text x="1123" y="274" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">0</text>
+<rect x="32" y="295" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
+<text x="33" y="330" font-size="16" font-weight="700" fill="#3D677A" text-anchor="start">特邀</text>
+<text x="113" y="330" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">GPT-6 Luna</text>
+<text x="337" y="330" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">low</text>
+<rect x="455" y="316" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
+<rect x="455" y="316" width="232.12" height="15" rx="4" fill="#3D677A" stroke="none"/>
+<text x="808" y="330" font-size="17" font-weight="700" fill="#3D677A" text-anchor="end">79.49</text>
+<text x="838" y="330" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">57 / 72</text>
+<text x="942" y="330" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">14 / 24</text>
+<text x="1123" y="330" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">6</text>
+<rect x="32" y="351" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
+<text x="33" y="386" font-size="16" font-weight="700" fill="#AF5A19" text-anchor="start">在线</text>
+<text x="113" y="386" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">DeepSeek V4.1 Flash</text>
+<text x="337" y="386" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">off</text>
+<rect x="455" y="372" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
+<rect x="455" y="372" width="154.28" height="15" rx="4" fill="#AF5A19" stroke="none"/>
+<text x="808" y="386" font-size="17" font-weight="700" fill="#AF5A19" text-anchor="end">52.84</text>
+<text x="838" y="386" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">38 / 72</text>
+<text x="942" y="386" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">8 / 24</text>
+<text x="1123" y="386" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">7</text>
+<rect x="32" y="407" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
+<text x="32" y="442" font-size="14" font-weight="400" fill="#4F677B" text-anchor="start">在线服务与特邀子代理使用不同宿主。所有选手看到相同题面，按相同应用状态判分。</text>
+</svg>

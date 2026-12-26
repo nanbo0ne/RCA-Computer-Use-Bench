@@ -2,15 +2,35 @@
 
 **Reasoning & Computing Agent**　·　面向中文用户的纯视觉电脑操作横评　·　v1.0
 
-> 首轮横评正在运行。15 个模型，63 个独立思考档，共 4,536 次任务。只有三轮齐全、判分和首屏一致性通过检查的选手才进入正式榜。
+> **首轮横评进行中。** 本次发布包含 7 个已经完成三轮的配置，共 504 个题次。完整计划覆盖 15 款模型、63 个独立思考档、4,536 个题次。其余档位跑完后更新，不把缺测当作零分。
 
 用户在屏幕上能看到什么，参赛模型就看到什么。选手根据截图决定点击、拖放、滚动、输入、等待或停止。执行端只允许对隔离练习场施加上述输入，不能访问用户桌面或真实网站。判分端检查实际状态，单纯回复「已完成」不能得分。
 
-- [24 道公开题目](views/tests.json)　·　[练习场](views/arena.html)　·　[参赛模型与量化](rca/roster.py)
+- [24 道公开题目及原始截图](questions/README.md)　·　[练习场](views/arena.html)　·　[参赛模型与量化](rca/roster.py)
 - 本地引擎使用单张 RTX PRO 6000 Blackwell Workstation Edition。8GB、16GB、16GB+ 是建议配置组别。Qwen4 的两种 Strata 配置按约定归在 8GB 组，另列实际占用。
 - 每题重新初始化。三次题面和障碍相同，初级、动态交互、情境挑战分别占 25%、35%、40%。正式榜以任务表现优先，另报成功率和稳定性。
 - 本地均速以 JonathanColetti Qwen3.8-27B Uncensored Q5_K_M（带 MTP）的各有效档实测汇总为 100%。只在本机进度面板显示具体 TPS。云端不估算显存。
 - DeepSeek Harness 通过受限视觉工具执行本地和 DeepSeek 选手的决策。GPT 特邀使用 Codex 子代理单列。没有高级题，所有参与者的题面完全相同。
+
+## 阶段成绩
+
+[逐档成绩表](results/README.md)　·　[下载交互成绩册](https://github.com/nanbo0ne/RCA-Computer-Use-Bench/raw/refs/heads/main/results/index.html)　·　[汇总 CSV](results/ranking.csv)　·　[动作记录](results/traces.json)
+
+将成绩册保存为 HTML 后直接在浏览器打开，可以按组别、量化、思考档和稳定性筛选。点选模型，再点热力图中的题号，就能看到该题的指令和实际成功次数。
+
+**先看成功率，再看误操作。** 以首批跑完的本地模型为例，JonathanColetti Qwen3.8-27B Q5_K_M 开启 low 后从 48/72 提升到 60/72，拟真页面均分从 42.02 提升到 73.30。两个档位各有 6 次严重误操作。对于要求不能错下附件、不能付款的操作，这一列和总分同样值得看。
+
+![本地单卡组阶段数据](results/local.svg)
+
+**特邀组的前三款低思考档都完成了 72/72。** 这套基础和中级题在高分段的区分能力有限，更适合看具体任务稳定性。DeepSeek Flash 与 Codex 特邀组的执行宿主不同，不能单从名次归因于模型。
+
+![特邀与在线选手阶段数据](results/guest.svg)
+
+## 在测哪些界面
+
+| 初级控件 · 拖拽归档 | 动态交互 · 遮挡输入 | 拟真页面 · 软件下载站 |
+|---|---|---|
+| [![拖拽归档](questions/screens/E05.png)](questions/screens/E05.png) | [![遮挡输入](questions/screens/M03.png)](questions/screens/M03.png) | [![软件下载站](questions/screens/R01.png)](questions/screens/R01.png) |
 
 [评分和测量口径](METHODOLOGY.md)　·　[在自己的机器上复测](REPRODUCE.md)　·　[开源许可](LICENSE)
 

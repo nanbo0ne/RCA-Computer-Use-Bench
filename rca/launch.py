@@ -108,6 +108,12 @@ def strata_config(key, directory, slots):
             args[args.index(flag) + 1] = str(value)
         else:
             args.extend([flag, str(value)])
+    # Work with a copy so the engine cannot update the user's expert profile.
+    if "--expert-profile" in args:
+        idx = args.index("--expert-profile") + 1
+        local = directory / "expert-profile.bin"
+        put(local, Path(args[idx]).read_bytes())
+        args[idx] = str(local)
     if "--resident-experts" in args:
         args.remove("--resident-experts")
     cfg.update(host="127.0.0.1", port=LLM_PORT, parallel=1, gpu=0, log=str(directory / "engine.log"))

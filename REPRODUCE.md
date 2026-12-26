@@ -94,3 +94,14 @@ Codex 特邀组需要能指定相应模型和思考档的子代理。先启动 `
 - `trials.csv` 每行一次操作任务，含题号、轮次、得分、成功状态、停止原因、步数、错误计数、耗时、显存、速度百分比、引擎和首帧指纹。
 - `traces.json` 除单题结果外还保留实际执行的动作与四项分数。仅记录可观察的输入，未保存内部思维文本。
 - `local.svg`、`guest.svg` 和 `tasks.svg` 为 GitHub 自带的静态榜单与热力图。离线网页从导出的汇总数据生成，无第三方脚本或网络依赖。
+
+## 复核别人发布的成绩
+
+无需提供密钥或本地模型。下载完整仓库后运行以下命令即可检查 PNG 首帧、每个档位三轮数据是否齐全、分项加总、逐题热力图、CSV 和交互页是否一致。有些操作会让浏览器产生原生滚动，回放会在滚动键后等待视口停稳。
+
+```powershell
+.\.venv\Scripts\python.exe -m rca.check_public results --questions questions
+.\.venv\Scripts\python.exe -m rca.replay results/traces.json
+```
+
+若要检查模型是否是同一份量化与视觉组件，可运行 `python -m rca.fingerprints jc`。省略模型代号将顺序读取所有本地模型的主权重、指定配套组件与引擎，耗时取决于存储速度，只写出文件名、角色、字节数和 SHA-256，不复制模型。特邀组在 [GUEST.md](GUEST.md) 中给出了与预设接口配套的参赛说明，示例命令假定当前目录是仓库根目录。

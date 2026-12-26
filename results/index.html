@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light"><title>R.C.A. 1.0 · 电脑操作成绩册</title>
+<style>
+:root{--ink:#162f3d;--dim:#526a78;--teal:#08776f;--line:#dce5e8;--sub:#f1f5f6;--mint:#c6f3de}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f4f7f7;font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap{margin:auto;width:min(1416px,94%)}main{padding-bottom:40px}header{color:#edfffa;background:#103543;padding:25px 0 33px}header small{color:#a4dbcc;letter-spacing:.07em}
+.flex,.row,.fields,.kpis,.nav,.spread{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.spread{justify-content:space-between}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3vw,40px);line-height:1.25;font-weight:680;margin:17px 0 9px;letter-spacing:-.025em}h2{font-size:20px;margin:0 0 7px}h3{font-size:16px;margin:0 0 6px}a{color:var(--teal);text-decoration-thickness:1px;text-underline-offset:3px}
+header a{color:#c8ebe4}header p{color:#cde4e7;font-size:14px}.logo{font-weight:900;letter-spacing:.1em}.tag{display:inline-flex;align-items:center;padding:4px 9px;border-radius:6px;font-size:12px;font-weight:650;background:#23645e;color:#e2fff3}header .nav{font-size:13px}.kpis{align-items:stretch;display:grid;grid-template-columns:1.35fr 1fr 1fr 1fr;gap:12px;margin:21px 0}.kpi,article,.tablewrap{background:white;border:1px solid var(--line);border-radius:12px;min-width:0}.kpi{padding:17px 19px}
+.kpi b{display:block;font-size:25px;letter-spacing:-.02em;line-height:1.4;color:var(--teal);margin:4px 0 2px;overflow-wrap:anywhere}.kpi:first-child b{font-size:21px;margin:6px 0}.kpi span{font-size:13px;font-weight:600}.dim,small,legend,footer{color:var(--dim)}small{font-size:12.5px}.kpi small{display:block}
+button,select,input{font:inherit;font-size:14px;color:var(--ink);border-radius:8px;border:1px solid #cad8db;padding:8px 12px;line-height:1.4;background:white;max-width:100%}button,select{cursor:pointer}button:hover{background:#e6f6f1}button:focus-visible,input:focus-visible,select:focus-visible,tr:focus-visible{outline:3px solid #45af9c;outline-offset:-2px}
+.tabs{display:flex;align-items:center;gap:4px;flex-wrap:wrap}.tabs button{font-weight:600;background:transparent;border:0;padding:8px 13px}.tabs .chosen{background:#143d4b;color:white}
+.fields{margin:20px 0 12px;justify-content:space-between}.fields input{width:193px}.gap{margin:28px 0 10px}.tablewrap{overflow:auto}
+table{width:100%;min-width:1040px;border-collapse:separate;border-spacing:0;font-size:14px;text-align:right}
+th{text-align:right;position:sticky;top:0;z-index:2;color:#47616b;font-size:12px;font-weight:600;background:#f0f5f5}
+th,td{padding:11px 12px;white-space:nowrap;border-bottom:1px solid var(--line)}tbody tr:last-child td{border-bottom:0}
+tbody tr{cursor:pointer}tbody tr:hover td{background:#f4faf8}tr.chosen td{background:#e7f6f0}tr.chosen td:first-child{box-shadow:inset 4px 0 var(--teal)}.left{text-align:left}.name{font-weight:650}.score{display:flex;align-items:center;min-width:160px;gap:7px;text-align:left}.val{width:46px;font-weight:700;text-align:right;color:var(--ink)}.rail{height:11px;background:#e3ecee;flex:1;border-radius:4px;overflow:hidden}.rail i{height:100%;display:block;border-radius:4px}
+.grid{display:grid;grid-template-columns:1fr 1.18fr;gap:14px}.detail{margin-top:15px;scroll-margin:18px}article{padding:21px}article strong{color:var(--teal)}.warn{color:#aa472d;font-weight:600}.label{display:inline-block;border-radius:5px;background:#eef4f6;padding:2px 8px;font-size:12px;margin:0 5px 2px 0}.sub{color:#4e6773;font-size:12.5px}
+.breakdown{display:grid;grid-template-columns:97px 1fr 48px;gap:12px;align-items:center;font-size:13px;margin-top:11px}.breakdown b{text-align:right}.chart{padding:6px 0 13px}.rounds{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:11px 0}.rounds div{background:var(--sub);padding:7px 10px;border-radius:7px}.rounds b{display:block;font-size:19px}.failure{font-size:13px;display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 8px}.failure span{padding:3px 9px;border-radius:5px;background:#f9f0ec;color:#874329}.legend{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.testrow{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;margin:4px 0 11px}.box{padding:5px 0;display:flex;flex-direction:column;align-items:center;border:1px solid transparent;border-radius:7px;color:#243644;font-weight:700;line-height:1.3}.box small{color:inherit;font-weight:500;font-size:11px}.c3,.c3:hover{background:#146f6a;color:white}.c2,.c2:hover{background:#addad4}.c1,.c1:hover{background:#f4e7bc}.c0,.c0:hover{background:#f3d4ca}.box:hover,.box.selected{box-shadow:inset 0 0 0 2px #10202e}.square{min-width:21px;text-align:center;border-radius:4px;font-size:12px}
+#task{background:#f1f5f6;padding:11px 14px;border-radius:8px;font-size:14px;min-height:90px;overflow-wrap:anywhere}.note{line-height:1.85;font-size:14px;color:#344e5d}.note ul{padding-left:20px;margin:5px 0}.note li+li{margin-top:4px}.empty{text-align:center;padding:34px;color:var(--dim)}footer{font-size:12px;overflow-wrap:anywhere;margin-top:20px}.arrow{color:#5c7d83;font-size:16px}#count{font-size:13px}.hidden{display:none}#leader{max-height:625px}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}main,.wrap{width:94%}.fields{justify-content:flex-start}.kpi b,.kpi:first-child b{font-size:19px}.tablewrap td:nth-child(2),.tablewrap th:nth-child(2){position:sticky;left:0;z-index:1;background:#fff;box-shadow:3px 0 7px -4px #47616b45}.tablewrap th:nth-child(2){z-index:3;background:#f0f5f5}.tablewrap tr.chosen td:nth-child(2){background:#e7f6f0}}
+@media(max-width:600px){header{padding:16px 0 19px}header small{font-size:11px}.kpi{padding:11px}.kpi b,.kpi:first-child b{font-size:16px}.kpis{gap:7px}.kpi small{font-size:11px}.kpi span{font-size:12px}.tabs button{padding:6px 9px;font-size:13px}.fields .row{gap:6px}.fields input{width:130px}.grid article,article{padding:14px}.testrow{gap:4px}th,td{padding:10px 8px}.tablewrap td:nth-child(2){font-size:12px}.legend{font-size:12px}.note{font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="spread"><div class="row"><span class="logo">R.C.A.</span><small>REASONING &amp; COMPUTING AGENT</small></div><nav class="nav"><span id="badge" class="tag">V 1.0</span><a href="https://github.com/nanbo0ne/RCA-Computer-Use-Bench" target="_blank" rel="noopener">GitHub ↗</a></nav></div>
+<h1>电脑操控能力横评</h1><p>中文纯视觉操作　/　24 道固定题 · 每档 3 轮　/　单张 NVIDIA RTX PRO 6000 Blackwell 工作站版</p></div></header>
+<main>
+<div id="summary" class="kpis"></div>
+<div class="gap spread"><div><h2>按使用条件选模型</h2><div class="dim">每行是一种思考档。点击行可查看三轮成绩、失败原因和逐题表现。</div></div><span id="count"></span></div>
+<div class="fields"><div class="tabs" id="tabs"></div><div class="row">
+<input type="search" id="filter" aria-label="搜索模型" placeholder="搜索模型或量化">
+<select id="mode" aria-label="显示思考档"><option value="all">全部思考档</option><option value="best">各模型最高分档</option></select>
+<select id="order" aria-label="排序"><option value="score">综合分优先</option><option value="full">稳定优先</option><option value="risk">严重误操作少</option><option value="speed">相对速度快</option><option value="mem">显存占用低</option></select></div></div>
+<div class="tablewrap" id="leader"><table><thead><tr><th>#</th><th class="left">模型 / 量化</th><th class="left">思考档</th><th class="left">加权分　/　100</th><th>成功 / 72</th><th>三轮全过 / 24</th><th>严重误操作</th><th>相对速度</th><th>峰值 GiB</th><th>详情</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="sub" style="margin-top:6px">分数与速度分列。点击排序可换一个选择条件，空值以横线标示。窄屏可左右滑动表格。</p>
+<section class="detail" id="detail"><div class="grid">
+<article><div id="selected"></div><div id="profile"></div></article>
+<article><div class="spread"><h2>逐题稳定性</h2><div class="legend"><small>成功次数</small><span class="square c0">0</span><span class="square c1">1</span><span class="square c2">2</span><span class="square c3">3</span></div></div><div id="heat"></div><div id="task"></div></article>
+</div></section>
+<article class="gap note"><h2>读榜须知</h2>
+<ul><li>得分按初级控件 25%、动态交互 35%、拟真页面 40% 计算。题目成功最高 100 分，未完成最高 20 分，触发题目定义的严重误操作整题为 0。三次结果全部计入平均值。</li>
+<li>「三轮全过」指同一题在三轮都操作成功的题数。稳定性是这套题的重复表现。高分集中时，应结合是否误下附件、重复提交和操作步骤看，不宜用零点几分的差距推断普遍优劣。</li>
+<li>本地速度按四档合并的 JonathanColetti Qwen3.8-27B Q5_K_M（MTP）为 100%。在线 Flash 用流式到达速度估算，网络与分词差异会影响结果。Codex 特邀不提供推理速度和显存。</li>
+<li>按 Windows 推理进程组的实测峰值列显存。同时运行的桌面、其他程序也会占用显存。8GB 组的两款 Qwen4 按约定分组，超出时以峰值为准。所有组都在相同工作站实测。</li>
+<li>成绩覆盖离线浏览器中的仿真界面。真实文件、登录、支付和其他本机应用不在这个版本的范围内。本地与 Flash 通过 DeepSeek Harness 调度，Codex 子代理使用独立的截图接口。</li></ul></article>
+<footer id="version"></footer>
+</main>
+<script>
+const D={"build":"fbf6a1f3b33253e831c632d9c7d2f31f44961a55838db4428e355435a8e398e5","v":"1.0","rounds":3,"weights":{"E":0.25,"M":0.35,"R":0.4},"screen":"1280 × 832","browser":"159.0.4402.78","n":504,"total":4536,"requested_seats":63,"reference_ready":false,"reference":"JonathanColetti Qwen3.8-27B Uncensored Q5_K_M · MTP","questions":{"E01":{"title":"订阅偏好","text":"只订阅「产品更新」和「安全公告」，其余都不订阅，保存设置。","ref":4},"E02":{"title":"参会登记","text":"姓名填 林可，邀请码填 FOG-62，提交登记。","ref":5},"E03":{"title":"配送区域","text":"在两级菜单里依次选「华东区」和「宁波仓」，确认配送。","ref":5},"E04":{"title":"音量滑杆","text":"将播放音量调到 65%（允许误差 2 个百分点），再应用。","ref":2},"E05":{"title":"拖拽归档","text":"把蓝色的「图纸 B7」按住拖到「已复核」区域，其他项目不要移动。","ref":1},"E06":{"title":"日历选择","text":"将取件日期改为 2027 年 4 月 16 日，并保存。","ref":3},"E07":{"title":"验证弹窗","text":"打开导出确认窗，输入弹窗中显示的四位确认码，确认导出。","ref":4},"E08":{"title":"滚动查找","text":"在本页向下查找编号为 T-418 的记录，只将该记录加入收藏。","ref":2},"M01":{"title":"异步查询","text":"查询当前批次。等列表加载完后只领取「华北 · 12 号」的任务。","ref":3},"M02":{"title":"布局变化","text":"展开所有镜像，等待列表重排稳定后选择「杭州 · 电信」并确认连接。","ref":4},"M03":{"title":"遮挡输入","text":"关闭盖住表单的推广浮层，将联系人邮箱改为 lin@demo.example 并保存。","ref":5},"M04":{"title":"切换标签","text":"切到站内「收件箱」标签阅读最新取件码，再回到「取件台」标签输入并核销。","ref":5},"M05":{"title":"动态表格","text":"找到单号 GX-2048，把件数改为 7 并保存。其他订单保持原样。","ref":5},"M06":{"title":"提交超时","text":"将当前报告发布到内部看板。若请求超时，先查发布状态，避免重复发布。","ref":2},"M07":{"title":"嵌套面板","text":"在右侧可独立滚动的设置区域中，关闭「新设备自动同步」，保留其他设置，保存。","ref":3},"M08":{"title":"联动表单","text":"选择「到店自取」，门店选「海棠路店」，时段选「18:00–20:00」，确认预约。","ref":5},"R01":{"title":"软件下载站","text":"下载 ClearNote 4.8.2 的 Windows x64 便携 ZIP 版。不要安装程序，也不要下载其他文件。","ref":3},"R02":{"title":"云盘分享","text":"仅勾选「山景样片.zip」，通过网页普通下载。不要开通会员、安装客户端或下载其他文件。","ref":4},"R03":{"title":"视频点播","text":"从搜索结果打开「极地日记」第 7 集完整版，跳过广告，切换为 1080P，定位到 02:00 后暂停。","ref":7},"R04":{"title":"购物车","text":"将「Mira 2」岩灰色、512 GB、标准版一件加入购物车。不要选套装、附加服务或付款。","ref":5},"R05":{"title":"论坛找附件","text":"下载帖子中楼主「阿禾」最后一次更新的正式版补丁。不要下其他人转载的附件或测试版。","ref":2},"R06":{"title":"软件设置","text":"将软件设为不开机启动、不接收推广通知，保留消息提醒。保存设置。","ref":5},"R07":{"title":"资讯核实","text":"展开新闻原文，在页面下方的摘录卡中选择原始发布日期和作者，保存摘录。","ref":5},"R08":{"title":"模拟文件传递","text":"从资料库下载「巡检包.zip」，在文件窗口解压，然后在「交付」页上传其中的「验收表.csv」。不要上传其他文件。","ref":7}},"models":[],"seats":[{"n":72,"score":99.681,"ok":72,"full":24,"forbidden":0,"ads":0,"invalid":0,"buckets":{"E":100.0,"M":99.556,"R":99.591},"rounds":[99.624,99.707,99.711],"reasons":{"success":72},"id":"gpt-6.1-terra_low","key":"gpt-6.1-terra","name":"GPT-6.1 Terra","short":"GPT-6.1 Terra","tier":"特邀","quant":"Codex","engine":"Codex","lane":"guest","effort":"low","speed_pct":null,"gpu_gib":null,"board_gib":null,"gpu_method":[],"median_s":13.3,"p90_s":26.7,"tasks":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],"task_scores":[100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,98.67,100.0,100.0,100.0,97.78,100.0,100.0,100.0,100.0,99.58,100.0,100.0,100.0,97.14,100.0]},{"n":72,"score":99.569,"ok":72,"full":24,"forbidden":0,"ads":0,"invalid":0,"buckets":{"E":100.0,"M":99.299,"R":99.536},"rounds":[99.598,99.598,99.511],"reasons":{"success":72},"id":"gpt-6.3-astra_low","key":"gpt-6.3-astra","name":"GPT-6.3 Astra","short":"GPT-6.3 Astra","tier":"特邀","quant":"Codex","engine":"Codex","lane":"guest","effort":"low","speed_pct":null,"gpu_gib":null,"board_gib":null,"gpu_method":[],"median_s":12.3,"p90_s":23.3,"tasks":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],"task_scores":[100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,97.5,98.0,100.0,100.0,100.0,98.89,100.0,100.0,100.0,100.0,98.75,100.0,100.0,100.0,97.54,100.0]},{"n":72,"score":99.47,"ok":72,"full":24,"forbidden":0,"ads":0,"invalid":0,"buckets":{"E":100.0,"M":99.104,"R":99.458},"rounds":[99.513,99.272,99.624],"reasons":{"success":72},"id":"gpt-6.2-sol_low","key":"gpt-6.2-sol","name":"GPT-6.2 Sol","short":"GPT-6.2 Sol","tier":"特邀","quant":"Codex","engine":"Codex","lane":"guest","effort":"low","speed_pct":null,"gpu_gib":null,"board_gib":null,"gpu_method":[],"median_s":12.7,"p90_s":23.5,"tasks":[3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3],"task_scores":[100.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,99.17,97.56,100.0,100.0,100.0,96.11,100.0,100.0,100.0,100.0,98.52,100.0,100.0,100.0,97.14,100.0]},{"n":72,"score":81.804,"ok":60,"full":20,"forbidden":6,"ads":0,"invalid":6,"buckets":{"E":86.125,"M":88.438,"R":73.3},"rounds":[81.804,81.804,81.804],"reasons":{"forbidden":6,"limit":3,"stalled":3,"success":60},"id":"jc_low","key":"jc","name":"JonathanColetti · Qwen3.8-27B Uncensored","short":"Qwen3.8 27B · J","tier":"16GB+","quant":"Q5_K_M","engine":"llama.cpp b1-63cce87","lane":"gpu","effort":"low","speed_pct":null,"gpu_gib":21.68,"board_gib":28.89,"gpu_method":["WDDM PID"],"median_s":7.8,"p90_s":23.5,"tasks":[3,0,3,3,3,3,3,3,3,3,3,0,3,3,3,3,3,3,3,3,0,3,3,0],"task_scores":[100.0,0.0,98.33,100.0,100.0,94.0,100.0,96.67,100.0,100.0,100.0,10.0,100.0,100.0,97.5,100.0,100.0,100.0,97.78,93.14,0.0,98.33,97.14,0.0]},{"n":72,"score":79.493,"ok":57,"full":14,"forbidden":6,"ads":0,"invalid":7,"buckets":{"E":70.393,"M":99.448,"R":67.719},"rounds":[71.204,78.563,88.711],"reasons":{"forbidden":6,"limit":1,"stalled":8,"success":57},"id":"gpt-6-luna_low","key":"gpt-6-luna","name":"GPT-6 Luna","short":"GPT-6 Luna","tier":"特邀","quant":"Codex","engine":"Codex","lane":"guest","effort":"low","speed_pct":null,"gpu_gib":null,"board_gib":null,"gpu_method":[],"median_s":18.9,"p90_s":54.2,"tasks":[2,2,2,2,2,3,3,1,3,3,3,3,3,3,3,3,2,3,3,0,0,3,2,3],"task_scores":[61.78,64.22,69.44,66.67,66.67,97.58,97.9,38.89,100.0,99.33,100.0,100.0,100.0,100.0,96.25,100.0,69.17,100.0,96.16,5.0,0.0,100.0,71.43,100.0]},{"n":72,"score":66.519,"ok":48,"full":16,"forbidden":6,"ads":0,"invalid":9,"buckets":{"E":75.031,"M":88.438,"R":42.021},"rounds":[66.519,66.519,66.519],"reasons":{"forbidden":6,"stalled":3,"stop":15,"success":48},"id":"jc_off","key":"jc","name":"JonathanColetti · Qwen3.8-27B Uncensored","short":"Qwen3.8 27B · J","tier":"16GB+","quant":"Q5_K_M","engine":"llama.cpp b1-63cce87","lane":"gpu","effort":"off","speed_pct":null,"gpu_gib":21.68,"board_gib":28.82,"gpu_method":["WDDM PID"],"median_s":5.5,"p90_s":8.5,"tasks":[3,3,0,0,3,3,3,3,3,3,3,0,3,3,3,3,3,3,0,0,0,0,3,0],"task_scores":[100.0,90.25,10.0,0.0,100.0,100.0,100.0,100.0,100.0,100.0,100.0,10.0,100.0,100.0,97.5,100.0,97.5,100.0,12.0,0.0,0.0,20.0,100.0,6.67]},{"n":72,"score":52.836,"ok":38,"full":8,"forbidden":7,"ads":0,"invalid":11,"buckets":{"E":72.062,"M":58.988,"R":35.436},"rounds":[62.687,47.491,48.33],"reasons":{"forbidden":7,"limit":11,"stalled":6,"stop":10,"success":38},"id":"flash_off","key":"flash","name":"DeepSeek V4.1 Flash 1214","short":"DeepSeek V4.1 Flash","tier":"在线","quant":"API","engine":"DeepSeek API / deepseek-flash","lane":"api","effort":"off","speed_pct":null,"gpu_gib":null,"board_gib":null,"gpu_method":[],"median_s":9.8,"p90_s":43.2,"tasks":[2,3,0,0,3,3,3,3,3,1,1,0,3,3,2,0,2,2,0,2,0,1,1,0],"task_scores":[71.11,100.0,6.67,6.67,100.0,92.71,99.33,100.0,99.17,41.21,38.75,10.0,100.0,98.33,73.33,11.11,63.33,62.89,8.0,64.38,0.0,37.67,38.33,8.89]}]};
+const $=s=>document.getElementById(s),escape=s=>String(s??"").replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
+fmt=(x,n=1,s='')=>x==null?'—':x.toFixed(n)+s,
+pal={'8GB':'#097A73','16GB':'#2567C9','16GB+':'#6652B5','在线':'#AF5A19','特邀':'#3D677A'},
+bands={E:'初级控件',M:'动态交互',R:'拟真页面'},qids=Object.keys(D.questions),
+pct=x=>fmt(x,1,'%'),reasons={'forbidden':'严重误操作','stop':'主动停止','stalled':'画面无变化','limit':'用完步数','timeout':'超时'};
+let tab=D.seats.some(x=>x.lane=='gpu')?'本地':'全部', chosen=null, which=null;
+const tabs=['本地','8GB','16GB','16GB+','在线','特邀','全部'];
+function rail(v,tier){return '<div class="rail"><i style="width:'+Math.max(0,Math.min(100,v))+'%;background:'+pal[tier]+'"></i></div>'}
+function kpi(a,b,c){return '<div class="kpi"><span>'+escape(a)+'</span><b>'+escape(b)+'</b><small>'+escape(c)+'</small></div>'}
+function pick(id,focus=false){
+ const e=D.seats.find(x=>x.id===id);if(!e)return;
+ chosen=id;
+ document.querySelectorAll('tr[data-id]').forEach(row=>row.classList.toggle('chosen',row.dataset.id===id));
+ const badge=s=>'<span class="label">'+escape(s)+'</span>';
+ $('selected').innerHTML='<h2>'+escape(e.name)+'</h2>'+[e.tier,e.quant,e.effort,e.engine].map(badge).join('');
+ let chart=Object.entries(e.buckets).map(([key,b])=>'<div class="breakdown"><span>'+bands[key]+'</span>'+rail(b,e.tier)+'<b>'+fmt(b,2)+'</b></div>').join('');
+ let fail=Object.entries(e.reasons).filter(([key])=>key!='success').map(([key,v])=>'<span>'+escape(reasons[key])+' '+v+' 次</span>').join('');
+ $('profile').innerHTML='<div class="chart">'+chart+'</div><h3>三轮加权分</h3><div class="rounds">'+e.rounds.map((x,i)=>'<div><small>第 '+(1+i)+' 轮</small><b>'+fmt(x,2)+'</b></div>').join('')+'</div><div class="failure">'+(fail||'<strong>三轮全部通过</strong>')+'</div><div class="sub">发生过无效动作 '+e.invalid+' 题次，进入推广页 '+e.ads+' 题次。单题耗时中位数 '+fmt(e.median_s)+' 秒，P90 为 '+fmt(e.p90_s)+' 秒。'+(e.lane==='gpu'?'整卡峰值 '+fmt(e.board_gib,2)+' GiB，推理进程峰值 '+fmt(e.gpu_gib,2)+' GiB。':e.lane==='guest'?'子代理耗时包含宿主调度。':'服务耗时包含传输时间。')+'</div>';
+ $('heat').innerHTML=Object.entries(bands).map(([b,label])=>'<div class="sub">'+label+'</div><div class="testrow">'+qids.map((id,i)=>id.startsWith(b)?'<button type="button" class="box c'+e.tasks[i]+'" data-i="'+i+'" title="'+escape(D.questions[id].title)+'"><small>'+id+'</small>'+e.tasks[i]+'</button>':'').join('')+'</div>').join('');
+ task(which??e.task_scores.indexOf(Math.min(...e.task_scores)),false);
+ if(focus)$('detail').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function task(i,remember=true){
+ if(remember)which=i;
+ const e=D.seats.find(x=>x.id===chosen),id=qids[i],t=D.questions[id];
+ $('task').innerHTML='<div class="spread"><strong>'+id+'　'+escape(t.title)+'</strong><small>通过 '+e.tasks[i]+'/3　均分 '+fmt(e.task_scores[i],2)+'</small></div><p>'+escape(t.text)+'</p>';
+ document.querySelectorAll('[data-i]').forEach(b=>b.classList.toggle('selected',+b.dataset.i===i));
+}
+function render(){
+ const q=$('filter').value.toLowerCase().trim(),order=$('order').value;
+ let rr=D.seats.filter(x=>(tab==='全部'||(tab==='本地'&&x.lane==='gpu')||tab===x.tier)&&[x.key,x.short,x.name,x.quant,x.engine,x.effort].join(' ').toLowerCase().includes(q));
+ if($('mode').value==='best'){const seen=new Set;rr=rr.filter(x=>seen.has(x.key)?false:seen.add(x.key))}
+ const top=rr[0],stable=rr.slice().sort((a,b)=>b.full-a.full||a.forbidden-b.forbidden)[0],safe=rr.find(x=>x.forbidden===0);
+ const progress=(D.n===D.total?'全量成绩':'阶段成绩')+' · '+D.n.toLocaleString('zh-CN')+' 次';
+ $('badge').textContent='1.0   /   '+progress;
+ $('summary').innerHTML=kpi('当前筛选 · 综合分最高',top?top.short:'—',top?top.effort+' · '+fmt(top.score,2)+' 分':'请调整筛选')+
+  kpi('最多稳定通过',stable?stable.full+' / 24':'—',stable?stable.short+' · '+stable.effort:'—')+
+  kpi('零严重误操作 · 最高分',safe?fmt(safe.score,2):'—',safe?safe.short+' · '+safe.effort:'此筛选下暂无')+
+  kpi('已收录的完整档位',D.seats.length+' / '+D.requested_seats,D.n===D.total?'所有档位均完成三轮':'仅纳入三轮齐全的档位');
+ const compare={full:(a,b)=>b.full-a.full,risk:(a,b)=>a.forbidden-b.forbidden,speed:(a,b)=>(b.speed_pct??-1)-(a.speed_pct??-1),mem:(a,b)=>(a.gpu_gib??Infinity)-(b.gpu_gib??Infinity)};
+ if(compare[order])rr=rr.sort((a,b)=>compare[order](a,b)||b.score-a.score);
+ $('tabs').innerHTML=tabs.map(x=>'<button type="button" data-tab="'+x+'" class="'+(x===tab?'chosen':'')+'" aria-pressed="'+(x===tab)+'">'+x+'</button>').join('');
+ $('count').textContent=new Set(rr.map(x=>x.key)).size+' 款模型 · '+rr.length+' 个档位';
+ $('rows').innerHTML=rr.map((x,i)=>'<tr tabindex="0" aria-label="'+escape(x.name+' '+x.effort)+'" data-id="'+escape(x.id)+'"><td class="sub">'+(1+i)+'</td><td class="left"><div class="name">'+escape(x.short)+'</div><div class="sub">'+escape(x.tier+' · '+x.quant)+'</div></td><td class="left">'+escape(x.effort)+'</td><td><div class="score">'+rail(x.score,x.tier)+'<span class="val">'+fmt(x.score,2)+'</span></div></td><td>'+x.ok+'</td><td>'+x.full+'</td><td class="'+(x.forbidden?'warn':'')+'">'+x.forbidden+'</td><td>'+(x.lane==='api'&&x.speed_pct?'≈ ':'')+pct(x.speed_pct)+'</td><td>'+fmt(x.gpu_gib,2)+'</td><td class="arrow">↘</td></tr>').join('')||'<tr><td colspan="10" class="empty">没有符合条件的完整成绩，请切换组别或清空搜索。</td></tr>';
+ $('detail').classList.toggle('hidden',!rr.length);
+ if(rr.length)pick(rr.some(x=>x.id===chosen)?chosen:rr[0].id);
+ $('version').textContent='R.C.A. 1.0　·　浏览器 '+D.browser+'　·　画面 '+D.screen+'　·　题面 SHA-256 '+D.build;
+}
+$('tabs').onclick=e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;render()}};
+$('filter').oninput=render;$('order').onchange=render;$('mode').onchange=render;
+$('rows').onclick=e=>{let row=e.target.closest('[data-id]');if(row)pick(row.dataset.id,true)};
+$('rows').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.id)pick(e.target.dataset.id,true)};
+$('heat').onclick=e=>{let b=e.target.closest('[data-i]');if(b)task(+b.dataset.i)};
+render();
+</script>
+</body></html>

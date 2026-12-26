@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import time
 from argparse import ArgumentParser
 from pathlib import Path
 
@@ -11,6 +12,32 @@ from .game import BUILD, Viewport, score
 from .roster import HOME, TIDS
 
 
+def replay_inputs(view, actions):
+    """Let browser-native scrolling finish before the next pointer target.
+
+    A fast replay has no model latency between decisions. Space and cursor keys
+    can animate the viewport for several frames even in reduced-motion mode.
+    This wait never calls the fixture clock and never changes the live runs.
+    """
+    pending = []
+    result = []
+    for i, action in enumerate(actions):
+        pending.append(action)
+        scroll = action[0] == "scroll" or (
+            action[0] == "key"
+            and action[1] in ("Space", "ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End")
+        )
+        if scroll or i == len(actions) - 1:
+            part, _ = view.act(pending)
+            result.extend(part)
+            if part[-1][1]["win"] or part[-1][1]["severe"] or part[-1][0][0] == "done":
+                break
+            pending = []
+            if scroll and i < len(actions) - 1:
+                time.sleep(0.30)
+    return result
+
+
 def replay(view, row, check_frame=True):
     tid = row["tid"]
     require(tid in TIDS, "unknown task")
@@ -18,7 +45,7 @@ def replay(view, row, check_frame=True):
     if check_frame:
         require(hashlib.sha256(image).hexdigest() == row["initial"], "first-frame mismatch")
     if row["actions"]:
-        result, _ = view.act(row["actions"])
+        result = replay_inputs(view, row["actions"])
         require(len(result) == len(row["actions"]), "extra actions after terminal state")
         bad = sum(int(z[2]) for z in result)
         v = result[-1][1]
@@ -81,7 +108,7 @@ def main():
         rows = [r for r in rows if r["seat"] in args.seat]
     require(rows, "no matching trials")
     stats = verify_trace(
-        rows, not args.ignore_image_hash, HOME / "replay-cache" if args.cache else None, True
+        rows, not args.ignore_image_hash, HOME / "replay-cache-v2" if args.cache else None, True
     )
     print("Replayed:", {k: v for k, v in stats.items() if k != "failures"})
     put(HOME / "replay-check.json", stats)
