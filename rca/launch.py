@@ -24,6 +24,27 @@ LOCAL = [k for k in MODELS if lane(k) == "gpu"]
 CACHE = {"devin": 768, "stock": 768, "sc117": 2048}
 
 
+def cache_size(value):
+    if value == "auto":
+        return value
+    if str(value).isdigit() and int(value) > 0:
+        return int(value)
+    raise argparse.ArgumentTypeError("expected auto or a positive number of expert slots")
+
+
+def check_cache_resume(key, slots, directory):
+    """Do not combine measurements from different expert placements in one seat."""
+    scored = sorted((HOME / "scores").glob(key + "_*/*.json"))
+    if not scored:
+        return
+    old = load(directory / "profile.json", {}).get("args", [])
+    previous = old[old.index("--expert-cache") + 1] if "--expert-cache" in old else None
+    if str(slots) != previous:
+        raise ValueError(
+            f"{key} uses --expert-cache {previous} in this run. Use a separate RCA_RUN_DIR for --slots {slots}."
+        )
+
+
 def local_env(directory):
     env = {
         k: v
@@ -185,6 +206,7 @@ def engine(key, slots=None, limit=900):
     else:
         if slots is None:
             slots = CACHE[key]
+        check_cache_resume(key, slots, directory)
         cmd, cwd, alias, label = strata_config(key, directory, slots)
         user = directory / "private"
         user.mkdir(exist_ok=True)
@@ -254,7 +276,11 @@ def complete(key):
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("models", nargs="+", choices=LOCAL)
-    cli.add_argument("--slots", type=int, help="Override Strata expert count on a separate run")
+    cli.add_argument(
+        "--slots",
+        type=cache_size,
+        help="Strata expert slots or auto, use a separate run directory for comparisons",
+    )
     cli.add_argument("--startup", type=int, default=900)
     cli.add_argument("--check", action="store_true", help="Check assets without loading weights")
     cli.add_argument(

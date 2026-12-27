@@ -56,6 +56,18 @@ python -m venv .venv
 - Strata 两个 Qwen4 版本使用相同的 `--expert-cache 768`、FP16 KV 和 MTP spec 2。引擎实际分配可能与参数有出入，Devin 与 Official 的加载日志均记录为 792 槽。SC117 设置 `--expert-cache 2048`、INT8 KV 和 MTP spec 4。三者的本次配置将视觉 token 上限设为 1,536。引擎读取的专家画像来自运行目录中的独立副本，原 profile 不改写。
 - Windows 独占显存由 WDDM 的 GPU Process Memory 计数器采样，包含服务进程及子进程。整卡同时用 NVML 采样，缺少进程计数时另标整卡增量。采样周期约 250 ms，极短峰值可能未捕获。显卡推理设备为索引 0。
 
+### 排查 Strata 速度
+
+1. 查看运行目录下的 `engines/<模型代号>/engine.log`。先搜索 `expert cache` 和 `pre-filled`，核对实际驻留显存的专家数。GPU 利用率很高时，仍可能有不少专家交给 CPU 或从文件调入。
+2. 在显存充足的机器上，使用另一个终端和单独的运行目录测量自动分配。先确认前一次服务已经退出。模型和精度保持相同，`auto` 会根据当时可用显存重新决定驻留数量。请勿把两种驻留方案的记录拼成一个思考档。
+3. 比较相同输入下的**动作、耗时和显存**。CPU 与 GPU 的浮点舍入可能不同。换了专家分配后，哪怕是温度 0，也不能保证与上次逐字相同。完整复测时应使用统一的启动配置。
+
+```powershell
+$env:RCA_RUN_DIR = Join-Path $PWD '.runs/compare-auto'
+.\.venv\Scripts\python.exe -m rca.launch stock --slots auto --check
+.\.venv\Scripts\python.exe -m rca.launch stock --slots auto
+```
+
 ## 云端与特邀模型
 
 `python -m rca.run flash` 读取进程环境中的 `DEEPSEEK_API_KEY`。请用自己的密钥，注意调用会计费。只通过官方接口发送合成题面与本题的动作历史。不要把密钥放在仓库、命令参数、截图或公开日志中。模型采用服务商的 `deepseek-flash` 别名，服务更新后请记录实际版本及运行日期。

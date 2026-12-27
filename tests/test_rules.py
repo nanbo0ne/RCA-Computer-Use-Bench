@@ -1,5 +1,6 @@
 """Offline invariants. No language model, GPU or API credentials required."""
 
+import argparse
 import json
 import unittest
 
@@ -26,6 +27,33 @@ class Rules(unittest.TestCase):
         self.assertEqual(TOTAL, 72)
         self.assertEqual({k: v[2] for k, v in BUCKET.items()}, WEIGHTS)
         self.assertAlmostEqual(sum(WEIGHTS.values()), 1)
+
+    def test_strata_slots(self):
+        from rca.launch import cache_size
+
+        self.assertEqual(cache_size("auto"), "auto")
+        self.assertEqual(cache_size("768"), 768)
+        for invalid in ("0", "-1", "automatic", "768.0"):
+            with self.assertRaises(argparse.ArgumentTypeError):
+                cache_size(invalid)
+
+    def test_cache_resume(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+
+        from rca import launch
+        from rca.data import put
+
+        with TemporaryDirectory() as d, patch.object(launch, "HOME", Path(d)):
+            d = Path(d)
+            launch.check_cache_resume("stock", "auto", d)
+            put(d / "scores/stock_off/1-E01.json", {"seat": "stock_off"})
+            put(d / "profile.json", {"args": ["--expert-cache", "768"]})
+            launch.check_cache_resume("stock", 768, d)
+            with self.assertRaises(ValueError):
+                launch.check_cache_resume("stock", "auto", d)
+            launch.check_cache_resume("devin", "auto", d)
 
     def test_pass_and_progress(self):
         target = Q["E01"]["ref"]
