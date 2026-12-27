@@ -11,6 +11,7 @@ from rca.metrics import WEIGHTS, Estimates, decode_rate, describe, weighted
 from rca.report import public_trial, speed_pct
 from rca.roster import MODELS, TIDS, TOTAL, seats
 from rca.run import setup
+from rca.tables import task_guide
 
 
 def state(win=False, progress=0.0, errors=0, severe=False):
@@ -105,6 +106,35 @@ class Rules(unittest.TestCase):
         self.assertEqual(observed.remaining("jc", "off"), 0)
         self.assertLess(observed.remaining("q9", "off"), observed.remaining("q9", "on"))
         self.assertIsNone(observed.remaining("flash", "low"))
+
+    def test_task_guide(self):
+        def row(label, gib, seconds, passed=3, severe=0, lane="gpu"):
+            return dict(
+                short=label,
+                effort="test",
+                lane=lane,
+                tasks=[passed] * len(TIDS),
+                task_forbidden=[severe] * len(TIDS),
+                task_seconds=[seconds] * len(TIDS),
+                gpu_gib=gib,
+            )
+
+        cloud = row("cloud", None, 0.1, lane="api")
+        data = dict(questions=Q, seats=[cloud])
+        self.assertFalse(task_guide(data))
+        data["seats"] += [row("partial", 1, 0.1, 2, 1), row("stopped", 2, 0.2, 0)]
+        self.assertIn("| 0/2 | 1/6 | — | — |", task_guide(data)[-2])
+        data["seats"] += [
+            row("light", 6, 8.0),
+            row("lighter-tie", 6, 9.0),
+            row("fast", 8, 3.0),
+            row("faster-tie", 10, 3.0),
+        ]
+        lines = [line for line in task_guide(data) if line.startswith("| [")]
+        self.assertEqual(len(lines), len(TIDS))
+        for tid, line in zip(TIDS, lines):
+            self.assertIn(f"/{tid}.png)", line)
+            self.assertIn("| 4/6 | 1/18 | light · test · 6.00 GiB | fast · test · 3.0 秒 |", line)
 
     def test_relative_speed(self):
         rr = [dict(decoded=10, decode_s=0.5), dict(decoded=120, decode_s=6.0)]

@@ -14,6 +14,7 @@ from pathlib import Path
 from .data import load
 from .metrics import describe, weighted
 from .roster import MODELS, ROOT, TIDS, TOTAL, seats
+from .tables import task_guide
 
 PROTECTED = {
     "authorization",
@@ -184,6 +185,10 @@ def check_report(folder, strict=False, questions=None):
         check([x["id"] for x in group] == ids, "ranking order")
         for entry, item in zip(group, summary["seats"]):
             check(float(entry["score"]) == item["score"], "ranking score")
+    guide = (folder / "README.md").read_text(encoding="utf-8")
+    if strict or "## 按任务选本地模型" in guide:
+        expected = task_guide(summary)
+        check(expected and "\n".join(expected) in guide, "task recommendations")
     page = (folder / "index.html").read_text(encoding="utf-8")
     check(
         json.loads(page.split("const D=", 1)[1].split(";\n", 1)[0]) == summary, "interactive page data"

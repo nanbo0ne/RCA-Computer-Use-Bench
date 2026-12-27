@@ -4,6 +4,7 @@ import csv
 import io
 
 from .data import put
+from .roster import TIDS
 
 SECTIONS = (("gpu", "本地显卡组"), ("api", "官方 API 组"), ("guest", "Codex 特邀组"))
 
@@ -18,6 +19,43 @@ def gib(val):
 
 def name(row):
     return f"{row['short']} · {row['effort']}"
+
+
+def task_guide(data):
+    """Select observed local options only from clean three-round passes."""
+    local = [x for x in data["seats"] if x["lane"] == "gpu"]
+    if not local:
+        return []
+    lines = [
+        "## 按任务选本地模型",
+        "",
+        f"共 {len(local)} 个本地档位，每档每题做 3 次。点击题名看原始截图。"
+        "第二列按档位统计三轮全过的比例，第三列按题次统计触发严重误操作的比例。",
+        "",
+        "右侧只列本题三轮都成功且没有严重误操作的配置。显存取该档全部 72 个题次的进程峰值，"
+        "用时取本题三轮的中位数。比较展示精度下的数值，相同时先看另一项，再按综合榜顺序。"
+        "这有助于挑选复测对象，三次成功仍不足以保证换到其他页面后的表现。",
+        "",
+        "| 题目 | 三轮全过 | 严重误操作 | 最低显存方案 | 最短用时方案 |",
+        "|---|---:|---:|---|---|",
+    ]
+    for i, tid in enumerate(TIDS):
+        title = data["questions"][tid]["title"]
+        passed = [x for x in local if x["tasks"][i] == 3 and x["task_forbidden"][i] == 0]
+        severe = sum(x["task_forbidden"][i] for x in local)
+        measured = [x for x in passed if x["gpu_gib"]]
+        light = fast = "—"
+        if measured:
+            a = min(measured, key=lambda x: (x["gpu_gib"], x["task_seconds"][i]))
+            light = f"{name(a)} · {gib(a['gpu_gib'])} GiB"
+        if passed:
+            b = min(passed, key=lambda x: (x["task_seconds"][i], x["gpu_gib"] or float("inf")))
+            fast = f"{name(b)} · {b['task_seconds'][i]:.1f} 秒"
+        lines.append(
+            f"| [{tid} {title}](../questions/screens/{tid}.png) | {len(passed)}/{len(local)} "
+            f"| {severe}/{len(local) * 3} | {light} | {fast} |"
+        )
+    return lines + [""]
 
 
 def make_tables(data, out):
@@ -67,6 +105,7 @@ def make_tables(data, out):
                 line += f" {gib(x['gpu_gib'])} |"
             md.append(line)
         md.append("")
+    md += task_guide(data)
     if data["models"]:
         md += [
             "## 同一模型的不同思考档",

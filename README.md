@@ -2,7 +2,7 @@
 
 **Reasoning & Computing Agent**　·　面向中文用户的纯视觉电脑操作横评　·　v1.0
 
-> **首轮横评进行中。** 本次发布包含 51 个已经完成三轮的配置，共 3,672 个题次。完整计划覆盖 15 款模型、63 个独立思考档、4,536 个题次。其余档位跑完后更新，不把缺测当作零分。
+> **首轮横评进行中。** 本次发布包含 54 个已经完成三轮的配置，共 3,888 个题次。完整计划覆盖 15 款模型、63 个独立思考档、4,536 个题次。其余档位跑完后更新，不把缺测当作零分。
 
 用户在屏幕上能看到什么，参赛模型就看到什么。选手根据截图决定点击、拖放、滚动、输入、等待或停止。执行端只允许对隔离练习场施加上述输入，不能访问用户桌面或真实网站。判分端检查实际状态，单纯回复「已完成」不能得分。
 
@@ -14,7 +14,7 @@
 
 ## 阶段成绩
 
-[逐档成绩表](results/README.md)　·　[下载交互成绩册](https://github.com/nanbo0ne/RCA-Computer-Use-Bench/raw/refs/heads/main/results/index.html)　·　[汇总 CSV](results/ranking.csv)　·　[动作记录](results/traces.json)
+[按任务选本地模型](results/README.md#按任务选本地模型)　·　[逐档成绩表](results/README.md)　·　[下载交互成绩册](https://github.com/nanbo0ne/RCA-Computer-Use-Bench/raw/refs/heads/main/results/index.html)　·　[汇总 CSV](results/ranking.csv)　·　[动作记录](results/traces.json)
 
 将成绩册保存为 HTML 后直接在浏览器打开。展开「按具体任务和可用显存选本地模型」，选择需要的操作，再填写扣除系统和其他应用后留给模型的显存。每张卡上都有这项任务的三轮成功次数、严重误操作次数和用时中位数。没有一次成功的配置不会被推荐。综合榜还能按组别、量化、思考档和稳定性筛选。
 

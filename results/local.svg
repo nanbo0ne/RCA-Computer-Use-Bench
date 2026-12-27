@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1160 654" width="1160" height="654">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1160 722" width="1160" height="722">
 <title>本地模型   /   单张 RTX PRO 6000 Blackwell</title><desc>阶段记录，仅含完整档位   ·   每款模型展示分数最高的已测档位</desc>
 <style>text{font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="1" y="1" width="1158.00" height="652" rx="16" fill="#FFFFFF" stroke="#DDE6EB"/>
+<rect x="1" y="1" width="1158.00" height="720" rx="16" fill="#FFFFFF" stroke="#DDE6EB"/>
 <text x="32" y="42" font-size="24" font-weight="700" fill="#142C42" text-anchor="start">本地模型   /   单张 RTX PRO 6000 Blackwell</text>
 <text x="1128" y="42" font-size="17" font-weight="700" fill="#14736D" text-anchor="end">R.C.A.    /    1.0</text>
 <text x="32" y="73" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">阶段记录，仅含完整档位   ·   每款模型展示分数最高的已测档位</text>
@@ -26,76 +26,88 @@
 <text x="455" y="178" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 0 次    ·    单题中位耗时 4.9 秒</text>
 <rect x="32" y="195" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="223" font-size="16" font-weight="700" fill="#6652B5" text-anchor="start">16GB+</text>
-<text x="113" y="223" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Chimera v1.1</text>
+<text x="113" y="223" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">ScarletKc 2.0</text>
 <text x="337" y="223" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">medium</text>
 <rect x="455" y="209" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
-<rect x="455" y="209" width="240.96" height="15" rx="4" fill="#6652B5" stroke="none"/>
-<text x="808" y="223" font-size="17" font-weight="700" fill="#6652B5" text-anchor="end">82.52</text>
+<rect x="455" y="209" width="243.39" height="15" rx="4" fill="#6652B5" stroke="none"/>
+<text x="808" y="223" font-size="17" font-weight="700" fill="#6652B5" text-anchor="end">83.35</text>
 <text x="838" y="223" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">60 / 72</text>
 <text x="942" y="223" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">20 / 24</text>
-<text x="1123" y="223" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">98.2%</text>
-<text x="113" y="246" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">NVFP4    ·    llama.cpp    ·    峰值 20.34 GiB</text>
-<text x="455" y="246" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 3 次    ·    单题中位耗时 6.3 秒</text>
+<text x="1123" y="223" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">95.5%</text>
+<text x="113" y="246" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">Q5_K_M    ·    llama.cpp    ·    峰值 23.00 GiB</text>
+<text x="455" y="246" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 3 次    ·    单题中位耗时 8.1 秒</text>
 <rect x="32" y="263" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="291" font-size="16" font-weight="700" fill="#6652B5" text-anchor="start">16GB+</text>
-<text x="113" y="291" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen3.8 27B · J</text>
-<text x="337" y="291" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">xhigh</text>
+<text x="113" y="291" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Chimera v1.1</text>
+<text x="337" y="291" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">medium</text>
 <rect x="455" y="277" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
-<rect x="455" y="277" width="240.56" height="15" rx="4" fill="#6652B5" stroke="none"/>
-<text x="808" y="291" font-size="17" font-weight="700" fill="#6652B5" text-anchor="end">82.39</text>
+<rect x="455" y="277" width="240.96" height="15" rx="4" fill="#6652B5" stroke="none"/>
+<text x="808" y="291" font-size="17" font-weight="700" fill="#6652B5" text-anchor="end">82.52</text>
 <text x="838" y="291" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">60 / 72</text>
 <text x="942" y="291" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">20 / 24</text>
-<text x="1123" y="291" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">99.6%</text>
-<text x="113" y="314" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">Q5_K_M    ·    llama.cpp    ·    峰值 21.68 GiB</text>
-<text x="455" y="314" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 3 次    ·    单题中位耗时 6.7 秒</text>
+<text x="1123" y="291" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">98.2%</text>
+<text x="113" y="314" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">NVFP4    ·    llama.cpp    ·    峰值 20.34 GiB</text>
+<text x="455" y="314" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 3 次    ·    单题中位耗时 6.3 秒</text>
 <rect x="32" y="331" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
-<text x="33" y="359" font-size="16" font-weight="700" fill="#2567C9" text-anchor="start">16GB</text>
-<text x="113" y="359" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen3.8 27B · IQ3</text>
+<text x="33" y="359" font-size="16" font-weight="700" fill="#6652B5" text-anchor="start">16GB+</text>
+<text x="113" y="359" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen3.8 27B · J</text>
 <text x="337" y="359" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">xhigh</text>
 <rect x="455" y="345" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
-<rect x="455" y="345" width="240.24" height="15" rx="4" fill="#2567C9" stroke="none"/>
-<text x="808" y="359" font-size="17" font-weight="700" fill="#2567C9" text-anchor="end">82.27</text>
+<rect x="455" y="345" width="240.56" height="15" rx="4" fill="#6652B5" stroke="none"/>
+<text x="808" y="359" font-size="17" font-weight="700" fill="#6652B5" text-anchor="end">82.39</text>
 <text x="838" y="359" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">60 / 72</text>
 <text x="942" y="359" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">20 / 24</text>
-<text x="1123" y="359" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">130.5%</text>
-<text x="113" y="382" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">UD-IQ3_XXS    ·    llama.cpp    ·    峰值 15.04 GiB</text>
-<text x="455" y="382" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 3 次    ·    单题中位耗时 6.6 秒</text>
+<text x="1123" y="359" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">99.6%</text>
+<text x="113" y="382" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">Q5_K_M    ·    llama.cpp    ·    峰值 21.68 GiB</text>
+<text x="455" y="382" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 3 次    ·    单题中位耗时 6.7 秒</text>
 <rect x="32" y="399" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
-<text x="33" y="427" font-size="16" font-weight="700" fill="#097A73" text-anchor="start">8GB</text>
-<text x="113" y="427" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen3.5 9B</text>
-<text x="337" y="427" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">on</text>
+<text x="33" y="427" font-size="16" font-weight="700" fill="#2567C9" text-anchor="start">16GB</text>
+<text x="113" y="427" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen3.8 27B · IQ3</text>
+<text x="337" y="427" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">xhigh</text>
 <rect x="455" y="413" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
-<rect x="455" y="413" width="218.33" height="15" rx="4" fill="#097A73" stroke="none"/>
-<text x="808" y="427" font-size="17" font-weight="700" fill="#097A73" text-anchor="end">74.77</text>
-<text x="838" y="427" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">57 / 72</text>
-<text x="942" y="427" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">19 / 24</text>
-<text x="1123" y="427" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">168.2%</text>
-<text x="113" y="450" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">Q4_K_M    ·    llama.cpp    ·    峰值 7.70 GiB</text>
-<text x="455" y="450" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 6 次    ·    单题中位耗时 6.4 秒</text>
+<rect x="455" y="413" width="240.24" height="15" rx="4" fill="#2567C9" stroke="none"/>
+<text x="808" y="427" font-size="17" font-weight="700" fill="#2567C9" text-anchor="end">82.27</text>
+<text x="838" y="427" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">60 / 72</text>
+<text x="942" y="427" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">20 / 24</text>
+<text x="1123" y="427" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">130.5%</text>
+<text x="113" y="450" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">UD-IQ3_XXS    ·    llama.cpp    ·    峰值 15.04 GiB</text>
+<text x="455" y="450" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 3 次    ·    单题中位耗时 6.6 秒</text>
 <rect x="32" y="467" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
-<text x="33" y="495" font-size="16" font-weight="700" fill="#097A73" text-anchor="start">8GB*</text>
-<text x="113" y="495" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen4 · Official</text>
-<text x="337" y="495" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">xhigh</text>
+<text x="33" y="495" font-size="16" font-weight="700" fill="#097A73" text-anchor="start">8GB</text>
+<text x="113" y="495" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen3.5 9B</text>
+<text x="337" y="495" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">on</text>
 <rect x="455" y="481" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
-<rect x="455" y="481" width="175.39" height="15" rx="4" fill="#097A73" stroke="none"/>
-<text x="808" y="495" font-size="17" font-weight="700" fill="#097A73" text-anchor="end">60.06</text>
-<text x="838" y="495" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">45 / 72</text>
-<text x="942" y="495" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">15 / 24</text>
-<text x="1123" y="495" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">333.1%</text>
-<text x="113" y="518" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">Q5_K_M + Q8 PLE    ·    Strata    ·    峰值 28.01 GiB</text>
-<text x="455" y="518" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 0 次    ·    单题中位耗时 15.7 秒</text>
+<rect x="455" y="481" width="218.33" height="15" rx="4" fill="#097A73" stroke="none"/>
+<text x="808" y="495" font-size="17" font-weight="700" fill="#097A73" text-anchor="end">74.77</text>
+<text x="838" y="495" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">57 / 72</text>
+<text x="942" y="495" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">19 / 24</text>
+<text x="1123" y="495" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">168.2%</text>
+<text x="113" y="518" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">Q4_K_M    ·    llama.cpp    ·    峰值 7.70 GiB</text>
+<text x="455" y="518" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 6 次    ·    单题中位耗时 6.4 秒</text>
 <rect x="32" y="535" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="563" font-size="16" font-weight="700" fill="#097A73" text-anchor="start">8GB*</text>
-<text x="113" y="563" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen4 · Devin</text>
+<text x="113" y="563" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen4 · Official</text>
 <text x="337" y="563" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">xhigh</text>
 <rect x="455" y="549" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
-<rect x="455" y="549" width="168.16" height="15" rx="4" fill="#097A73" stroke="none"/>
-<text x="808" y="563" font-size="17" font-weight="700" fill="#097A73" text-anchor="end">57.59</text>
-<text x="838" y="563" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">42 / 72</text>
-<text x="942" y="563" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">14 / 24</text>
-<text x="1123" y="563" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">324.1%</text>
-<text x="113" y="586" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">Q5_K_M + Q8 PLE    ·    Strata    ·    峰值 27.97 GiB</text>
-<text x="455" y="586" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 6 次    ·    单题中位耗时 13.0 秒</text>
+<rect x="455" y="549" width="175.39" height="15" rx="4" fill="#097A73" stroke="none"/>
+<text x="808" y="563" font-size="17" font-weight="700" fill="#097A73" text-anchor="end">60.06</text>
+<text x="838" y="563" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">45 / 72</text>
+<text x="942" y="563" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">15 / 24</text>
+<text x="1123" y="563" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">333.1%</text>
+<text x="113" y="586" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">Q5_K_M + Q8 PLE    ·    Strata    ·    峰值 28.01 GiB</text>
+<text x="455" y="586" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 0 次    ·    单题中位耗时 15.7 秒</text>
 <rect x="32" y="603" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
-<text x="32" y="638" font-size="14" font-weight="400" fill="#4F677B" text-anchor="start">速度仅比较本地解码。100% 为 JonathanColetti Qwen3.8 27B 四档合并均速。   * Qwen4 按约定分组。请按实测峰值选卡，并预留桌面用量。</text>
+<text x="33" y="631" font-size="16" font-weight="700" fill="#097A73" text-anchor="start">8GB*</text>
+<text x="113" y="631" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen4 · Devin</text>
+<text x="337" y="631" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">xhigh</text>
+<rect x="455" y="617" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
+<rect x="455" y="617" width="168.16" height="15" rx="4" fill="#097A73" stroke="none"/>
+<text x="808" y="631" font-size="17" font-weight="700" fill="#097A73" text-anchor="end">57.59</text>
+<text x="838" y="631" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">42 / 72</text>
+<text x="942" y="631" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">14 / 24</text>
+<text x="1123" y="631" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">324.1%</text>
+<text x="113" y="654" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">Q5_K_M + Q8 PLE    ·    Strata    ·    峰值 27.97 GiB</text>
+<text x="455" y="654" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 6 次    ·    单题中位耗时 13.0 秒</text>
+<rect x="32" y="671" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
+<text x="32" y="706" font-size="14" font-weight="400" fill="#4F677B" text-anchor="start">速度仅比较本地解码。100% 为 JonathanColetti Qwen3.8 27B 四档合并均速。   * Qwen4 按约定分组。请按实测峰值选卡，并预留桌面用量。</text>
 </svg>
