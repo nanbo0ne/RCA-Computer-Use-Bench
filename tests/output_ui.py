@@ -1,4 +1,4 @@
-"""Offline smoke tests for the generated results and the R06 replay."""
+"""Offline smoke tests for the generated results and the bundled paired replays."""
 
 import os
 
@@ -115,10 +115,29 @@ def run():
         pg.locator("#position").press("End")
         assert "完成" in pg.locator(".action").first.inner_text()
         assert "步数用尽" in pg.locator(".action").last.inner_text()
+        pg.close()
+        pg = ctx.new_page()
+        pg.on("pageerror", lambda error: errors.append(str(error)))
+        pg.set_default_timeout(3500)
+        pg.set_content((ROOT / "examples/M04.html").read_text("utf-8"))
+        assert "切换标签" in pg.inner_text("#heading")
+        assert pg.locator("#position").get_attribute("max") == "35"
+        # Both replays open the inbox and return to the input page.
+        for _ in range(2):
+            pg.locator("#next").click()
+        frames = pg.locator("#board img")
+        assert frames.count() == 2
+        first_key = frames.first.get_attribute("data-key")
+        assert first_key and first_key == frames.last.get_attribute("data-key")
+        for _ in range(3):
+            pg.locator("#next").click()
+        assert "完成" in pg.locator(".action").last.inner_text()
+        pg.locator("#position").press("End")
+        assert "步数用尽" in pg.locator(".action").first.inner_text()
         assert not errors, errors
         browser.close()
     print(
-        "Passed desktop and phone layout checks, filter/sort, 24-task grid, pairwise comparison and both replays."
+        "Passed desktop and phone layout checks, filter/sort, 24-task grid, pairwise comparison and all three replays."
     )
 
 
