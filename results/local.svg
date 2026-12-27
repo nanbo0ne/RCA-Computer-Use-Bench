@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1160 450" width="1160" height="450">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 1160 518" width="1160" height="518">
 <title>本地模型   /   单张 RTX PRO 6000 Blackwell</title><desc>阶段记录，仅含完整档位   ·   每款模型展示分数最高的已测档位</desc>
 <style>text{font-family:"Segoe UI","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}</style>
-<rect x="1" y="1" width="1158.00" height="448" rx="16" fill="#FFFFFF" stroke="#DDE6EB"/>
+<rect x="1" y="1" width="1158.00" height="516" rx="16" fill="#FFFFFF" stroke="#DDE6EB"/>
 <text x="32" y="42" font-size="24" font-weight="700" fill="#142C42" text-anchor="start">本地模型   /   单张 RTX PRO 6000 Blackwell</text>
 <text x="1128" y="42" font-size="17" font-weight="700" fill="#14736D" text-anchor="end">R.C.A.    /    1.0</text>
 <text x="32" y="73" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">阶段记录，仅含完整档位   ·   每款模型展示分数最高的已测档位</text>
@@ -61,5 +61,17 @@
 <text x="113" y="382" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">Q5_K_M + Q8 PLE    ·    Strata    ·    峰值 28.01 GiB</text>
 <text x="455" y="382" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 0 次    ·    单题中位耗时 15.7 秒</text>
 <rect x="32" y="399" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
-<text x="32" y="434" font-size="14" font-weight="400" fill="#4F677B" text-anchor="start">速度仅比较本地解码。100% 为 JonathanColetti Qwen3.8 27B 四档合并均速。   * Qwen4 按约定分组。请按实测峰值选卡，并预留桌面用量。</text>
+<text x="33" y="427" font-size="16" font-weight="700" fill="#097A73" text-anchor="start">8GB*</text>
+<text x="113" y="427" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen4 · Devin</text>
+<text x="337" y="427" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">xhigh</text>
+<rect x="455" y="413" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
+<rect x="455" y="413" width="168.16" height="15" rx="4" fill="#097A73" stroke="none"/>
+<text x="808" y="427" font-size="17" font-weight="700" fill="#097A73" text-anchor="end">57.59</text>
+<text x="838" y="427" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">42 / 72</text>
+<text x="942" y="427" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">14 / 24</text>
+<text x="1123" y="427" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">324.1%</text>
+<text x="113" y="450" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">Q5_K_M + Q8 PLE    ·    Strata    ·    峰值 27.97 GiB</text>
+<text x="455" y="450" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 6 次    ·    单题中位耗时 13.0 秒</text>
+<rect x="32" y="467" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
+<text x="32" y="502" font-size="14" font-weight="400" fill="#4F677B" text-anchor="start">速度仅比较本地解码。100% 为 JonathanColetti Qwen3.8 27B 四档合并均速。   * Qwen4 按约定分组。请按实测峰值选卡，并预留桌面用量。</text>
 </svg>
