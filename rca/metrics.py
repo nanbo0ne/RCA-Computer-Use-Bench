@@ -65,10 +65,12 @@ class Estimates:
     def groups(key, level, tid):
         path = lane(key)
         if path == "gpu":
-            # A new thinking level inherits this engine's other thinking runs.
-            # Its off runs and the timings of unrelated engines stay separate.
-            engine = MODELS[key]["engine"]
+            # Prefer similarly configured runs when forecasting an untested effort.
+            # The first few samples still fall back to the engine-wide history.
+            model = MODELS[key]
+            engine = model["engine"]
             thinking = level != "off"
+            profile = (engine, model["mtp"], tuple(model["efforts"]), thinking)
             return [
                 (path,),
                 ("gpu-mode", thinking),
@@ -77,6 +79,8 @@ class Estimates:
                 ("engine-task", engine, thinking, tid),
                 ("engine-effort-section", engine, level, tid[0]),
                 ("engine-effort-task", engine, level, tid),
+                ("profile-section", profile, tid[0]),
+                ("profile-effort-task", profile, level, tid),
                 ("section", key, level, tid[0]),
                 ("question", key, level, tid),
             ]
@@ -94,7 +98,11 @@ class Estimates:
         estimate = None
         # Shrink small groups towards broader historical averages. Once a task
         # has been seen for this exact seat, the observed duration dominates.
-        priors = (0, 8, 4, 3, 1, 15, 2, 4, 0.15) if lane(key) == "gpu" else (0, 8, 3, 1, 18, 4, 0.15)
+        priors = (
+            (0, 8, 4, 3, 1, 15, 2, len(TIDS), 3, 4, 0.05)
+            if lane(key) == "gpu"
+            else (0, 8, 3, 1, 18, 4, 0.15)
+        )
         for group, prior in zip(self.groups(key, level, tid), priors, strict=True):
             count = self.counts[group]
             if count:

@@ -107,6 +107,15 @@ class Rules(unittest.TestCase):
         self.assertLess(observed.remaining("q9", "off"), observed.remaining("q9", "on"))
         self.assertIsNone(observed.remaining("flash", "low"))
 
+        # A slower model with an equivalent profile is a closer estimate than
+        # an unrelated MTP model on the same engine. A measured task wins.
+        history = {"muse_low": trials(40), "jc_low": trials(4)}
+        profiles = Estimates(history)
+        self.assertGreater(profiles.remaining("museu", "low"), profiles.remaining("iq3", "low"))
+        self.assertGreater(profiles.remaining("muse", "high"), profiles.remaining("jc", "medium"))
+        partial = Estimates({**history, "museu_low": trials(2)[:1]})
+        self.assertLess(partial.seconds("museu", "low", TIDS[0]), 4)
+
     def test_task_guide(self):
         def row(label, gib, seconds, passed=3, severe=0, lane="gpu"):
             return dict(
