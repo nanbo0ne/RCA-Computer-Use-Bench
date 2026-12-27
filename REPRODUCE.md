@@ -124,13 +124,13 @@ python -m rca.check_public results --questions questions
 
 ## 逐步对照两份操作记录
 
-下载仓库里的 [R06 回放](examples/R06.html)，用浏览器打开即可逐步对比同一模型在 low 和 xhigh 两个思考档中的表现。红圈标出下一步目标，操作后显示当前检查点和错误数。画面由题库与动作记录重建。显式展示同批次内的每一步，时间轴与模型原始思考耗时无关。另有 [M04 切换标签](examples/M04.html) 和 [R08 文件传递](examples/R08.html)。这三份回放都可以离线打开。
+下载仓库里的 [R06 回放](examples/R06.html)，用浏览器打开即可逐步对比同一模型在 low 和 xhigh 两个思考档中的表现。红圈标出下一步目标，操作后显示当前检查点和错误数。画面由题库与动作记录重建。显式展示同批次内的每一步，时间轴与模型原始思考耗时无关。另有 [M04 切换标签](examples/M04.html)、[M07 同模型不同轮次](examples/M07.html) 和 [R08 文件传递](examples/R08.html)。这四份回放都可以离线打开。
 
 用本机的 Edge 和 Playwright 就能生成其他对照，无需模型、密钥或联网。按 [ranking.csv](results/ranking.csv) 的 `id` 选取一个或两个完整档位。下面第一条命令生成同一题第 1 轮的并排回放，第二条对照同一档在不同轮次的操作。默认输出到运行目录下的 `watch.html`，指定 `--out` 可换文件名。
 
 ```powershell
 .\.venv\Scripts\python.exe -m rca.watch R06 jc_low jc_xhigh --out compare.html
-.\.venv\Scripts\python.exe -m rca.watch R05 flash_low flash_low --round 1 --other-round 3 --out rounds.html
+.\.venv\Scripts\python.exe -m rca.watch M07 museu_low museu_low --round 1 --other-round 2 --out rounds.html
 ```
 
 默认检查题目、首帧、完成状态与分数。如果字体或浏览器不同，可加 `--ignore-image-hash` 只跳过首帧像素检查。重建结果与记录的判分不一致时停止生成。通过 `--from-dir` 可改用自己导出的目录。

@@ -134,10 +134,26 @@ def run():
         assert "完成" in pg.locator(".action").last.inner_text()
         pg.locator("#position").press("End")
         assert "步数用尽" in pg.locator(".action").first.inner_text()
+        pg.close()
+        pg = ctx.new_page()
+        pg.on("pageerror", lambda error: errors.append(str(error)))
+        pg.set_default_timeout(3500)
+        pg.set_content((ROOT / "examples/M07.html").read_text("utf-8"))
+        assert "嵌套面板" in pg.inner_text("#heading")
+        assert "第 1 轮" in pg.locator("#board .title .meta").first.inner_text()
+        assert "第 2 轮" in pg.locator("#board .title .meta").last.inner_text()
+        frames = pg.locator("#board img")
+        initial = frames.first.get_attribute("data-key")
+        assert initial and initial == frames.last.get_attribute("data-key")
+        assert "300 像素" in pg.locator(".action").first.inner_text()
+        assert "400 像素" in pg.locator(".action").last.inner_text()
+        pg.locator("#position").press("End")
+        assert "完成" in pg.locator(".action").first.inner_text()
+        assert "步数用尽" in pg.locator(".action").last.inner_text()
         assert not errors, errors
         browser.close()
     print(
-        "Passed desktop and phone layout checks, filter/sort, 24-task grid, pairwise comparison and all three replays."
+        "Passed desktop and phone layout checks, filter/sort, 24-task grid, pairwise comparison and all four replays."
     )
 
 

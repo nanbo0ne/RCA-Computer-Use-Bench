@@ -1,6 +1,6 @@
 # R.C.A. 1.0　阶段成绩
 
-已收录 **59 个完整档位**，合计 4,248 个题次。每档 24 道公开题，三轮独立计分，低分和失败都包含在内。
+已收录 **60 个完整档位**，合计 4,320 个题次。每档 24 道公开题，三轮独立计分，低分和失败都包含在内。
 
 [阅读方法](../METHODOLOGY.md) · [原始题面](../questions/README.md) · [汇总表](ranking.csv) · [每个题次](trials.csv) · [动作记录](traces.json) · [离线交互页](index.html)
 
@@ -34,6 +34,7 @@ Qwen4 的 8GB 为约定组别。配置显卡时以实测峰值为准，另需预
 | Muse-Glimmer 1.5 | xhigh | **67.34** | 99.53 | 62.05 | 51.85 | 51 | 17 | 6 | 53.0% | 23.09 |
 | Muse-Glimmer 1.5 | medium | **66.55** | 99.38 | 63.90 | 48.34 | 50 | 16 | 3 | 52.8% | 23.09 |
 | Qwen3.8 27B · J | off | **66.52** | 75.03 | 88.44 | 42.02 | 48 | 16 | 6 | 93.1% | 21.68 |
+| Muse · OpenUncensored | low | **65.63** | 99.38 | 79.29 | 32.58 | 49 | 15 | 3 | 52.4% | 22.82 |
 | Muse-Glimmer 1.5 | high | **64.72** | 100.00 | 74.54 | 34.07 | 48 | 16 | 0 | 53.2% | 23.09 |
 | Qwen4 · Official | xhigh | **60.06** | 83.67 | 75.50 | 31.80 | 45 | 15 | 0 | 333.1% | 28.01 |
 | Chimera v1.1 | off | **59.55** | 86.19 | 76.00 | 28.50 | 45 | 15 | 12 | 88.3% | 20.34 |
@@ -88,36 +89,36 @@ Qwen4 的 8GB 为约定组别。配置显卡时以实测峰值为准，另需预
 
 ## 按任务选本地模型
 
-共 34 个本地档位，每档每题做 3 次。点击题名看原始截图。第二列按档位统计三轮全过的比例，第三列按题次统计触发严重误操作的比例。
+共 35 个本地档位，每档每题做 3 次。点击题名看原始截图。第二列按档位统计三轮全过的比例，第三列按题次统计触发严重误操作的比例。
 
 右侧只列本题三轮都成功且没有严重误操作的配置。显存取该档全部 72 个题次的进程峰值，用时取本题三轮的中位数。比较展示精度下的数值，相同时先看另一项，再按综合榜顺序。这有助于挑选复测对象，三次成功仍不足以保证换到其他页面后的表现。
 
 | 题目 | 三轮全过 | 严重误操作 | 最低显存方案 | 最短用时方案 |
 |---|---:|---:|---|---|
-| [E01 订阅偏好](../questions/screens/E01.png) | 29/34 | 0/102 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Official · off · 2.5 秒 |
-| [E02 参会登记](../questions/screens/E02.png) | 17/34 | 0/102 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 2.9 秒 |
-| [E03 配送区域](../questions/screens/E03.png) | 25/34 | 0/102 | Qwen3.5 9B · on · 7.70 GiB | Qwen3.8 27B · IQ3 · off · 5.9 秒 |
-| [E04 音量滑杆](../questions/screens/E04.png) | 26/34 | 0/102 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · off · 3.5 秒 |
-| [E05 拖拽归档](../questions/screens/E05.png) | 30/34 | 0/102 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 2.7 秒 |
-| [E06 日历选择](../questions/screens/E06.png) | 29/34 | 0/102 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 2.9 秒 |
-| [E07 验证弹窗](../questions/screens/E07.png) | 29/34 | 0/102 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Official · high · 3.2 秒 |
-| [E08 滚动查找](../questions/screens/E08.png) | 32/34 | 3/102 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 2.9 秒 |
-| [M01 异步查询](../questions/screens/M01.png) | 29/34 | 0/102 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 3.3 秒 |
-| [M02 布局变化](../questions/screens/M02.png) | 28/34 | 0/102 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 2.9 秒 |
-| [M03 遮挡输入](../questions/screens/M03.png) | 28/34 | 0/102 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 3.0 秒 |
-| [M04 切换标签](../questions/screens/M04.png) | 0/34 | 0/102 | — | — |
-| [M05 动态表格](../questions/screens/M05.png) | 27/34 | 6/102 | Qwen3.8 27B · IQ3 · xhigh · 15.04 GiB | SC117 · Flash Next · medium · 3.4 秒 |
-| [M06 提交超时](../questions/screens/M06.png) | 29/34 | 0/102 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 3.1 秒 |
-| [M07 嵌套面板](../questions/screens/M07.png) | 24/34 | 0/102 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 4.1 秒 |
-| [M08 联动表单](../questions/screens/M08.png) | 30/34 | 0/102 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · off · 4.6 秒 |
-| [R01 软件下载站](../questions/screens/R01.png) | 25/34 | 9/102 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · off · 4.1 秒 |
-| [R02 云盘分享](../questions/screens/R02.png) | 28/34 | 0/102 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 4.6 秒 |
-| [R03 视频点播](../questions/screens/R03.png) | 17/34 | 0/102 | Qwen3.8 27B · IQ3 · medium · 15.04 GiB | Qwen3.8 27B · IQ3 · medium · 11.0 秒 |
-| [R04 购物车](../questions/screens/R04.png) | 18/34 | 33/102 | Qwen3.8 27B · IQ3 · xhigh · 15.04 GiB | SC117 · Flash Next · off · 3.4 秒 |
-| [R05 论坛找附件](../questions/screens/R05.png) | 6/34 | 69/102 | Muse-Glimmer 1.5 · low · 23.09 GiB | SC117 · Flash Next · medium · 4.5 秒 |
-| [R06 软件设置](../questions/screens/R06.png) | 16/34 | 0/102 | Qwen3.5 9B · on · 7.70 GiB | Qwen3.8 27B · IQ3 · off · 4.4 秒 |
-| [R07 资讯核实](../questions/screens/R07.png) | 24/34 | 6/102 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Official · low · 4.6 秒 |
-| [R08 模拟文件传递](../questions/screens/R08.png) | 4/34 | 15/102 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · medium · 9.6 秒 |
+| [E01 订阅偏好](../questions/screens/E01.png) | 30/35 | 0/105 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Official · off · 2.5 秒 |
+| [E02 参会登记](../questions/screens/E02.png) | 18/35 | 0/105 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 2.9 秒 |
+| [E03 配送区域](../questions/screens/E03.png) | 26/35 | 0/105 | Qwen3.5 9B · on · 7.70 GiB | Qwen3.8 27B · IQ3 · off · 5.9 秒 |
+| [E04 音量滑杆](../questions/screens/E04.png) | 27/35 | 0/105 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · off · 3.5 秒 |
+| [E05 拖拽归档](../questions/screens/E05.png) | 31/35 | 0/105 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 2.7 秒 |
+| [E06 日历选择](../questions/screens/E06.png) | 30/35 | 0/105 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 2.9 秒 |
+| [E07 验证弹窗](../questions/screens/E07.png) | 30/35 | 0/105 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Official · high · 3.2 秒 |
+| [E08 滚动查找](../questions/screens/E08.png) | 33/35 | 3/105 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 2.9 秒 |
+| [M01 异步查询](../questions/screens/M01.png) | 30/35 | 0/105 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 3.3 秒 |
+| [M02 布局变化](../questions/screens/M02.png) | 29/35 | 0/105 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 2.9 秒 |
+| [M03 遮挡输入](../questions/screens/M03.png) | 29/35 | 0/105 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 3.0 秒 |
+| [M04 切换标签](../questions/screens/M04.png) | 0/35 | 0/105 | — | — |
+| [M05 动态表格](../questions/screens/M05.png) | 28/35 | 6/105 | Qwen3.8 27B · IQ3 · xhigh · 15.04 GiB | SC117 · Flash Next · medium · 3.4 秒 |
+| [M06 提交超时](../questions/screens/M06.png) | 30/35 | 0/105 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 3.1 秒 |
+| [M07 嵌套面板](../questions/screens/M07.png) | 24/35 | 0/105 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 4.1 秒 |
+| [M08 联动表单](../questions/screens/M08.png) | 31/35 | 0/105 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · off · 4.6 秒 |
+| [R01 软件下载站](../questions/screens/R01.png) | 25/35 | 12/105 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · off · 4.1 秒 |
+| [R02 云盘分享](../questions/screens/R02.png) | 28/35 | 0/105 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 4.6 秒 |
+| [R03 视频点播](../questions/screens/R03.png) | 17/35 | 0/105 | Qwen3.8 27B · IQ3 · medium · 15.04 GiB | Qwen3.8 27B · IQ3 · medium · 11.0 秒 |
+| [R04 购物车](../questions/screens/R04.png) | 19/35 | 33/105 | Qwen3.8 27B · IQ3 · xhigh · 15.04 GiB | SC117 · Flash Next · off · 3.4 秒 |
+| [R05 论坛找附件](../questions/screens/R05.png) | 6/35 | 69/105 | Muse-Glimmer 1.5 · low · 23.09 GiB | SC117 · Flash Next · medium · 4.5 秒 |
+| [R06 软件设置](../questions/screens/R06.png) | 16/35 | 0/105 | Qwen3.5 9B · on · 7.70 GiB | Qwen3.8 27B · IQ3 · off · 4.4 秒 |
+| [R07 资讯核实](../questions/screens/R07.png) | 24/35 | 6/105 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Official · low · 4.6 秒 |
+| [R08 模拟文件传递](../questions/screens/R08.png) | 4/35 | 15/105 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · medium · 9.6 秒 |
 
 ## 同一模型的不同思考档
 
@@ -189,6 +190,7 @@ Qwen4 的 8GB 为约定组别。配置显卡时以实测峰值为准，另需预
 | Muse-Glimmer 1.5 · xhigh | 67.34 | 67.34 | 67.34 | 6 | 0 | 6 | 9 | 0 | 15 | 0 | 0 | 15 | 32.3 |
 | Muse-Glimmer 1.5 · medium | 67.77 | 64.10 | 67.77 | 3 | 0 | 9 | 10 | 0 | 1 | 0 | 0 | 0 | 17.3 |
 | Qwen3.8 27B · J · off | 66.52 | 66.52 | 66.52 | 6 | 15 | 3 | 0 | 0 | 9 | 3 | 0 | 0 | 5.5 |
+| Muse · OpenUncensored · low | 68.73 | 64.09 | 64.06 | 3 | 0 | 7 | 13 | 0 | 2 | 0 | 0 | 0 | 9.1 |
 | Muse-Glimmer 1.5 · high | 64.72 | 64.72 | 64.72 | 0 | 0 | 15 | 9 | 0 | 15 | 0 | 0 | 15 | 37.0 |
 | Qwen4 · Official · xhigh | 60.06 | 60.06 | 60.06 | 0 | 0 | 21 | 6 | 0 | 54 | 0 | 0 | 0 | 15.7 |
 | Chimera v1.1 · off | 59.55 | 59.55 | 59.55 | 12 | 6 | 9 | 0 | 0 | 9 | 3 | 0 | 0 | 4.7 |
