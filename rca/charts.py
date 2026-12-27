@@ -58,7 +58,8 @@ def best(data, local=True):
 def scoreboard(rows, title, caption, out, show_speed=True):
     if not rows:
         return
-    sheet = Sheet(title, caption, len(rows) * 56 + 178)
+    pitch = 68 if show_speed else 56
+    sheet = Sheet(title, caption, len(rows) * pitch + 178)
     sheet.rect(21, 91, 1118, 37, SLATE, 8)
     columns = [
         (33, "组别"),
@@ -72,9 +73,11 @@ def scoreboard(rows, title, caption, out, show_speed=True):
     for x, label in columns:
         sheet.text(x, 115, label, 15, MUTED, 600)
     for i, row in enumerate(rows):
-        y = 162 + i * 56
+        top = 128 + i * pitch
+        y = top + (27 if show_speed else 34)
         color = COLORS[row["tier"]]
-        sheet.text(33, y, row["tier"], 16, color, 700)
+        tier = row["tier"] + ("*" if row["key"] in ("stock", "devin") else "")
+        sheet.text(33, y, tier, 16, color, 700)
         sheet.text(113, y, row["short"], 17, INK, 600)
         sheet.text(337, y, row["effort"], 15, MUTED)
         sheet.rect(455, y - 14, 292, 15, "#E9EFF3", 4)
@@ -91,12 +94,30 @@ def scoreboard(rows, title, caption, out, show_speed=True):
             600,
             "end",
         )
-        sheet.rect(32, y + 21, 1096, 1, LINE)
+        if show_speed:
+            engine = row["engine"].split()[0]
+            sheet.text(
+                113,
+                y + 23,
+                f"{row['quant']}    ·    {engine}    ·    峰值 {row['gpu_gib']:.2f} GiB",
+                13,
+                MUTED,
+            )
+            sheet.text(
+                455,
+                y + 23,
+                f"严重误操作 {row['forbidden']} 次    ·    单题中位耗时 {row['median_s']:.1f} 秒",
+                13,
+                MUTED,
+            )
+        sheet.rect(32, top + pitch - 1, 1096, 1, LINE)
     foot = (
         "速度仅比较本地解码。100% 为 JonathanColetti Qwen3.8 27B 四档合并均速。"
         if show_speed
         else "在线服务与特邀子代理使用不同宿主。所有选手看到相同题面，按相同应用状态判分。"
     )
+    if show_speed and any(r["key"] in ("stock", "devin") for r in rows):
+        foot += "   * Qwen4 按约定分组。请按实测峰值选卡，并预留桌面用量。"
     sheet.text(32, sheet.height - 16, foot, 14, MUTED)
     sheet.save(out)
 

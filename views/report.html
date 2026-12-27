@@ -92,7 +92,7 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:#f4faf8}tr.chosen td{backgr
 <select id="mode" aria-label="显示思考档"><option value="all">全部思考档</option><option value="best">各模型最高分档</option></select>
 <select id="order" aria-label="排序"><option value="score">综合分优先</option><option value="full">稳定优先</option><option value="risk">严重误操作少</option><option value="speed">相对速度快</option><option value="mem">显存占用低</option></select></div></div>
 <div class="tablewrap" id="leader"><table><thead><tr><th>#</th><th class="left">模型 / 量化</th><th class="left">思考档</th><th class="left">加权分　/　100</th><th>成功 / 72</th><th>三轮全过 / 24</th><th>严重误操作</th><th>相对速度</th><th>峰值 GiB</th><th>详情</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p class="sub" style="margin-top:6px">分数与速度分列。点击排序可换一个选择条件，空值以横线标示。窄屏可左右滑动表格。</p>
+<p class="sub" style="margin-top:6px">分数与速度分列。点击排序可换一个选择条件，空值以横线标示。窄屏可左右滑动表格。<br><b>* Qwen4 的 8GB 为约定组别。购买或部署前请看实测峰值，并为系统预留显存。</b></p>
 <section class="detail" id="detail"><div class="grid">
 <article><div id="selected"></div><div id="profile"></div></article>
 <article><div class="spread"><h2>逐题稳定性</h2><div class="legend"><small>成功次数</small><span class="square c0">0</span><span class="square c1">1</span><span class="square c2">2</span><span class="square c3">3</span></div></div><div id="heat"></div><div id="task"></div></article>
@@ -113,6 +113,7 @@ pal={'8GB':'#097A73','16GB':'#2567C9','16GB+':'#6652B5','在线':'#AF5A19','特�
 bands={E:'初级控件',M:'动态交互',R:'拟真页面'},qids=Object.keys(D.questions),
 pct=x=>fmt(x,1,'%'),reasons={'forbidden':'严重误操作','stop':'主动停止','stalled':'画面无变化','limit':'用完步数','timeout':'超时'};
 let tab=D.seats.some(x=>x.lane=='gpu')?'本地':'全部', chosen=null, which=null;
+const tierName=x=>x.tier+(['devin','stock'].includes(x.key)?'*':'');
 const tabs=['本地','8GB','16GB','16GB+','在线','特邀','全部'];
 function rail(v,tier,color=pal[tier]){return '<div class="rail"><i style="width:'+Math.max(0,Math.min(100,v))+'%;background:'+color+'"></i></div>'}
 function kpi(a,b,c){return '<div class="kpi"><span>'+escape(a)+'</span><b>'+escape(b)+'</b><small>'+escape(c)+'</small></div>'}
@@ -121,7 +122,7 @@ function pick(id,focus=false){
  chosen=id;
  document.querySelectorAll('tr[data-id]').forEach(row=>row.classList.toggle('chosen',row.dataset.id===id));
  const badge=s=>'<span class="label">'+escape(s)+'</span>';
- $('selected').innerHTML='<h2>'+escape(e.name)+'</h2>'+[e.tier,e.quant,e.effort,e.engine].map(badge).join('');
+ $('selected').innerHTML='<h2>'+escape(e.name)+'</h2>'+[tierName(e),e.quant,e.effort,e.engine].map(badge).join('');
  let chart=Object.entries(e.buckets).map(([key,b])=>'<div class="breakdown"><span>'+bands[key]+'</span>'+rail(b,e.tier)+'<b>'+fmt(b,2)+'</b></div>').join('');
  let fail=Object.entries(e.reasons).filter(([key])=>key!='success').map(([key,v])=>'<span>'+escape(reasons[key])+' '+v+' 次</span>').join('');
  $('profile').innerHTML='<div class="chart">'+chart+'</div><h3>三轮加权分</h3><div class="rounds">'+e.rounds.map((x,i)=>'<div><small>第 '+(1+i)+' 轮</small><b>'+fmt(x,2)+'</b></div>').join('')+'</div><div class="failure">'+(fail||'<strong>三轮全部通过</strong>')+'</div><div class="sub">发生过无效动作 '+e.invalid+' 题次'+(e.all_invalid==null?'':'，其中每一步都无效的有 '+e.all_invalid+' 题次')+'。进入推广页 '+e.ads+' 题次。'+(e.capped_trials==null?'':'至少一次触及输出上限的任务共 '+e.capped_trials+' 题次。')+'单题耗时中位数 '+fmt(e.median_s)+' 秒，P90 为 '+fmt(e.p90_s)+' 秒。'+(e.lane==='gpu'?'整卡峰值 '+fmt(e.board_gib,2)+' GiB，推理进程峰值 '+fmt(e.gpu_gib,2)+' GiB。':e.lane==='guest'?'子代理耗时包含宿主调度。':'服务耗时包含传输时间。')+'</div>';
@@ -213,7 +214,7 @@ function render(){
  if(compare[order])rr=rr.sort((a,b)=>compare[order](a,b)||b.score-a.score);
  $('tabs').innerHTML=tabs.map(x=>'<button type="button" data-tab="'+x+'" class="'+(x===tab?'chosen':'')+'" aria-pressed="'+(x===tab)+'">'+x+'</button>').join('');
  $('count').textContent=new Set(rr.map(x=>x.key)).size+' 款模型 · '+rr.length+' 个档位';
- $('rows').innerHTML=rr.map((x,i)=>'<tr tabindex="0" aria-label="'+escape(x.name+' '+x.effort)+'" data-id="'+escape(x.id)+'"><td class="sub">'+(1+i)+'</td><td class="left"><div class="name">'+escape(x.short)+'</div><div class="sub">'+escape(x.tier+' · '+x.quant)+'</div></td><td class="left">'+escape(x.effort)+'</td><td><div class="score">'+rail(x.score,x.tier)+'<span class="val">'+fmt(x.score,2)+'</span></div></td><td>'+x.ok+'</td><td>'+x.full+'</td><td class="'+(x.forbidden?'warn':'')+'">'+x.forbidden+'</td><td>'+(x.lane==='api'&&x.speed_pct?'≈ ':'')+pct(x.speed_pct)+'</td><td>'+fmt(x.gpu_gib,2)+'</td><td class="arrow">↘</td></tr>').join('')||'<tr><td colspan="10" class="empty">没有符合条件的完整成绩，请切换组别或清空搜索。</td></tr>';
+ $('rows').innerHTML=rr.map((x,i)=>'<tr tabindex="0" aria-label="'+escape(x.name+' '+x.effort)+'" data-id="'+escape(x.id)+'"><td class="sub">'+(1+i)+'</td><td class="left"><div class="name">'+escape(x.short)+'</div><div class="sub">'+escape(tierName(x)+' · '+x.quant)+'</div></td><td class="left">'+escape(x.effort)+'</td><td><div class="score">'+rail(x.score,x.tier)+'<span class="val">'+fmt(x.score,2)+'</span></div></td><td>'+x.ok+'</td><td>'+x.full+'</td><td class="'+(x.forbidden?'warn':'')+'">'+x.forbidden+'</td><td>'+(x.lane==='api'&&x.speed_pct?'≈ ':'')+pct(x.speed_pct)+'</td><td>'+fmt(x.gpu_gib,2)+'</td><td class="arrow">↘</td></tr>').join('')||'<tr><td colspan="10" class="empty">没有符合条件的完整成绩，请切换组别或清空搜索。</td></tr>';
  $('detail').classList.toggle('hidden',!rr.length);
  if(rr.length)pick(rr.some(x=>x.id===chosen)?chosen:rr[0].id);
  $('version').textContent='R.C.A. 1.0　·　浏览器 '+D.browser+'　·　画面 '+D.screen+'　·　题面 SHA-256 '+D.build;

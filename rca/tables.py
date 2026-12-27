@@ -40,6 +40,8 @@ def make_tables(data, out):
         if not rows:
             continue
         md += [f"## {label}", ""]
+        if lane == "gpu" and any(x["key"] in ("devin", "stock") for x in rows):
+            md += ["Qwen4 的 8GB 为约定组别。配置显卡时以实测峰值为准，另需预留系统显存。", ""]
         if lane == "api":
             md += ["速度由流式数据估算，受网络传输和分词影响。", ""]
         if lane == "guest":
