@@ -1,6 +1,6 @@
 # R.C.A. 1.0　阶段成绩
 
-已收录 **54 个完整档位**，合计 3,888 个题次。每档 24 道公开题，三轮独立计分，低分和失败都包含在内。
+已收录 **55 个完整档位**，合计 3,960 个题次。每档 24 道公开题，三轮独立计分，低分和失败都包含在内。
 
 [阅读方法](../METHODOLOGY.md) · [原始题面](../questions/README.md) · [汇总表](ranking.csv) · [每个题次](trials.csv) · [动作记录](traces.json) · [离线交互页](index.html)
 
@@ -16,6 +16,7 @@ Qwen4 的 8GB 为约定组别。配置显卡时以实测峰值为准，另需预
 | SC117 · Flash Next | medium | **91.35** | 99.23 | 88.44 | 88.97 | 66 | 22 | 0 | 238.6% | 55.50 |
 | SC117 · Flash Next | low | **86.49** | 99.53 | 88.44 | 76.62 | 63 | 21 | 3 | 241.6% | 55.50 |
 | ScarletKc 2.0 | medium | **83.35** | 87.50 | 88.44 | 76.31 | 60 | 20 | 3 | 95.5% | 23.00 |
+| ScarletKc 2.0 | xhigh | **82.64** | 86.62 | 88.44 | 75.07 | 60 | 20 | 3 | 94.8% | 23.00 |
 | Chimera v1.1 | medium | **82.52** | 86.88 | 87.63 | 75.32 | 60 | 20 | 3 | 98.2% | 20.34 |
 | Qwen3.8 27B · J | xhigh | **82.39** | 86.88 | 88.44 | 74.28 | 60 | 20 | 3 | 99.6% | 21.68 |
 | Qwen3.8 27B · IQ3 | xhigh | **82.27** | 87.29 | 88.00 | 74.12 | 60 | 20 | 3 | 130.5% | 15.04 |
@@ -83,36 +84,36 @@ Qwen4 的 8GB 为约定组别。配置显卡时以实测峰值为准，另需预
 
 ## 按任务选本地模型
 
-共 29 个本地档位，每档每题做 3 次。点击题名看原始截图。第二列按档位统计三轮全过的比例，第三列按题次统计触发严重误操作的比例。
+共 30 个本地档位，每档每题做 3 次。点击题名看原始截图。第二列按档位统计三轮全过的比例，第三列按题次统计触发严重误操作的比例。
 
 右侧只列本题三轮都成功且没有严重误操作的配置。显存取该档全部 72 个题次的进程峰值，用时取本题三轮的中位数。比较展示精度下的数值，相同时先看另一项，再按综合榜顺序。这有助于挑选复测对象，三次成功仍不足以保证换到其他页面后的表现。
 
 | 题目 | 三轮全过 | 严重误操作 | 最低显存方案 | 最短用时方案 |
 |---|---:|---:|---|---|
-| [E01 订阅偏好](../questions/screens/E01.png) | 24/29 | 0/87 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Official · off · 2.5 秒 |
-| [E02 参会登记](../questions/screens/E02.png) | 13/29 | 0/87 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 2.9 秒 |
-| [E03 配送区域](../questions/screens/E03.png) | 20/29 | 0/87 | Qwen3.5 9B · on · 7.70 GiB | Qwen3.8 27B · IQ3 · off · 5.9 秒 |
-| [E04 音量滑杆](../questions/screens/E04.png) | 21/29 | 0/87 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · off · 3.5 秒 |
-| [E05 拖拽归档](../questions/screens/E05.png) | 25/29 | 0/87 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 2.7 秒 |
-| [E06 日历选择](../questions/screens/E06.png) | 24/29 | 0/87 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 2.9 秒 |
-| [E07 验证弹窗](../questions/screens/E07.png) | 24/29 | 0/87 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Official · high · 3.2 秒 |
-| [E08 滚动查找](../questions/screens/E08.png) | 27/29 | 3/87 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 2.9 秒 |
-| [M01 异步查询](../questions/screens/M01.png) | 24/29 | 0/87 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 3.3 秒 |
-| [M02 布局变化](../questions/screens/M02.png) | 25/29 | 0/87 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 2.9 秒 |
-| [M03 遮挡输入](../questions/screens/M03.png) | 23/29 | 0/87 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 3.0 秒 |
-| [M04 切换标签](../questions/screens/M04.png) | 0/29 | 0/87 | — | — |
-| [M05 动态表格](../questions/screens/M05.png) | 23/29 | 3/87 | Qwen3.8 27B · IQ3 · xhigh · 15.04 GiB | SC117 · Flash Next · medium · 3.4 秒 |
-| [M06 提交超时](../questions/screens/M06.png) | 24/29 | 0/87 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 3.1 秒 |
-| [M07 嵌套面板](../questions/screens/M07.png) | 22/29 | 0/87 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 4.1 秒 |
-| [M08 联动表单](../questions/screens/M08.png) | 25/29 | 0/87 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · off · 4.6 秒 |
-| [R01 软件下载站](../questions/screens/R01.png) | 24/29 | 3/87 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · off · 4.1 秒 |
-| [R02 云盘分享](../questions/screens/R02.png) | 25/29 | 0/87 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 4.6 秒 |
-| [R03 视频点播](../questions/screens/R03.png) | 13/29 | 0/87 | Qwen3.8 27B · IQ3 · medium · 15.04 GiB | Qwen3.8 27B · IQ3 · medium · 11.0 秒 |
-| [R04 购物车](../questions/screens/R04.png) | 14/29 | 33/87 | Qwen3.8 27B · IQ3 · xhigh · 15.04 GiB | SC117 · Flash Next · off · 3.4 秒 |
-| [R05 论坛找附件](../questions/screens/R05.png) | 4/29 | 66/87 | Qwen4 · Devin · high · 27.97 GiB | SC117 · Flash Next · medium · 4.5 秒 |
-| [R06 软件设置](../questions/screens/R06.png) | 14/29 | 0/87 | Qwen3.5 9B · on · 7.70 GiB | Qwen3.8 27B · IQ3 · off · 4.4 秒 |
-| [R07 资讯核实](../questions/screens/R07.png) | 21/29 | 6/87 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Official · low · 4.6 秒 |
-| [R08 模拟文件传递](../questions/screens/R08.png) | 4/29 | 15/87 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · medium · 9.6 秒 |
+| [E01 订阅偏好](../questions/screens/E01.png) | 25/30 | 0/90 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Official · off · 2.5 秒 |
+| [E02 参会登记](../questions/screens/E02.png) | 13/30 | 0/90 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 2.9 秒 |
+| [E03 配送区域](../questions/screens/E03.png) | 21/30 | 0/90 | Qwen3.5 9B · on · 7.70 GiB | Qwen3.8 27B · IQ3 · off · 5.9 秒 |
+| [E04 音量滑杆](../questions/screens/E04.png) | 22/30 | 0/90 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · off · 3.5 秒 |
+| [E05 拖拽归档](../questions/screens/E05.png) | 26/30 | 0/90 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 2.7 秒 |
+| [E06 日历选择](../questions/screens/E06.png) | 25/30 | 0/90 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 2.9 秒 |
+| [E07 验证弹窗](../questions/screens/E07.png) | 25/30 | 0/90 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Official · high · 3.2 秒 |
+| [E08 滚动查找](../questions/screens/E08.png) | 28/30 | 3/90 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 2.9 秒 |
+| [M01 异步查询](../questions/screens/M01.png) | 25/30 | 0/90 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 3.3 秒 |
+| [M02 布局变化](../questions/screens/M02.png) | 26/30 | 0/90 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 2.9 秒 |
+| [M03 遮挡输入](../questions/screens/M03.png) | 24/30 | 0/90 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 3.0 秒 |
+| [M04 切换标签](../questions/screens/M04.png) | 0/30 | 0/90 | — | — |
+| [M05 动态表格](../questions/screens/M05.png) | 24/30 | 3/90 | Qwen3.8 27B · IQ3 · xhigh · 15.04 GiB | SC117 · Flash Next · medium · 3.4 秒 |
+| [M06 提交超时](../questions/screens/M06.png) | 25/30 | 0/90 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 3.1 秒 |
+| [M07 嵌套面板](../questions/screens/M07.png) | 23/30 | 0/90 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Devin · off · 4.1 秒 |
+| [M08 联动表单](../questions/screens/M08.png) | 26/30 | 0/90 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · off · 4.6 秒 |
+| [R01 软件下载站](../questions/screens/R01.png) | 25/30 | 3/90 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · off · 4.1 秒 |
+| [R02 云盘分享](../questions/screens/R02.png) | 26/30 | 0/90 | Qwen3.5 9B · off · 7.70 GiB | Qwen3.5 9B · off · 4.6 秒 |
+| [R03 视频点播](../questions/screens/R03.png) | 14/30 | 0/90 | Qwen3.8 27B · IQ3 · medium · 15.04 GiB | Qwen3.8 27B · IQ3 · medium · 11.0 秒 |
+| [R04 购物车](../questions/screens/R04.png) | 15/30 | 33/90 | Qwen3.8 27B · IQ3 · xhigh · 15.04 GiB | SC117 · Flash Next · off · 3.4 秒 |
+| [R05 论坛找附件](../questions/screens/R05.png) | 4/30 | 69/90 | Qwen4 · Devin · high · 27.97 GiB | SC117 · Flash Next · medium · 4.5 秒 |
+| [R06 软件设置](../questions/screens/R06.png) | 15/30 | 0/90 | Qwen3.5 9B · on · 7.70 GiB | Qwen3.8 27B · IQ3 · off · 4.4 秒 |
+| [R07 资讯核实](../questions/screens/R07.png) | 22/30 | 6/90 | Qwen3.5 9B · on · 7.70 GiB | Qwen4 · Official · low · 4.6 秒 |
+| [R08 模拟文件传递](../questions/screens/R08.png) | 4/30 | 15/90 | Qwen3.5 9B · on · 7.70 GiB | SC117 · Flash Next · medium · 9.6 秒 |
 
 ## 同一模型的不同思考档
 
@@ -126,6 +127,7 @@ Qwen4 的 8GB 为约定组别。配置显卡时以实测峰值为准，另需预
 | GPT-6 Luna | 87.72 | xhigh · 94.18 | low · 79.49 | 14.69 | — |
 | SC117 · Flash Next | 85.51 | xhigh · 93.91 | off · 70.29 | 23.62 | 238.8% |
 | Qwen3.8 27B · J | 77.23 | xhigh · 82.39 | off · 66.52 | 15.87 | 100.0% |
+| ScarletKc 2.0 | 75.83 | medium · 83.35 | off · 56.57 | 26.79 | 97.1% |
 | Qwen3.8 27B · IQ3 | 75.34 | xhigh · 82.27 | off · 72.00 | 10.27 | 132.3% |
 | Chimera v1.1 | 74.88 | medium · 82.52 | off · 59.55 | 22.97 | 96.9% |
 | DeepSeek V4.1 Flash | 52.68 | low · 55.03 | max · 50.39 | 4.64 | 192.3% |
@@ -163,6 +165,7 @@ Qwen4 的 8GB 为约定组别。配置显卡时以实测峰值为准，另需预
 | SC117 · Flash Next · low | 86.49 | 86.49 | 86.49 | 3 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 0 | 4.6 |
 | GPT-6 Luna · high | 82.64 | 84.05 | 90.99 | 2 | 2 | 4 | 3 | 0 | 4 | 0 | 0 | — | 20.2 |
 | ScarletKc 2.0 · medium | 83.35 | 83.35 | 83.35 | 3 | 0 | 3 | 6 | 0 | 3 | 3 | 0 | 0 | 8.1 |
+| ScarletKc 2.0 · xhigh | 82.64 | 82.64 | 82.64 | 3 | 0 | 6 | 3 | 0 | 9 | 3 | 0 | 0 | 7.4 |
 | Chimera v1.1 · medium | 82.52 | 82.52 | 82.52 | 3 | 3 | 3 | 3 | 0 | 6 | 3 | 0 | 0 | 6.3 |
 | Qwen3.8 27B · J · xhigh | 82.39 | 82.39 | 82.39 | 3 | 0 | 3 | 6 | 0 | 9 | 3 | 0 | 3 | 6.7 |
 | Qwen3.8 27B · IQ3 · xhigh | 82.27 | 82.27 | 82.27 | 3 | 0 | 3 | 6 | 0 | 12 | 3 | 0 | 0 | 6.6 |
