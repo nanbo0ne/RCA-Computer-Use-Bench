@@ -21,7 +21,7 @@ from .run import Backend, attach, run_seats
 from .warmup import visual_probe
 
 LOCAL = [k for k in MODELS if lane(k) == "gpu"]
-CACHE = {"devin": 768, "stock": 768, "sc117": 2048}
+CACHE = {"devin": "auto", "stock": "auto", "sc117": "auto"}
 
 
 def cache_size(value):

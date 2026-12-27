@@ -64,7 +64,7 @@ model(
 model(
     "sc117",
     "SC117 · Qwen3.8 Flash Next GSQ-RCO Abliterated",
-    "16GB",
+    "16GB+",
     "IQ3_S",
     Q38,
     "sc117",

@@ -9,7 +9,7 @@
 | devin | 8GB | Qwen4-35B-A3B · Devin | Q5_K_M + Q8 PLE | Strata 0.1.84 | 开 | off / low / high / xhigh | 6dba32314f11 |
 | stock | 8GB | Qwen4-35B-A3B · Official | Q5_K_M + Q8 PLE | Strata 0.1.84 | 开 | off / low / high / xhigh | 636fc4cdf791 |
 | iq3 | 16GB | Qwen3.8-27B · Unsloth | UD-IQ3_XXS | llama.cpp 63cce87 | 开 | off / low / medium / xhigh | 0a6129dcbbbe |
-| sc117 | 16GB | SC117 · Qwen3.8 Flash Next GSQ-RCO Abliterated | IQ3_S | Strata 0.1.73 | 开 | off / low / medium / xhigh | 40f369eca301 |
+| sc117 | 16GB+ | SC117 · Qwen3.8 Flash Next GSQ-RCO Abliterated | IQ3_S | Strata 0.1.73 | 开 | off / low / medium / xhigh | 40f369eca301 |
 | muse | 16GB+ | Muse-Glimmer-1.5-30B | Q5_K_M | llama.cpp 63cce87 | 关 | low / medium / high / xhigh | 6924285f8071 |
 | museu | 16GB+ | Muse-Glimmer-1.5-30B OpenUncensored | Q5_K_M | llama.cpp 63cce87 | 关 | low / medium / high / xhigh | 315159d4e259 |
 | chimera | 16GB+ | Chimera v1.1 · Shrike | NVFP4 | llama.cpp 63cce87 | 开 | off / low / medium / xhigh | a0c275b6656b |
