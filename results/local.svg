@@ -99,15 +99,15 @@
 <rect x="32" y="603" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="631" font-size="16" font-weight="700" fill="#6652B5" text-anchor="start">16GB+</text>
 <text x="113" y="631" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Muse · OpenUncensored</text>
-<text x="337" y="631" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">low</text>
+<text x="337" y="631" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">high</text>
 <rect x="455" y="617" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
-<rect x="455" y="617" width="191.63" height="15" rx="4" fill="#6652B5" stroke="none"/>
-<text x="808" y="631" font-size="17" font-weight="700" fill="#6652B5" text-anchor="end">65.63</text>
-<text x="838" y="631" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">49 / 72</text>
-<text x="942" y="631" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">15 / 24</text>
-<text x="1123" y="631" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">52.4%</text>
+<rect x="455" y="617" width="199.96" height="15" rx="4" fill="#6652B5" stroke="none"/>
+<text x="808" y="631" font-size="17" font-weight="700" fill="#6652B5" text-anchor="end">68.48</text>
+<text x="838" y="631" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">51 / 72</text>
+<text x="942" y="631" font-size="16" font-weight="400" fill="#142C42" text-anchor="start">17 / 24</text>
+<text x="1123" y="631" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">54.9%</text>
 <text x="113" y="654" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">Q5_K_M    ·    llama.cpp    ·    峰值 22.82 GiB</text>
-<text x="455" y="654" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 3 次    ·    单题中位耗时 9.1 秒</text>
+<text x="455" y="654" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 6 次    ·    单题中位耗时 17.5 秒</text>
 <rect x="32" y="671" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="699" font-size="16" font-weight="700" fill="#097A73" text-anchor="start">8GB*</text>
 <text x="113" y="699" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen4 · Official</text>
