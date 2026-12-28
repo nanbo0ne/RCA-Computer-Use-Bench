@@ -4,14 +4,15 @@ import os
 
 from playwright.sync_api import expect, sync_playwright
 
+from rca.links import SOURCES, linked_template
 from rca.roster import ROOT
 
 
 def feed():
     metrics = dict(n=9, delta=7168, peak=10240, tps=32.5, score=75.6, ok=7, elapsed=12.0)
     row = dict(
-        id="sample",
-        name="Example",
+        id="q9",
+        name="Qwen3.5-9B",
         tier="8GB",
         lane="gpu",
         engine="Test",
@@ -22,7 +23,7 @@ def feed():
     )
     worker = dict(
         worker="local",
-        key="sample",
+        key="q9",
         phase="run",
         done=False,
         ts=100,
@@ -56,7 +57,7 @@ def main():
             url = route.request.url.split("?", 1)[0]
             if url == "http://test.invalid/":
                 route.fulfill(
-                    path=str(ROOT / "views/panel.html"), content_type="text/html; charset=utf-8"
+                    body=linked_template("panel.html"), content_type="text/html; charset=utf-8"
                 )
             elif url == "http://test.invalid/status":
                 route.fulfill(json=state)
@@ -74,6 +75,12 @@ def main():
         expect(pg.locator("#pct")).to_have_text("12.50%")
         expect(pg.locator("#numbers")).to_contain_text("39.5")
         expect(pg.locator("#live")).to_contain_text("测试输入")
+        expect(pg.locator("#live h3 a")).to_have_attribute("href", SOURCES["q9"])
+        expect(pg.locator("#list .name a")).to_have_attribute("href", SOURCES["q9"])
+        with pg.expect_popup() as popup:
+            pg.locator("#list .name a").click()
+        popup.value.close()
+        expect(pg.locator("#list tbody")).not_to_be_visible()
         pg.locator("#live img").click()
         expect(pg.locator("#zoom")).to_be_visible()
         pg.locator("#dismiss").click()

@@ -5,6 +5,7 @@ import os
 from playwright.sync_api import sync_playwright
 
 from rca.data import load
+from rca.links import SOURCES
 from rca.roster import ROOT
 
 
@@ -28,6 +29,21 @@ def run():
         rows = pg.locator("#rows tr[data-id]")
         assert rows.count() == len(seats)
         assert rows.first.get_attribute("data-id") == seats[0]["id"]
+        links = rows.locator("a.model-link")
+        assert links.evaluate_all("els => els.map(a => a.href)") == [
+            SOURCES[row["key"]] for row in seats
+        ]
+        assert links.evaluate_all(
+            """els => els.every(a => a.target === '_blank' && a.rel.includes('noreferrer')
+               && getComputedStyle(a).color === 'rgb(9, 105, 218)')"""
+        )
+        # Intercept only the new tab, without any network access. A link must not select its row.
+        selected = pg.locator("#selected a").get_attribute("href")
+        other = next(row for row in seats if SOURCES[row["key"]] != selected)
+        with pg.expect_popup() as popup:
+            pg.locator(f'[data-id="{other["id"]}"] a').click()
+        popup.value.close()
+        assert pg.locator("#selected a").get_attribute("href") == selected
         for order in ("speed", "mem", "risk", "full", "score"):
             pg.select_option("#order", order)
             assert rows.count() == len(seats)
@@ -49,6 +65,7 @@ def run():
         pg.fill("#limit", "")
         pg.select_option("#useCase", "21")
         assert 1 <= pg.locator("[data-choice]").count() <= 3
+        assert pg.locator("#suggestions a.model-link").count() == pg.locator("[data-choice]").count()
         assert "软件设为" in pg.inner_text("#goal")
         pg.locator("[data-choice]").first.click()
         assert "软件设置" in pg.inner_text("#task")
@@ -61,6 +78,9 @@ def run():
             a, b = models[left], models[right]
             pg.select_option("#pairA", left)
             pg.select_option("#pairB", right)
+            assert pg.locator("#pairSources a").evaluate_all("els => els.map(a => a.href)") == [
+                SOURCES[a["key"]], SOURCES[b["key"]]
+            ]
             for mode in ("change", "stable", "risk", "all"):
                 pg.select_option("#pairShow", mode)
                 expected = []
@@ -87,6 +107,9 @@ def run():
         pg.on("pageerror", lambda error: errors.append(str(error)))
         pg.set_default_timeout(3500)
         pg.set_content((ROOT / "examples/R06.html").read_text("utf-8"))
+        assert pg.locator("#board h2 a").evaluate_all("els => els.map(a => a.href)") == [
+            SOURCES["jc"], SOURCES["jc"]
+        ]
         assert pg.locator("#board article").count() == 2
         assert pg.locator(".shot svg circle").count() == 6
         assert pg.locator("#position").get_attribute("max") == "59"

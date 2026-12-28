@@ -3,7 +3,9 @@
 import csv
 import io
 
+from .charts import chart_table
 from .data import put
+from .links import definitions, model_name
 from .roster import TIDS
 
 SECTIONS = (("gpu", "本地显卡组"), ("api", "官方 API 组"), ("guest", "Codex 特邀组"))
@@ -18,7 +20,7 @@ def gib(val):
 
 
 def name(row):
-    return f"{row['short']} · {row['effort']}"
+    return f"{model_name(row)} · {row['effort']}"
 
 
 def task_guide(data):
@@ -68,6 +70,8 @@ def make_tables(data, out):
         "",
         "[阅读方法](../METHODOLOGY.md) · [原始题面](../questions/README.md) · [汇总表](ranking.csv) · [每个题次](trials.csv) · [动作记录](traces.json) · [离线交互页](index.html)",
         "",
+        "点击模型名查看权重或官方说明。本地转换版本的来源与实测文件差异见[模型配置](../models/README.md)。",
+        "",
         "成功数的分母为 72。三轮全过的分母为 24。「严重」按触发题目明令禁止的操作次数统计。表中只展示相对速度，显存为 Windows 推理进程组峰值。",
         "",
     ]
@@ -79,7 +83,7 @@ def make_tables(data, out):
             continue
         md += [f"## {label}", ""]
         if lane == "gpu" and any(x["key"] in ("devin", "stock") for x in rows):
-            md += ["Qwen4 的 8GB 为约定组别。配置显卡时以实测峰值为准，另需预留系统显存。", ""]
+            md += ["[Qwen4 官方版][model-stock]与 [Devin 版][model-devin]的 8GB 为约定组别。配置显卡时以实测峰值为准，另需预留系统显存。", ""]
         if lane == "api":
             md += ["速度由流式数据估算，受网络传输和分词影响。", ""]
         if lane == "guest":
@@ -96,7 +100,7 @@ def make_tables(data, out):
         for x in rows:
             b = x["buckets"]
             line = (
-                f"| {x['short']} | {x['effort']} | **{x['score']:.2f}** | {b['E']:.2f} | {b['M']:.2f} | {b['R']:.2f} | "
+                f"| {model_name(x)} | {x['effort']} | **{x['score']:.2f}** | {b['E']:.2f} | {b['M']:.2f} | {b['R']:.2f} | "
                 f"{x['ok']} | {x['full']} | {x['forbidden']} |"
             )
             if lane != "guest":
@@ -119,7 +123,7 @@ def make_tables(data, out):
             rr = [x for x in seats if x["key"] == model["key"]]
             top, bottom = rr[0], rr[-1]
             md.append(
-                f"| {top['short']} | {model['score']:.2f} | {top['effort']} · {top['score']:.2f} | "
+                f"| {model_name(top)} | {model['score']:.2f} | {top['effort']} · {top['score']:.2f} | "
                 f"{bottom['effort']} · {bottom['score']:.2f} | {top['score'] - bottom['score']:.2f} | {pct(model['speed_pct'])} |"
             )
         md.append("")
@@ -152,7 +156,11 @@ def make_tables(data, out):
         "",
         "每格是三轮中成功的次数。图中每个模型显示一个最高分档，其余档位见离线交互页。",
         "",
-        "![逐题成功次数](tasks.svg)",
+        "[查看完整热力图](tasks.svg)",
+        "",
+        *chart_table(data, "tasks"),
+        "",
+        *definitions(),
         "",
     ]
     put(out / "README.md", "\n".join(md).encode())

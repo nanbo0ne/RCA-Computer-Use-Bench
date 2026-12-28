@@ -10,6 +10,7 @@ from pathlib import Path
 from .audit import SUITE, require
 from .data import load, put
 from .game import BUILD, Q, Viewport, score
+from .links import linked_template
 from .roster import HOME, ROOT, TIDS
 
 
@@ -89,7 +90,7 @@ def render(tid, entries, folder, out, strict=True):
     text = json.dumps(data, ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace(
         "<", "\\u003c"
     )
-    template = (ROOT / "views/watch.html").read_text("utf-8-sig")
+    template = linked_template("watch.html")
     put(out, template.replace("/*REPLAY*/null", text).encode())
     print("Verified", len(items), "trials,", len(frames), "distinct frames.", out)
 

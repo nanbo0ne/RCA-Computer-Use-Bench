@@ -1,0 +1,17 @@
+{
+  "jc": "https://huggingface.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/blob/45d0fc0ad6cfcf9eeee6008ddaea925536409b18/Qwen3.8-27B-Uncensored-Q5_K_M.gguf",
+  "q9": "https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf",
+  "devin": "https://huggingface.co/aichatdiy/Qwen4-35B-A3B-uncensored-HQ-engram-GGUF",
+  "stock": "https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/c93e56b88723044caa5fb44d752795e41f7a0cc8",
+  "iq3": "https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/f1bfb127c64f7072bdd2cad55f258b9c8b2910fe/Qwen3.8-27B-UD-IQ3_XXS.gguf",
+  "sc117": "https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF/tree/ce215a14b122365549de2d69c5ea480ff32233d6/IQ3_S",
+  "muse": "https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/blob/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q5_K_M.gguf",
+  "museu": "https://huggingface.co/OpenUncensored/Muse-Glimmer-1.5-30B-Uncensored",
+  "chimera": "https://huggingface.co/aichatdiy/Chimera-v1.1/blob/552f854a7be42cb53ac638624676758026609632/Chimera-v1.1-NVFP4.gguf",
+  "scarlet": "https://huggingface.co/bartowski/ScarletKc_ScarletKc-2.0-GGUF/blob/8f9ec5d386e7a3d434c2b36cea309fcc1828bc1f/ScarletKc_ScarletKc-2.0-Q5_K_M.gguf",
+  "flash": "https://api-docs.deepseek.com/zh-cn/news/news261214/",
+  "gpt-6.3-astra": "https://developers.openai.com/api/docs/models/gpt-6.3-astra",
+  "gpt-6.2-sol": "https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+  "gpt-6.1-terra": "https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+  "gpt-6-luna": "https://developers.openai.com/api/docs/models/gpt-6-luna"
+}

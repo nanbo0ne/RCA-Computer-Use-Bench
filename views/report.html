@@ -28,8 +28,9 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:#f4faf8}tr.chosen td{backgr
 .finder .row{margin:15px 0 9px}.finder label{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .finder select{background:white;max-width:100%}.finder #limit{width:105px;background:#fff}
 #suggestions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
-#suggestions button{display:block;min-width:0;padding:14px;color:var(--ink);background:#fff;border:1px solid #cde1dc;border-radius:10px;text-align:left;white-space:normal;overflow-wrap:anywhere}
-#suggestions button:hover{border-color:#108070;background:#f2fffa}
+#suggestions .candidate{display:block;min-width:0;padding:14px;color:var(--ink);background:#fff;border:1px solid #cde1dc;border-radius:10px;text-align:left;white-space:normal;overflow-wrap:anywhere}
+#suggestions .candidate button{padding:4px 0 0;width:100%;text-align:left;white-space:normal;border:0;background:none;cursor:pointer}
+#suggestions .candidate:hover{border-color:#108070;background:#f2fffa}
 #suggestions b,#suggestions small{display:block;line-height:1.6}#suggestions small{color:#526a78;font-size:13px}
 #suggestions strong{display:block;font-size:20px;font-weight:680;color:#08776f;margin:5px 0}
 #suggestions .no-match{grid-column:1/-1;padding:8px 0;color:#785327}
@@ -59,6 +60,8 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:#f4faf8}tr.chosen td{backgr
  .pair-controls select{font-size:13px;padding:8px 4px}
  .pair-row{font-size:13px}.pair-row small{font-size:12px}.pair-heading{font-size:14px}
 }
+a.model-link,a.model-link:visited{color:#0969da;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a.model-link:hover,a.model-link:focus-visible{color:#054da5;text-decoration-thickness:2px}
 </style>
 </head>
 <body>
@@ -72,7 +75,7 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:#f4faf8}tr.chosen td{backgr
 <label>可留给推理进程的显存 <input type="number" min="0" max="1024" step="0.1" id="limit" placeholder="不限" aria-label="进程峰值上限"> GiB</label></div>
 <p id="goal" class="dim"></p>
 <div id="suggestions"></div>
-<p class="sub">从所有本地档位按该题完成次数更多、严重误操作更少、单题均分更高、综合得分更高的顺序选取。每个模型最多一档。点击建议可在下方看该档的完整成绩。这里独立于下方筛选，不改动综合榜。每个选手只有三次样本，实际操作仍需复核。</p>
+<p class="sub">从所有本地档位按该题完成次数更多、严重误操作更少、单题均分更高、综合得分更高的顺序选取。每个模型最多一档。点模型名打开来源页，点分数查看该档的完整成绩。这里独立于下方筛选，不改动综合榜。每个选手只有三次样本，实际操作仍需复核。</p>
 <p class="sub">显存上限按本次推理进程的实测峰值过滤，需自行扣除系统与其他软件占用。中位耗时包含失败尝试。</p>
 </details>
 <details class="finder duel" id="pairCompare">
@@ -82,17 +85,18 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:#f4faf8}tr.chosen td{backgr
  <label><span class="pair-a">A</span>配置<select id="pairA" aria-label="配置 A"></select></label>
  <label><span class="pair-b">B</span>配置<select id="pairB" aria-label="配置 B"></select></label>
 </div>
+<div id="pairSources" style="display:flex;gap:8px 24px;flex-wrap:wrap;margin-top:10px"></div>
 <div id="versus" aria-live="polite"></div>
 <div id="pairLines"></div>
 <p class="sub">点击题名可展开原题。横条表示单题三轮平均分，最长为 100 分。每题耗时取三轮中位数，包含失败。不同宿主的推理预算和等待时间有差异。单题只重复三次，结果仅供参考。</p>
 </details>
-<div class="gap spread"><div><h2>按使用条件选模型</h2><div class="dim">每行是一种思考档。点击行可查看三轮成绩、失败原因和逐题表现。</div></div><span id="count"></span></div>
+<div class="gap spread"><div><h2>按使用条件选模型</h2><div class="dim">每行是一种思考档。点蓝色模型名打开来源页，点行内其他位置查看成绩、失败原因和逐题表现。</div></div><span id="count"></span></div>
 <div class="fields"><div class="tabs" id="tabs"></div><div class="row">
 <input type="search" id="filter" aria-label="搜索模型" placeholder="搜索模型或量化">
 <select id="mode" aria-label="显示思考档"><option value="all">全部思考档</option><option value="best">各模型最高分档</option></select>
 <select id="order" aria-label="排序"><option value="score">综合分优先</option><option value="full">稳定优先</option><option value="risk">严重误操作少</option><option value="speed">相对速度快</option><option value="mem">显存占用低</option></select></div></div>
 <div class="tablewrap" id="leader"><table><thead><tr><th>#</th><th class="left">模型 / 量化</th><th class="left">思考档</th><th class="left">加权分　/　100</th><th>成功 / 72</th><th>三轮全过 / 24</th><th>严重误操作</th><th>相对速度</th><th>峰值 GiB</th><th>详情</th></tr></thead><tbody id="rows"></tbody></table></div>
-<p class="sub" style="margin-top:6px">分数与速度分列。点击排序可换一个选择条件，空值以横线标示。窄屏可左右滑动表格。<br><b>* Qwen4 的 8GB 为约定组别。购买或部署前请看实测峰值，并为系统预留显存。</b></p>
+<p class="sub" style="margin-top:6px">分数与速度分列。点击排序可换一个选择条件，空值以横线标示。窄屏可左右滑动表格。<br><b>* <span data-source="stock">Qwen4 官方版</span>和 <span data-source="devin">Devin 版</span>的 8GB 为约定组别。购买或部署前请看实测峰值，并为系统预留显存。</b></p>
 <section class="detail" id="detail"><div class="grid">
 <article><div id="selected"></div><div id="profile"></div></article>
 <article><div class="spread"><h2>逐题稳定性</h2><div class="legend"><small>成功次数</small><span class="square c0">0</span><span class="square c1">1</span><span class="square c2">2</span><span class="square c3">3</span></div></div><div id="heat"></div><div id="task"></div></article>
@@ -100,13 +104,15 @@ tbody tr{cursor:pointer}tbody tr:hover td{background:#f4faf8}tr.chosen td{backgr
 <article class="gap note"><h2>读榜须知</h2>
 <ul><li>得分按初级控件 25%、动态交互 35%、拟真页面 40% 计算。题目成功最高 100 分，未完成最高 20 分，触发题目定义的严重误操作整题为 0。三次结果全部计入平均值。</li>
 <li>「三轮全过」指同一题在三轮都操作成功的题数。稳定性是这套题的重复表现。高分集中时，应结合是否误下附件、重复提交和操作步骤看，不宜用零点几分的差距推断普遍优劣。</li>
-<li>本地速度按四档合并的 JonathanColetti Qwen3.8-27B Q5_K_M（MTP）为 100%。在线 Flash 用流式到达速度估算，网络与分词差异会影响结果。Codex 特邀不提供推理速度和显存。</li>
-<li>按 Windows 推理进程组的实测峰值列显存。同时运行的桌面、其他程序也会占用显存。8GB 组的两款 Qwen4 按约定分组，超出时以峰值为准。所有组都在相同工作站实测。</li>
-<li>成绩覆盖离线浏览器中的仿真界面。真实文件、登录、支付和其他本机应用不在这个版本的范围内。本地与 Flash 通过 DeepSeek Harness 调度，Codex 子代理使用独立的截图接口。</li></ul></article>
+<li>本地速度按四档合并的 <span data-source="jc">JonathanColetti Qwen3.8-27B Q5_K_M</span>（MTP）为 100%。在线 <span data-source="flash">Flash</span> 用流式到达速度估算，网络与分词差异会影响结果。Codex 特邀不提供推理速度和显存。</li>
+<li>按 Windows 推理进程组的实测峰值列显存。同时运行的桌面、其他程序也会占用显存。8GB 组的<span data-source="stock">Qwen4 官方版</span>和 <span data-source="devin">Devin 版</span>按约定分组，超出时以峰值为准。所有组都在相同工作站实测。</li>
+<li>成绩覆盖离线浏览器中的仿真界面。真实文件、登录、支付和其他本机应用不在这个版本的范围内。本地与 <span data-source="flash">Flash</span> 通过 DeepSeek Harness 调度，Codex 子代理使用独立的截图接口。</li></ul></article>
 <footer id="version"></footer>
 </main>
 <script>
 const D=/*RESULTS*/null;
+/*MODEL_LINKS*/
+const source=(x,label=x.short)=>modelLink(x.key,label).outerHTML;
 const $=s=>document.getElementById(s),escape=s=>String(s??"").replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),
 fmt=(x,n=1,s='')=>x==null?'—':x.toFixed(n)+s,
 pal={'8GB':'#097A73','16GB':'#2567C9','16GB+':'#6652B5','在线':'#AF5A19','特邀':'#3D677A'},
@@ -116,13 +122,17 @@ let tab=D.seats.some(x=>x.lane=='gpu')?'本地':'全部', chosen=null, which=nul
 const tierName=x=>x.tier+(['devin','stock'].includes(x.key)?'*':'');
 const tabs=['本地','8GB','16GB','16GB+','在线','特邀','全部'];
 function rail(v,tier,color=pal[tier]){return '<div class="rail"><i style="width:'+Math.max(0,Math.min(100,v))+'%;background:'+color+'"></i></div>'}
-function kpi(a,b,c){return '<div class="kpi"><span>'+escape(a)+'</span><b>'+escape(b)+'</b><small>'+escape(c)+'</small></div>'}
+function kpi(label, value, detail, row=null, primary=false){
+ const main=row&&primary?source(row):escape(value);
+ const note=row&&!primary?source(row)+' · '+escape(detail):escape(detail);
+ return '<div class="kpi"><span>'+escape(label)+'</span><b>'+main+'</b><small>'+note+'</small></div>';
+}
 function pick(id,focus=false){
  const e=D.seats.find(x=>x.id===id);if(!e)return;
  chosen=id;
  document.querySelectorAll('tr[data-id]').forEach(row=>row.classList.toggle('chosen',row.dataset.id===id));
  const badge=s=>'<span class="label">'+escape(s)+'</span>';
- $('selected').innerHTML='<h2>'+escape(e.name)+'</h2>'+[tierName(e),e.quant,e.effort,e.engine].map(badge).join('');
+ $('selected').innerHTML='<h2>'+source(e,e.name)+'</h2>'+[tierName(e),e.quant,e.effort,e.engine].map(badge).join('');
  let chart=Object.entries(e.buckets).map(([key,b])=>'<div class="breakdown"><span>'+bands[key]+'</span>'+rail(b,e.tier)+'<b>'+fmt(b,2)+'</b></div>').join('');
  let fail=Object.entries(e.reasons).filter(([key])=>key!='success').map(([key,v])=>'<span>'+escape(reasons[key])+' '+v+' 次</span>').join('');
  $('profile').innerHTML='<div class="chart">'+chart+'</div><h3>三轮加权分</h3><div class="rounds">'+e.rounds.map((x,i)=>'<div><small>第 '+(1+i)+' 轮</small><b>'+fmt(x,2)+'</b></div>').join('')+'</div><div class="failure">'+(fail||'<strong>三轮全部通过</strong>')+'</div><div class="sub">发生过无效动作 '+e.invalid+' 题次'+(e.all_invalid==null?'':'，其中每一步都无效的有 '+e.all_invalid+' 题次')+'。进入推广页 '+e.ads+' 题次。'+(e.capped_trials==null?'':'至少一次触及输出上限的任务共 '+e.capped_trials+' 题次。')+'单题耗时中位数 '+fmt(e.median_s)+' 秒，P90 为 '+fmt(e.p90_s)+' 秒。'+(e.lane==='gpu'?'整卡峰值 '+fmt(e.board_gib,2)+' GiB，推理进程峰值 '+fmt(e.gpu_gib,2)+' GiB。':e.lane==='guest'?'子代理耗时包含宿主调度。':'服务耗时包含传输时间。')+'</div>';
@@ -143,7 +153,7 @@ function suggest(){
  const seen=new Set, picked=candidates.filter(x=>x.tasks[i]>0&&!seen.has(x.key)&&seen.add(x.key)).slice(0,3);
  $('goal').textContent=D.questions[tid].text;
  const noMatch=candidates.length?'符合显存条件的档位在这题上都未成功，暂不推荐。':'没有符合显存条件的本地实测配置。';
- $('suggestions').innerHTML=picked.map(x=>'<button type="button" data-choice="'+escape(x.id)+'"><b>'+escape(x.short)+' · '+escape(x.effort)+'　↘</b><small>'+escape(x.quant)+'　/　峰值 '+fmt(x.gpu_gib,2)+' GiB</small><strong>'+x.tasks[i]+' / 3　·　'+fmt(x.task_scores[i],2)+' 分</strong><small>本题严重误操作 '+x.task_forbidden[i]+' 次　·　耗时中位数 '+fmt(x.task_seconds[i])+' 秒</small></button>').join('')||'<div class="no-match">'+noMatch+'</div>';
+ $('suggestions').innerHTML=picked.map(x=>'<div class="candidate"><b>'+source(x)+' · '+escape(x.effort)+'</b><button type="button" data-choice="'+escape(x.id)+'" aria-label="查看 '+escape(x.short+' '+x.effort)+' 详细成绩"><small>'+escape(x.quant)+'　/　峰值 '+fmt(x.gpu_gib,2)+' GiB</small><strong>'+x.tasks[i]+' / 3　·　'+fmt(x.task_scores[i],2)+' 分</strong><small>本题严重误操作 '+x.task_forbidden[i]+' 次　·　耗时中位数 '+fmt(x.task_seconds[i])+' 秒　↘</small></button></div>').join('')||'<div class="no-match">'+noMatch+'</div>';
 }
 if(D.seats.some(x=>x.lane==='gpu'&&x.task_seconds)){
  $('useCase').innerHTML=qids.map((id,i)=>'<option value="'+i+'">'+id+'　'+escape(D.questions[id].title)+'</option>').join('');
@@ -159,6 +169,7 @@ if(D.seats.some(x=>x.lane==='gpu'&&x.task_seconds)){
 }else $('finder').hidden=true;
 function comparePair(){
  const [a,b]=['pairA','pairB'].map(name=>D.seats.find(x=>x.id===$(name).value));
+ $('pairSources').innerHTML=[a,b].map((x,i)=>x?'<div>'+(i?'B':'A')+'　'+source(x)+' · '+escape(x.effort)+'</div>':'').join('');
  if(!a||!b||a.id===b.id){
   $('versus').textContent='当前两列是同一个档位。请选择另一个思考档或模型。';
   $('pairLines').textContent='';
@@ -206,22 +217,22 @@ function render(){
  const top=rr[0],stable=rr.slice().sort((a,b)=>b.full-a.full||a.forbidden-b.forbidden)[0],safe=rr.find(x=>x.forbidden===0);
  const progress=(D.n===D.total?'全量成绩':'阶段成绩')+' · '+D.n.toLocaleString('zh-CN')+' 次';
  $('badge').textContent='1.0   /   '+progress;
- $('summary').innerHTML=kpi('当前筛选 · 综合分最高',top?top.short:'—',top?top.effort+' · '+fmt(top.score,2)+' 分':'请调整筛选')+
-  kpi('最多稳定通过',stable?stable.full+' / 24':'—',stable?stable.short+' · '+stable.effort:'—')+
-  kpi('零严重误操作 · 最高分',safe?fmt(safe.score,2):'—',safe?safe.short+' · '+safe.effort:'此筛选下暂无')+
+ $('summary').innerHTML=kpi('当前筛选 · 综合分最高','—',top?top.effort+' · '+fmt(top.score,2)+' 分':'请调整筛选',top,true)+
+  kpi('最多稳定通过',stable?stable.full+' / 24':'—',stable?stable.effort:'—',stable)+
+  kpi('零严重误操作 · 最高分',safe?fmt(safe.score,2):'—',safe?safe.effort:'此筛选下暂无',safe)+
   kpi('已收录的完整档位',D.seats.length+' / '+D.requested_seats,D.n===D.total?'所有档位均完成三轮':'仅纳入三轮齐全的档位');
  const compare={full:(a,b)=>b.full-a.full,risk:(a,b)=>a.forbidden-b.forbidden,speed:(a,b)=>(b.speed_pct??-1)-(a.speed_pct??-1),mem:(a,b)=>(a.gpu_gib??Infinity)-(b.gpu_gib??Infinity)};
  if(compare[order])rr=rr.sort((a,b)=>compare[order](a,b)||b.score-a.score);
  $('tabs').innerHTML=tabs.map(x=>'<button type="button" data-tab="'+x+'" class="'+(x===tab?'chosen':'')+'" aria-pressed="'+(x===tab)+'">'+x+'</button>').join('');
  $('count').textContent=new Set(rr.map(x=>x.key)).size+' 款模型 · '+rr.length+' 个档位';
- $('rows').innerHTML=rr.map((x,i)=>'<tr tabindex="0" aria-label="'+escape(x.name+' '+x.effort)+'" data-id="'+escape(x.id)+'"><td class="sub">'+(1+i)+'</td><td class="left"><div class="name">'+escape(x.short)+'</div><div class="sub">'+escape(tierName(x)+' · '+x.quant)+'</div></td><td class="left">'+escape(x.effort)+'</td><td><div class="score">'+rail(x.score,x.tier)+'<span class="val">'+fmt(x.score,2)+'</span></div></td><td>'+x.ok+'</td><td>'+x.full+'</td><td class="'+(x.forbidden?'warn':'')+'">'+x.forbidden+'</td><td>'+(x.lane==='api'&&x.speed_pct?'≈ ':'')+pct(x.speed_pct)+'</td><td>'+fmt(x.gpu_gib,2)+'</td><td class="arrow">↘</td></tr>').join('')||'<tr><td colspan="10" class="empty">没有符合条件的完整成绩，请切换组别或清空搜索。</td></tr>';
+ $('rows').innerHTML=rr.map((x,i)=>'<tr tabindex="0" aria-label="'+escape(x.name+' '+x.effort)+'" data-id="'+escape(x.id)+'"><td class="sub">'+(1+i)+'</td><td class="left"><div class="name">'+source(x)+'</div><div class="sub">'+escape(tierName(x)+' · '+x.quant)+'</div></td><td class="left">'+escape(x.effort)+'</td><td><div class="score">'+rail(x.score,x.tier)+'<span class="val">'+fmt(x.score,2)+'</span></div></td><td>'+x.ok+'</td><td>'+x.full+'</td><td class="'+(x.forbidden?'warn':'')+'">'+x.forbidden+'</td><td>'+(x.lane==='api'&&x.speed_pct?'≈ ':'')+pct(x.speed_pct)+'</td><td>'+fmt(x.gpu_gib,2)+'</td><td class="arrow">↘</td></tr>').join('')||'<tr><td colspan="10" class="empty">没有符合条件的完整成绩，请切换组别或清空搜索。</td></tr>';
  $('detail').classList.toggle('hidden',!rr.length);
  if(rr.length)pick(rr.some(x=>x.id===chosen)?chosen:rr[0].id);
  $('version').textContent='R.C.A. 1.0　·　浏览器 '+D.browser+'　·　画面 '+D.screen+'　·　题面 SHA-256 '+D.build;
 }
 $('tabs').onclick=e=>{if(e.target.dataset.tab){tab=e.target.dataset.tab;render()}};
 $('filter').oninput=render;$('order').onchange=render;$('mode').onchange=render;
-$('rows').onclick=e=>{let row=e.target.closest('[data-id]');if(row)pick(row.dataset.id,true)};
+$('rows').onclick=e=>{if(e.target.closest('a'))return;let row=e.target.closest('[data-id]');if(row)pick(row.dataset.id,true)};
 $('rows').onkeydown=e=>{if(e.key==='Enter'&&e.target.dataset.id)pick(e.target.dataset.id,true)};
 $('heat').onclick=e=>{let b=e.target.closest('[data-i]');if(b)task(+b.dataset.i)};
 render();

@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 
 from .data import snapshot
+from .links import linked_template
 from .roster import HOME, PORT, ROOT
 
 cache = b"{}"
@@ -66,7 +67,7 @@ class View(BaseHTTPRequestHandler):
             return self.send_error(403)
         path = urlsplit(self.path).path
         if path == "/":
-            return self.send((ROOT / "views/panel.html").read_bytes())
+            return self.send(linked_template("panel.html").encode("utf-8"))
         if path == "/status":
             return self.send(cache, "application/json; charset=utf-8")
         if re.fullmatch(r"/frame/[a-z0-9_-]{1,40}", path):

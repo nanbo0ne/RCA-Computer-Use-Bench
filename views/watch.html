@@ -19,6 +19,8 @@ article{background:#fff;box-shadow:0 3px 12px #20375f07;border:1px solid #d7e2ed
 .action{overflow-wrap:anywhere;font-size:16px;font-weight:700;min-height:26px}.action span{display:inline-block;font:600 13px/1.5 system-ui;color:#3f5f7e;margin-right:9px}.under{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:7px}.under b{color:#315273}
 footer{margin:17px 0 28px;color:#556980;font-size:13px}footer strong{color:#263f58}
 @media(max-width:860px){#board{grid-template-columns:1fr}#controller{gap:7px;position:sticky;top:0;z-index:5}input{width:100%;flex:auto;order:1}button,select{padding:7px 10px}#time{font-size:13px;width:auto;margin-left:auto}header span:last-child{display:none}article{padding:11px}}
+a.model-link,a.model-link:visited{color:#0969da;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;overflow-wrap:anywhere}
+a.model-link:hover,a.model-link:focus-visible{color:#054da5;text-decoration-thickness:2px}
 </style>
 </head>
 <body>
@@ -38,6 +40,7 @@ footer{margin:17px 0 28px;color:#556980;font-size:13px}footer strong{color:#263f
 <script>
 'use strict';
 const D=/*REPLAY*/null;
+/*MODEL_LINKS*/
 const $=id=>document.getElementById(id);
 const dict={success:'完成',forbidden:'严重误操作',limit:'步数用尽',timeout:'超时',stalled:'停滞',stop:'主动停止'};
 const max=Math.max(...D.items.map(x=>x.sequence.length));
@@ -52,7 +55,7 @@ const cards=D.items.map(o=>{
  const c=document.createElement('article');
  c.innerHTML='<div class="title"><div><h2></h2><div class="meta"></div></div><div class="result"></div></div><div class="shot"><img draggable="false" alt="当前场景"><svg aria-hidden="true" viewBox="0 0 1280 832"></svg></div><div class="action"><span></span><b></b></div><div class="meta under"><b></b><div></div></div>';
  const get=s=>c.querySelector(s);
- text(get('h2'),o.name);
+ get('h2').append(modelLink(o.seat.split('_')[0],o.name));
  text(get('.meta'),[o.quant,o.effort,'第 '+o.rd+' 轮'].join('　/　'));
  text(get('.result'),o.score.toFixed(2)+' 分');
  get('.result').classList.toggle('fail',!o.ok);

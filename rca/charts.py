@@ -3,8 +3,9 @@
 from html import escape
 
 from .data import put
-from .report import COLORS
+from .links import SOURCES, model_name
 
+COLORS = {"8GB": "#097A73", "16GB": "#2567C9", "16GB+": "#6652B5", "在线": "#AF5A19", "特邀": "#3D677A"}
 INK = "#142C42"
 MUTED = "#4F677B"
 LINE = "#DDE6EB"
@@ -44,6 +45,12 @@ class Sheet:
     def save(self, path):
         put(path, ("\n".join(self.items) + "\n</svg>\n").encode())
 
+    def model(self, x, y, row, size):
+        href = escape(SOURCES[row["key"]], quote=True)
+        self.items.append(f'<a href="{href}" target="_blank" rel="noopener noreferrer">')
+        self.text(x, y, row["short"], size, "#0969DA", 600)
+        self.items.append("</a>")
+
 
 def best(data, local=True):
     used = set()
@@ -78,7 +85,7 @@ def scoreboard(rows, title, caption, out, show_speed=True):
         color = COLORS[row["tier"]]
         tier = row["tier"] + ("*" if row["key"] in ("stock", "devin") else "")
         sheet.text(33, y, tier, 16, color, 700)
-        sheet.text(113, y, row["short"], 17, INK, 600)
+        sheet.model(113, y, row, 17)
         sheet.text(337, y, row["effort"], 15, MUTED)
         sheet.rect(455, y - 14, 292, 15, "#E9EFF3", 4)
         sheet.rect(455, y - 14, 2.92 * row["score"], 15, color, 4)
@@ -112,12 +119,12 @@ def scoreboard(rows, title, caption, out, show_speed=True):
             )
         sheet.rect(32, top + pitch - 1, 1096, 1, LINE)
     foot = (
-        "速度仅比较本地解码。100% 为 JonathanColetti Qwen3.8 27B 四档合并均速。"
+        "速度仅比较本地解码。100% 为基准模型四档合并均速。"
         if show_speed
         else "在线服务与特邀子代理使用不同宿主。所有选手看到相同题面，按相同应用状态判分。"
     )
     if show_speed and any(r["key"] in ("stock", "devin") for r in rows):
-        foot += "   * Qwen4 按约定分组。请按实测峰值选卡，并预留桌面用量。"
+        foot += "   * 带星号的两款模型按约定分组。请按实测峰值选卡，并预留桌面用量。"
     sheet.text(32, sheet.height - 16, foot, 14, MUTED)
     sheet.save(out)
 
@@ -134,7 +141,7 @@ def heatmap(rows, caption, out):
             sheet.text(left + 14 + 32 * n, 123, f"{n + 1:02}", 13, MUTED, 500, "middle")
     for i, row in enumerate(rows):
         y = 135 + i * 38
-        sheet.text(32, y + 20, row["short"], 15, INK, 600)
+        sheet.model(32, y + 20, row, 15)
         sheet.text(304, y + 20, row["effort"], 14, MUTED, 400, "end")
         for j, v in enumerate(row["tasks"]):
             left = 326 + 270 * (j // 8) + 32 * (j % 8)
@@ -150,6 +157,67 @@ def heatmap(rows, caption, out):
     sheet.save(out)
 
 
+def row_graphics(row, folder):
+    """GitHub flattens each image. Keep the model links in native table cells."""
+    key, score = row["key"], row["score"]
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" role="img"'
+    bar = (
+        f'{svg} width="144" height="10" viewBox="0 0 144 10"><title>{score:.2f} / 100</title>'
+        '<rect width="144" height="10" rx="4" fill="#DDE6EB"/>'
+        f'<rect width="{score * 1.44:.2f}" height="10" rx="4" fill="{COLORS[row["tier"]]}"/>'
+        '</svg>\n'
+    )
+    put(folder / f"{key}-score.svg", bar.encode())
+    cells = [f'{svg} width="544" height="23" viewBox="0 0 544 23">']
+    for n, count in enumerate(row["tasks"]):
+        x = 21 * n + 20 * (n // 8)
+        color = PAPER if count == 3 else INK
+        cells.append(
+            f'<rect x="{x}" width="19" height="23" rx="3" fill="{HEAT[count]}"/>'
+            f'<text x="{x + 9.5}" y="16" text-anchor="middle" font-family="sans-serif" '
+            f'font-size="13" fill="{color}">{count}</text>'
+        )
+    put(folder / f"{key}-tasks.svg", ("\n".join(cells) + "\n</svg>\n").encode())
+
+
+def chart_table(data, chart, prefix=""):
+    local, guests = best(data), best(data, False)
+    if chart == "tasks":
+        lines = [
+            "| 模型 · 最高分档 | 三轮成功次数　·　初级 E01–08　 /　动态 M01–08　 /　拟真 R01–08 |",
+            "|---|---|",
+        ]
+        for row in local + guests:
+            runs = "".join(map(str, row["tasks"]))
+            alt = f"E {runs[:8]} / M {runs[8:16]} / R {runs[16:]}"
+            lines.append(
+                f"| {model_name(row)} · {row['effort']} "
+                f"| ![{alt}]({prefix}rows/{row['key']}-tasks.svg) |"
+            )
+        return lines
+
+    gpu = chart == "local"
+    lines = [
+        "| 模型 · 思考档 | 综合分 / 100 | 成功 | 三轮全过 | 严重误操作 |"
+        + (" 相对速度 |" if gpu else ""),
+        "|---|---|---:|---:|---:|" + ("---:|" if gpu else ""),
+    ]
+    for r in local if gpu else guests:
+        label = f"{model_name(r)} · {r['effort']}"
+        if gpu:
+            star = "＊" if r["key"] in ("stock", "devin") else ""
+            engine = r["engine"].split()[0]
+            label += f"<br>{r['tier']}{star} · {r['quant']} · {engine} · {r['gpu_gib']:.2f} GiB"
+        score = f"**{r['score']:.2f}**<br>![得分条]({prefix}rows/{r['key']}-score.svg)"
+        if gpu:
+            score += f"<br>中位 {r['median_s']:.1f} 秒"
+        lines.append(
+            f"| {label} | {score} | {r['ok']}/72 | {r['full']}/24 | {r['forbidden']} |"
+            + (f" {value(r['speed_pct'], '%')} |" if gpu else "")
+        )
+    return lines
+
+
 def charts(data, out):
     local, guests = best(data), best(data, False)
     caption = (
@@ -158,3 +226,5 @@ def charts(data, out):
     scoreboard(local, "本地模型   /   单张 RTX PRO 6000 Blackwell", caption, out / "local.svg")
     scoreboard(guests, "在线与特邀选手   /   成功率与风险", caption, out / "guest.svg", False)
     heatmap(local + guests, caption, out / "tasks.svg")
+    for row in local + guests:
+        row_graphics(row, out / "rows")

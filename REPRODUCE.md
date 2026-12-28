@@ -52,8 +52,8 @@ python -m venv .venv
 启动器检查本地端口和配置。如果端口忙，不会去终止已有进程。外部已启动的同一模型也可通过 `python -m rca.run jc --pid <llama-server进程号>` 连接，模型别名、路径和视觉能力会先经过校验。运行器按模型、思考档、轮次和题号落盘，启动同一命令会跳过已完成记录。仅对基础设施中断重试，操作错误、超时和得分低都保留。若需要暂停，可在运行目录的 `control` 下创建空文件 `pause-local` 或 `pause-flash`，当前题完成后退出。续跑前移除对应标记。
 
 - llama.cpp 使用单路、32,768 上下文、全层 GPU、Flash Attention。MTP 模型配置在名册标注，草稿上限为 2。视觉输入由同一模型的 mmproj 处理。
-- Strata 读取既有离线 profile 并在运行目录另存本机配置。本机 Qwen4 使用 `Qwen4-Arena-1219/config/{devin,stock}.json`、配套专家包、PLE、视觉、MTP 和 0.1.84 引擎。SC117 使用 `strata-sc117-iq3_s.json`、配套分片与 0.1.73 引擎。单独的主干 GGUF 不够。自建模型库需要将 profile 及路径适配到本机，可先运行 `--check`。不要直接使用他人来源不明的可执行程序或配置。
-- Strata 使用 `--expert-cache auto`。本机启动日志确认，Qwen4 两版均预装了全部 10,240 个专家，SC117 预装了全部 24,576 个专家。这里的驻留数只统计 GPU 专家缓存，引擎仍会使用内存、映射文件或在处理输入时临时借用缓存空间。Qwen4 两个版本使用 FP16 KV 和 MTP spec 2，SC117 使用 INT8 KV 和 MTP spec 4。PLE 表保持 direct 读取。三者的本次配置将视觉 token 上限设为 1,536。引擎读取的专家画像来自运行目录中的独立副本，原 profile 不改写。
+- Strata 读取既有离线 profile 并在运行目录另存本机配置。本机 [Qwen4 官方版][model-stock]和 [Devin 版][model-devin]使用 `Qwen4-Arena-1219/config/{devin,stock}.json`、配套专家包、PLE、视觉、MTP 和 0.1.84 引擎。[SC117][model-sc117] 使用 `strata-sc117-iq3_s.json`、配套分片与 0.1.73 引擎。单独的主干 GGUF 不够。自建模型库需要将 profile 及路径适配到本机，可先运行 `--check`。不要直接使用他人来源不明的可执行程序或配置。
+- Strata 使用 `--expert-cache auto`。本机启动日志确认，[Qwen4 官方版][model-stock]和 [Devin 版][model-devin]均预装了全部 10,240 个专家，[SC117][model-sc117] 预装了全部 24,576 个专家。这里的驻留数只统计 GPU 专家缓存，引擎仍会使用内存、映射文件或在处理输入时临时借用缓存空间。[Qwen4 官方版][model-stock]和 [Devin 版][model-devin]使用 FP16 KV 和 MTP spec 2，[SC117][model-sc117] 使用 INT8 KV 和 MTP spec 4。PLE 表保持 direct 读取。三者的本次配置将视觉 token 上限设为 1,536。引擎读取的专家画像来自运行目录中的独立副本，原 profile 不改写。
 - Windows 独占显存由 WDDM 的 GPU Process Memory 计数器采样，包含服务进程及子进程。整卡同时用 NVML 采样，缺少进程计数时另标整卡增量。采样周期约 250 ms，极短峰值可能未捕获。显卡推理设备为索引 0。
 
 ### 排查 Strata 速度
@@ -70,7 +70,7 @@ $env:RCA_RUN_DIR = Join-Path $PWD '.runs/compare-auto'
 
 ## 云端与特邀模型
 
-`python -m rca.run flash` 读取进程环境中的 `DEEPSEEK_API_KEY`。请用自己的密钥，注意调用会计费。只通过官方接口发送合成题面与本题的动作历史。不要把密钥放在仓库、命令参数、截图或公开日志中。模型采用服务商的 `deepseek-flash` 别名，服务更新后请记录实际版本及运行日期。
+`python -m rca.run flash` 读取进程环境中的 `DEEPSEEK_API_KEY`。请用自己的密钥，注意调用会计费。只通过官方接口发送合成题面与本题的动作历史。不要把密钥放在仓库、命令参数、截图或公开日志中。[DeepSeek Flash][model-flash] 采用服务商的 `deepseek-flash` 别名，服务更新后请记录实际版本及运行日期。
 
 Codex 特邀组需要能指定相应模型和思考档的子代理。先启动 `python -m rca.guest`。每次给新选手分配一个空闲槽位（g1、g2、g3 之一）、一个思考档和一个轮次。例如使用 `python step.py g1 gpt-6.2-sol_low 1 '[]'` 获取当前题目和截图文件路径，再用相同参数把最后一项换成动作 JSON。只允许读取当前任务的题面、截图与本人的操作历史。每题自动重置，完成 24 题返回 `finished`。特邀模型的上下文管理和推理预算由宿主控制。该组独立展示，不能用普通本地 CLI 直接复刻其推理后端。
 
@@ -134,3 +134,8 @@ python -m rca.check_public results --questions questions
 ```
 
 默认检查题目、首帧、完成状态与分数。如果字体或浏览器不同，可加 `--ignore-image-hash` 只跳过首帧像素检查。重建结果与记录的判分不一致时停止生成。通过 `--from-dir` 可改用自己导出的目录。
+
+[model-devin]: https://huggingface.co/aichatdiy/Qwen4-35B-A3B-uncensored-HQ-engram-GGUF
+[model-stock]: https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/c93e56b88723044caa5fb44d752795e41f7a0cc8
+[model-sc117]: https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF/tree/ce215a14b122365549de2d69c5ea480ff32233d6/IQ3_S
+[model-flash]: https://api-docs.deepseek.com/zh-cn/news/news261214/

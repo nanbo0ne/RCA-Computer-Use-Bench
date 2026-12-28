@@ -11,8 +11,9 @@ from pathlib import Path
 from .audit import require, verified
 from .data import put
 from .game import BUILD, Q
+from .links import linked_template
 from .metrics import WEIGHTS, decode_rate, describe, rounded, weighted
-from .roster import HOME, MODELS, ROOT, TIDS, TOTAL, lane, seats
+from .roster import HOME, MODELS, TIDS, TOTAL, lane, seats
 
 N_TRIALS = TOTAL * len(seats())
 SHORT = {
@@ -28,7 +29,6 @@ SHORT = {
     "scarlet": "ScarletKc 2.0",
     "flash": "DeepSeek V4.1 Flash",
 }
-COLORS = {"8GB": "#097A73", "16GB": "#2567C9", "16GB+": "#6652B5", "在线": "#AF5A19", "特邀": "#3D677A"}
 FIELDS = [
     "seat",
     "rd",
@@ -184,7 +184,7 @@ def export(out, partial=False):
     from .tables import make_tables
 
     make_tables(data, out)
-    template = (ROOT / "views/report.html").read_text("utf-8-sig")
+    template = linked_template("report.html")
     encoded = json.dumps(data, ensure_ascii=False, allow_nan=False, separators=(",", ":")).replace(
         "<", "\\u003c"
     )

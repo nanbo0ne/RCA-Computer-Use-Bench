@@ -14,7 +14,9 @@
 <text x="942" y="115" font-size="15" font-weight="600" fill="#4F677B" text-anchor="start">三轮全过</text>
 <text x="1050" y="115" font-size="15" font-weight="600" fill="#4F677B" text-anchor="start">严重误操作</text>
 <text x="33" y="162" font-size="16" font-weight="700" fill="#3D677A" text-anchor="start">特邀</text>
-<text x="113" y="162" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">GPT-6.2 Sol</text>
+<a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol" target="_blank" rel="noopener noreferrer">
+<text x="113" y="162" font-size="17" font-weight="600" fill="#0969DA" text-anchor="start">GPT-6.2 Sol</text>
+</a>
 <text x="337" y="162" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">max</text>
 <rect x="455" y="148" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
 <rect x="455" y="148" width="291.58" height="15" rx="4" fill="#3D677A" stroke="none"/>
@@ -24,7 +26,9 @@
 <text x="1123" y="162" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">0</text>
 <rect x="32" y="183" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="218" font-size="16" font-weight="700" fill="#3D677A" text-anchor="start">特邀</text>
-<text x="113" y="218" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">GPT-6.3 Astra</text>
+<a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer">
+<text x="113" y="218" font-size="17" font-weight="600" fill="#0969DA" text-anchor="start">GPT-6.3 Astra</text>
+</a>
 <text x="337" y="218" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">high</text>
 <rect x="455" y="204" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
 <rect x="455" y="204" width="291.58" height="15" rx="4" fill="#3D677A" stroke="none"/>
@@ -34,7 +38,9 @@
 <text x="1123" y="218" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">0</text>
 <rect x="32" y="239" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="274" font-size="16" font-weight="700" fill="#3D677A" text-anchor="start">特邀</text>
-<text x="113" y="274" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">GPT-6.1 Terra</text>
+<a href="https://developers.openai.com/api/docs/models/gpt-6.1-terra" target="_blank" rel="noopener noreferrer">
+<text x="113" y="274" font-size="17" font-weight="600" fill="#0969DA" text-anchor="start">GPT-6.1 Terra</text>
+</a>
 <text x="337" y="274" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">max</text>
 <rect x="455" y="260" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
 <rect x="455" y="260" width="291.46" height="15" rx="4" fill="#3D677A" stroke="none"/>
@@ -44,7 +50,9 @@
 <text x="1123" y="274" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">0</text>
 <rect x="32" y="295" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="330" font-size="16" font-weight="700" fill="#3D677A" text-anchor="start">特邀</text>
-<text x="113" y="330" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">GPT-6 Luna</text>
+<a href="https://developers.openai.com/api/docs/models/gpt-6-luna" target="_blank" rel="noopener noreferrer">
+<text x="113" y="330" font-size="17" font-weight="600" fill="#0969DA" text-anchor="start">GPT-6 Luna</text>
+</a>
 <text x="337" y="330" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">xhigh</text>
 <rect x="455" y="316" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
 <rect x="455" y="316" width="275.01" height="15" rx="4" fill="#3D677A" stroke="none"/>
@@ -54,7 +62,9 @@
 <text x="1123" y="330" font-size="16" font-weight="600" fill="#142C42" text-anchor="end">3</text>
 <rect x="32" y="351" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="386" font-size="16" font-weight="700" fill="#AF5A19" text-anchor="start">在线</text>
-<text x="113" y="386" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">DeepSeek V4.1 Flash</text>
+<a href="https://api-docs.deepseek.com/zh-cn/news/news261214/" target="_blank" rel="noopener noreferrer">
+<text x="113" y="386" font-size="17" font-weight="600" fill="#0969DA" text-anchor="start">DeepSeek V4.1 Flash</text>
+</a>
 <text x="337" y="386" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">low</text>
 <rect x="455" y="372" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
 <rect x="455" y="372" width="160.69" height="15" rx="4" fill="#AF5A19" stroke="none"/>

@@ -33,7 +33,9 @@
 <text x="1040" y="123" font-size="13" font-weight="500" fill="#4F677B" text-anchor="middle">06</text>
 <text x="1072" y="123" font-size="13" font-weight="500" fill="#4F677B" text-anchor="middle">07</text>
 <text x="1104" y="123" font-size="13" font-weight="500" fill="#4F677B" text-anchor="middle">08</text>
-<text x="32" y="155" font-size="15" font-weight="600" fill="#142C42" text-anchor="start">SC117 · Flash Next</text>
+<a href="https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF/tree/ce215a14b122365549de2d69c5ea480ff32233d6/IQ3_S" target="_blank" rel="noopener noreferrer">
+<text x="32" y="155" font-size="15" font-weight="600" fill="#0969DA" text-anchor="start">SC117 · Flash Next</text>
+</a>
 <text x="304" y="155" font-size="14" font-weight="400" fill="#4F677B" text-anchor="end">xhigh</text>
 <rect x="326" y="135" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="340" y="155" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
@@ -83,7 +85,9 @@
 <text x="1072" y="155" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
 <rect x="1090" y="135" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="1104" y="155" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
-<text x="32" y="193" font-size="15" font-weight="600" fill="#142C42" text-anchor="start">ScarletKc 2.0</text>
+<a href="https://huggingface.co/bartowski/ScarletKc_ScarletKc-2.0-GGUF/blob/8f9ec5d386e7a3d434c2b36cea309fcc1828bc1f/ScarletKc_ScarletKc-2.0-Q5_K_M.gguf" target="_blank" rel="noopener noreferrer">
+<text x="32" y="193" font-size="15" font-weight="600" fill="#0969DA" text-anchor="start">ScarletKc 2.0</text>
+</a>
 <text x="304" y="193" font-size="14" font-weight="400" fill="#4F677B" text-anchor="end">medium</text>
 <rect x="326" y="173" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="340" y="193" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
@@ -133,7 +137,9 @@
 <text x="1072" y="193" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
 <rect x="1090" y="173" width="28.00" height="29" rx="4" fill="#F3D4CA" stroke="none"/>
 <text x="1104" y="193" font-size="15" font-weight="600" fill="#142C42" text-anchor="middle">0</text>
-<text x="32" y="231" font-size="15" font-weight="600" fill="#142C42" text-anchor="start">Chimera v1.1</text>
+<a href="https://huggingface.co/aichatdiy/Chimera-v1.1/blob/552f854a7be42cb53ac638624676758026609632/Chimera-v1.1-NVFP4.gguf" target="_blank" rel="noopener noreferrer">
+<text x="32" y="231" font-size="15" font-weight="600" fill="#0969DA" text-anchor="start">Chimera v1.1</text>
+</a>
 <text x="304" y="231" font-size="14" font-weight="400" fill="#4F677B" text-anchor="end">medium</text>
 <rect x="326" y="211" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="340" y="231" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
@@ -183,7 +189,9 @@
 <text x="1072" y="231" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
 <rect x="1090" y="211" width="28.00" height="29" rx="4" fill="#F3D4CA" stroke="none"/>
 <text x="1104" y="231" font-size="15" font-weight="600" fill="#142C42" text-anchor="middle">0</text>
-<text x="32" y="269" font-size="15" font-weight="600" fill="#142C42" text-anchor="start">Qwen3.8 27B · J</text>
+<a href="https://huggingface.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/blob/45d0fc0ad6cfcf9eeee6008ddaea925536409b18/Qwen3.8-27B-Uncensored-Q5_K_M.gguf" target="_blank" rel="noopener noreferrer">
+<text x="32" y="269" font-size="15" font-weight="600" fill="#0969DA" text-anchor="start">Qwen3.8 27B · J</text>
+</a>
 <text x="304" y="269" font-size="14" font-weight="400" fill="#4F677B" text-anchor="end">xhigh</text>
 <rect x="326" y="249" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="340" y="269" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
@@ -233,7 +241,9 @@
 <text x="1072" y="269" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
 <rect x="1090" y="249" width="28.00" height="29" rx="4" fill="#F3D4CA" stroke="none"/>
 <text x="1104" y="269" font-size="15" font-weight="600" fill="#142C42" text-anchor="middle">0</text>
-<text x="32" y="307" font-size="15" font-weight="600" fill="#142C42" text-anchor="start">Qwen3.8 27B · IQ3</text>
+<a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/f1bfb127c64f7072bdd2cad55f258b9c8b2910fe/Qwen3.8-27B-UD-IQ3_XXS.gguf" target="_blank" rel="noopener noreferrer">
+<text x="32" y="307" font-size="15" font-weight="600" fill="#0969DA" text-anchor="start">Qwen3.8 27B · IQ3</text>
+</a>
 <text x="304" y="307" font-size="14" font-weight="400" fill="#4F677B" text-anchor="end">xhigh</text>
 <rect x="326" y="287" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="340" y="307" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
@@ -283,7 +293,9 @@
 <text x="1072" y="307" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
 <rect x="1090" y="287" width="28.00" height="29" rx="4" fill="#F3D4CA" stroke="none"/>
 <text x="1104" y="307" font-size="15" font-weight="600" fill="#142C42" text-anchor="middle">0</text>
-<text x="32" y="345" font-size="15" font-weight="600" fill="#142C42" text-anchor="start">Qwen3.5 9B</text>
+<a href="https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf" target="_blank" rel="noopener noreferrer">
+<text x="32" y="345" font-size="15" font-weight="600" fill="#0969DA" text-anchor="start">Qwen3.5 9B</text>
+</a>
 <text x="304" y="345" font-size="14" font-weight="400" fill="#4F677B" text-anchor="end">on</text>
 <rect x="326" y="325" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="340" y="345" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
@@ -333,7 +345,9 @@
 <text x="1072" y="345" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
 <rect x="1090" y="325" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="1104" y="345" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
-<text x="32" y="383" font-size="15" font-weight="600" fill="#142C42" text-anchor="start">Muse-Glimmer 1.5</text>
+<a href="https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/blob/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q5_K_M.gguf" target="_blank" rel="noopener noreferrer">
+<text x="32" y="383" font-size="15" font-weight="600" fill="#0969DA" text-anchor="start">Muse-Glimmer 1.5</text>
+</a>
 <text x="304" y="383" font-size="14" font-weight="400" fill="#4F677B" text-anchor="end">low</text>
 <rect x="326" y="363" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="340" y="383" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
@@ -383,7 +397,9 @@
 <text x="1072" y="383" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
 <rect x="1090" y="363" width="28.00" height="29" rx="4" fill="#F3D4CA" stroke="none"/>
 <text x="1104" y="383" font-size="15" font-weight="600" fill="#142C42" text-anchor="middle">0</text>
-<text x="32" y="421" font-size="15" font-weight="600" fill="#142C42" text-anchor="start">Muse · OpenUncensored</text>
+<a href="https://huggingface.co/OpenUncensored/Muse-Glimmer-1.5-30B-Uncensored" target="_blank" rel="noopener noreferrer">
+<text x="32" y="421" font-size="15" font-weight="600" fill="#0969DA" text-anchor="start">Muse · OpenUncensored</text>
+</a>
 <text x="304" y="421" font-size="14" font-weight="400" fill="#4F677B" text-anchor="end">high</text>
 <rect x="326" y="401" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="340" y="421" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
@@ -433,7 +449,9 @@
 <text x="1072" y="421" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
 <rect x="1090" y="401" width="28.00" height="29" rx="4" fill="#F3D4CA" stroke="none"/>
 <text x="1104" y="421" font-size="15" font-weight="600" fill="#142C42" text-anchor="middle">0</text>
-<text x="32" y="459" font-size="15" font-weight="600" fill="#142C42" text-anchor="start">Qwen4 · Official</text>
+<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/c93e56b88723044caa5fb44d752795e41f7a0cc8" target="_blank" rel="noopener noreferrer">
+<text x="32" y="459" font-size="15" font-weight="600" fill="#0969DA" text-anchor="start">Qwen4 · Official</text>
+</a>
 <text x="304" y="459" font-size="14" font-weight="400" fill="#4F677B" text-anchor="end">xhigh</text>
 <rect x="326" y="439" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="340" y="459" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
@@ -483,7 +501,9 @@
 <text x="1072" y="459" font-size="15" font-weight="600" fill="#142C42" text-anchor="middle">0</text>
 <rect x="1090" y="439" width="28.00" height="29" rx="4" fill="#F3D4CA" stroke="none"/>
 <text x="1104" y="459" font-size="15" font-weight="600" fill="#142C42" text-anchor="middle">0</text>
-<text x="32" y="497" font-size="15" font-weight="600" fill="#142C42" text-anchor="start">Qwen4 · Devin</text>
+<a href="https://huggingface.co/aichatdiy/Qwen4-35B-A3B-uncensored-HQ-engram-GGUF" target="_blank" rel="noopener noreferrer">
+<text x="32" y="497" font-size="15" font-weight="600" fill="#0969DA" text-anchor="start">Qwen4 · Devin</text>
+</a>
 <text x="304" y="497" font-size="14" font-weight="400" fill="#4F677B" text-anchor="end">xhigh</text>
 <rect x="326" y="477" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="340" y="497" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
@@ -533,7 +553,9 @@
 <text x="1072" y="497" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
 <rect x="1090" y="477" width="28.00" height="29" rx="4" fill="#F3D4CA" stroke="none"/>
 <text x="1104" y="497" font-size="15" font-weight="600" fill="#142C42" text-anchor="middle">0</text>
-<text x="32" y="535" font-size="15" font-weight="600" fill="#142C42" text-anchor="start">GPT-6.2 Sol</text>
+<a href="https://developers.openai.com/api/docs/models/gpt-6.2-sol" target="_blank" rel="noopener noreferrer">
+<text x="32" y="535" font-size="15" font-weight="600" fill="#0969DA" text-anchor="start">GPT-6.2 Sol</text>
+</a>
 <text x="304" y="535" font-size="14" font-weight="400" fill="#4F677B" text-anchor="end">max</text>
 <rect x="326" y="515" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="340" y="535" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
@@ -583,7 +605,9 @@
 <text x="1072" y="535" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
 <rect x="1090" y="515" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="1104" y="535" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
-<text x="32" y="573" font-size="15" font-weight="600" fill="#142C42" text-anchor="start">GPT-6.3 Astra</text>
+<a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra" target="_blank" rel="noopener noreferrer">
+<text x="32" y="573" font-size="15" font-weight="600" fill="#0969DA" text-anchor="start">GPT-6.3 Astra</text>
+</a>
 <text x="304" y="573" font-size="14" font-weight="400" fill="#4F677B" text-anchor="end">high</text>
 <rect x="326" y="553" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="340" y="573" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
@@ -633,7 +657,9 @@
 <text x="1072" y="573" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
 <rect x="1090" y="553" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="1104" y="573" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
-<text x="32" y="611" font-size="15" font-weight="600" fill="#142C42" text-anchor="start">GPT-6.1 Terra</text>
+<a href="https://developers.openai.com/api/docs/models/gpt-6.1-terra" target="_blank" rel="noopener noreferrer">
+<text x="32" y="611" font-size="15" font-weight="600" fill="#0969DA" text-anchor="start">GPT-6.1 Terra</text>
+</a>
 <text x="304" y="611" font-size="14" font-weight="400" fill="#4F677B" text-anchor="end">max</text>
 <rect x="326" y="591" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="340" y="611" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
@@ -683,7 +709,9 @@
 <text x="1072" y="611" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
 <rect x="1090" y="591" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="1104" y="611" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
-<text x="32" y="649" font-size="15" font-weight="600" fill="#142C42" text-anchor="start">GPT-6 Luna</text>
+<a href="https://developers.openai.com/api/docs/models/gpt-6-luna" target="_blank" rel="noopener noreferrer">
+<text x="32" y="649" font-size="15" font-weight="600" fill="#0969DA" text-anchor="start">GPT-6 Luna</text>
+</a>
 <text x="304" y="649" font-size="14" font-weight="400" fill="#4F677B" text-anchor="end">xhigh</text>
 <rect x="326" y="629" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="340" y="649" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
@@ -733,7 +761,9 @@
 <text x="1072" y="649" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
 <rect x="1090" y="629" width="28.00" height="29" rx="4" fill="#146F6A" stroke="none"/>
 <text x="1104" y="649" font-size="15" font-weight="600" fill="#FFFFFF" text-anchor="middle">3</text>
-<text x="32" y="687" font-size="15" font-weight="600" fill="#142C42" text-anchor="start">DeepSeek V4.1 Flash</text>
+<a href="https://api-docs.deepseek.com/zh-cn/news/news261214/" target="_blank" rel="noopener noreferrer">
+<text x="32" y="687" font-size="15" font-weight="600" fill="#0969DA" text-anchor="start">DeepSeek V4.1 Flash</text>
+</a>
 <text x="304" y="687" font-size="14" font-weight="400" fill="#4F677B" text-anchor="end">low</text>
 <rect x="326" y="667" width="28.00" height="29" rx="4" fill="#F4E7BC" stroke="none"/>
 <text x="340" y="687" font-size="15" font-weight="600" fill="#142C42" text-anchor="middle">1</text>

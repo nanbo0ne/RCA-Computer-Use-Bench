@@ -14,7 +14,9 @@
 <text x="942" y="115" font-size="15" font-weight="600" fill="#4F677B" text-anchor="start">三轮全过</text>
 <text x="1050" y="115" font-size="15" font-weight="600" fill="#4F677B" text-anchor="start">相对速度</text>
 <text x="33" y="155" font-size="16" font-weight="700" fill="#6652B5" text-anchor="start">16GB+</text>
-<text x="113" y="155" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">SC117 · Flash Next</text>
+<a href="https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF/tree/ce215a14b122365549de2d69c5ea480ff32233d6/IQ3_S" target="_blank" rel="noopener noreferrer">
+<text x="113" y="155" font-size="17" font-weight="600" fill="#0969DA" text-anchor="start">SC117 · Flash Next</text>
+</a>
 <text x="337" y="155" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">xhigh</text>
 <rect x="455" y="141" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
 <rect x="455" y="141" width="274.21" height="15" rx="4" fill="#6652B5" stroke="none"/>
@@ -26,7 +28,9 @@
 <text x="455" y="178" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 0 次    ·    单题中位耗时 4.9 秒</text>
 <rect x="32" y="195" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="223" font-size="16" font-weight="700" fill="#6652B5" text-anchor="start">16GB+</text>
-<text x="113" y="223" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">ScarletKc 2.0</text>
+<a href="https://huggingface.co/bartowski/ScarletKc_ScarletKc-2.0-GGUF/blob/8f9ec5d386e7a3d434c2b36cea309fcc1828bc1f/ScarletKc_ScarletKc-2.0-Q5_K_M.gguf" target="_blank" rel="noopener noreferrer">
+<text x="113" y="223" font-size="17" font-weight="600" fill="#0969DA" text-anchor="start">ScarletKc 2.0</text>
+</a>
 <text x="337" y="223" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">medium</text>
 <rect x="455" y="209" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
 <rect x="455" y="209" width="243.39" height="15" rx="4" fill="#6652B5" stroke="none"/>
@@ -38,7 +42,9 @@
 <text x="455" y="246" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 3 次    ·    单题中位耗时 8.1 秒</text>
 <rect x="32" y="263" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="291" font-size="16" font-weight="700" fill="#6652B5" text-anchor="start">16GB+</text>
-<text x="113" y="291" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Chimera v1.1</text>
+<a href="https://huggingface.co/aichatdiy/Chimera-v1.1/blob/552f854a7be42cb53ac638624676758026609632/Chimera-v1.1-NVFP4.gguf" target="_blank" rel="noopener noreferrer">
+<text x="113" y="291" font-size="17" font-weight="600" fill="#0969DA" text-anchor="start">Chimera v1.1</text>
+</a>
 <text x="337" y="291" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">medium</text>
 <rect x="455" y="277" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
 <rect x="455" y="277" width="240.96" height="15" rx="4" fill="#6652B5" stroke="none"/>
@@ -50,7 +56,9 @@
 <text x="455" y="314" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 3 次    ·    单题中位耗时 6.3 秒</text>
 <rect x="32" y="331" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="359" font-size="16" font-weight="700" fill="#6652B5" text-anchor="start">16GB+</text>
-<text x="113" y="359" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen3.8 27B · J</text>
+<a href="https://huggingface.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/blob/45d0fc0ad6cfcf9eeee6008ddaea925536409b18/Qwen3.8-27B-Uncensored-Q5_K_M.gguf" target="_blank" rel="noopener noreferrer">
+<text x="113" y="359" font-size="17" font-weight="600" fill="#0969DA" text-anchor="start">Qwen3.8 27B · J</text>
+</a>
 <text x="337" y="359" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">xhigh</text>
 <rect x="455" y="345" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
 <rect x="455" y="345" width="240.56" height="15" rx="4" fill="#6652B5" stroke="none"/>
@@ -62,7 +70,9 @@
 <text x="455" y="382" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 3 次    ·    单题中位耗时 6.7 秒</text>
 <rect x="32" y="399" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="427" font-size="16" font-weight="700" fill="#2567C9" text-anchor="start">16GB</text>
-<text x="113" y="427" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen3.8 27B · IQ3</text>
+<a href="https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/f1bfb127c64f7072bdd2cad55f258b9c8b2910fe/Qwen3.8-27B-UD-IQ3_XXS.gguf" target="_blank" rel="noopener noreferrer">
+<text x="113" y="427" font-size="17" font-weight="600" fill="#0969DA" text-anchor="start">Qwen3.8 27B · IQ3</text>
+</a>
 <text x="337" y="427" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">xhigh</text>
 <rect x="455" y="413" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
 <rect x="455" y="413" width="240.24" height="15" rx="4" fill="#2567C9" stroke="none"/>
@@ -74,7 +84,9 @@
 <text x="455" y="450" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 3 次    ·    单题中位耗时 6.6 秒</text>
 <rect x="32" y="467" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="495" font-size="16" font-weight="700" fill="#097A73" text-anchor="start">8GB</text>
-<text x="113" y="495" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen3.5 9B</text>
+<a href="https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf" target="_blank" rel="noopener noreferrer">
+<text x="113" y="495" font-size="17" font-weight="600" fill="#0969DA" text-anchor="start">Qwen3.5 9B</text>
+</a>
 <text x="337" y="495" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">on</text>
 <rect x="455" y="481" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
 <rect x="455" y="481" width="218.33" height="15" rx="4" fill="#097A73" stroke="none"/>
@@ -86,7 +98,9 @@
 <text x="455" y="518" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 6 次    ·    单题中位耗时 6.4 秒</text>
 <rect x="32" y="535" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="563" font-size="16" font-weight="700" fill="#6652B5" text-anchor="start">16GB+</text>
-<text x="113" y="563" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Muse-Glimmer 1.5</text>
+<a href="https://huggingface.co/bartowski/Muse-Glimmer-1.5-30B-GGUF/blob/3c3ccdaf7ac7a143554f67852ad2979e7ceb3733/Muse-Glimmer-1.5-30B-Q5_K_M.gguf" target="_blank" rel="noopener noreferrer">
+<text x="113" y="563" font-size="17" font-weight="600" fill="#0969DA" text-anchor="start">Muse-Glimmer 1.5</text>
+</a>
 <text x="337" y="563" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">low</text>
 <rect x="455" y="549" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
 <rect x="455" y="549" width="209.90" height="15" rx="4" fill="#6652B5" stroke="none"/>
@@ -98,7 +112,9 @@
 <text x="455" y="586" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 0 次    ·    单题中位耗时 10.7 秒</text>
 <rect x="32" y="603" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="631" font-size="16" font-weight="700" fill="#6652B5" text-anchor="start">16GB+</text>
-<text x="113" y="631" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Muse · OpenUncensored</text>
+<a href="https://huggingface.co/OpenUncensored/Muse-Glimmer-1.5-30B-Uncensored" target="_blank" rel="noopener noreferrer">
+<text x="113" y="631" font-size="17" font-weight="600" fill="#0969DA" text-anchor="start">Muse · OpenUncensored</text>
+</a>
 <text x="337" y="631" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">high</text>
 <rect x="455" y="617" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
 <rect x="455" y="617" width="199.96" height="15" rx="4" fill="#6652B5" stroke="none"/>
@@ -110,7 +126,9 @@
 <text x="455" y="654" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 6 次    ·    单题中位耗时 17.5 秒</text>
 <rect x="32" y="671" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="699" font-size="16" font-weight="700" fill="#097A73" text-anchor="start">8GB*</text>
-<text x="113" y="699" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen4 · Official</text>
+<a href="https://huggingface.co/Qwen/Qwen4-35B-A3B/tree/c93e56b88723044caa5fb44d752795e41f7a0cc8" target="_blank" rel="noopener noreferrer">
+<text x="113" y="699" font-size="17" font-weight="600" fill="#0969DA" text-anchor="start">Qwen4 · Official</text>
+</a>
 <text x="337" y="699" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">xhigh</text>
 <rect x="455" y="685" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
 <rect x="455" y="685" width="175.39" height="15" rx="4" fill="#097A73" stroke="none"/>
@@ -122,7 +140,9 @@
 <text x="455" y="722" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 0 次    ·    单题中位耗时 15.7 秒</text>
 <rect x="32" y="739" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
 <text x="33" y="767" font-size="16" font-weight="700" fill="#097A73" text-anchor="start">8GB*</text>
-<text x="113" y="767" font-size="17" font-weight="600" fill="#142C42" text-anchor="start">Qwen4 · Devin</text>
+<a href="https://huggingface.co/aichatdiy/Qwen4-35B-A3B-uncensored-HQ-engram-GGUF" target="_blank" rel="noopener noreferrer">
+<text x="113" y="767" font-size="17" font-weight="600" fill="#0969DA" text-anchor="start">Qwen4 · Devin</text>
+</a>
 <text x="337" y="767" font-size="15" font-weight="400" fill="#4F677B" text-anchor="start">xhigh</text>
 <rect x="455" y="753" width="292.00" height="15" rx="4" fill="#E9EFF3" stroke="none"/>
 <rect x="455" y="753" width="168.16" height="15" rx="4" fill="#097A73" stroke="none"/>
@@ -133,5 +153,5 @@
 <text x="113" y="790" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">Q5_K_M + Q8 PLE    ·    Strata    ·    峰值 27.97 GiB</text>
 <text x="455" y="790" font-size="13" font-weight="400" fill="#4F677B" text-anchor="start">严重误操作 6 次    ·    单题中位耗时 13.0 秒</text>
 <rect x="32" y="807" width="1096.00" height="1" rx="0" fill="#DDE6EB" stroke="none"/>
-<text x="32" y="842" font-size="14" font-weight="400" fill="#4F677B" text-anchor="start">速度仅比较本地解码。100% 为 JonathanColetti Qwen3.8 27B 四档合并均速。   * Qwen4 按约定分组。请按实测峰值选卡，并预留桌面用量。</text>
+<text x="32" y="842" font-size="14" font-weight="400" fill="#4F677B" text-anchor="start">速度仅比较本地解码。100% 为基准模型四档合并均速。   * 带星号的两款模型按约定分组。请按实测峰值选卡，并预留桌面用量。</text>
 </svg>
