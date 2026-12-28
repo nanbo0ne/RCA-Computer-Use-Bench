@@ -8,14 +8,21 @@
 
 ## 先按可用显存筛选
 
-**本地综合分最高的是 SC117 xhigh，93.91 分，成功 69/72。** 如果留给模型的显存只有 16 GiB，可以先试 Qwen3.8-27B 的 IQ3 版 xhigh。它与 ScarletKc medium 三轮全过的 20 道题完全相同，两者都在 R05 连续三次下载了错误的附件。
+**本地综合分最高的是 [SC117][hf-sc117] xhigh，93.91 分，成功 69/72。** 如果留给模型的显存只有 16 GiB，可以先试 [Qwen3.8-27B 的 IQ3 版][hf-iq3] xhigh。它与 [ScarletKc][hf-scarlet] medium 三轮全过的 20 道题完全相同，两者都在 R05 连续三次下载了错误的附件。
 
 | 组别 | 本地推荐配置 | 思考档 | 进程峰值 | 综合分 | 成功 | 严重误操作 | 相对解码速度 |
 |---|---|---|---:|---:|---:|---:|---:|
-| 8GB | Qwen3.5-9B Q4_K_M | on | 7.70 GiB | **74.77** | 57/72 | 6 | 168.2% |
-| 16GB | Unsloth Qwen3.8-27B UD-IQ3_XXS | xhigh | 15.04 GiB | **82.27** | 60/72 | 3 | 130.5% |
-| 16GB+ | ScarletKc 2.0 Q5_K_M | medium | 23.00 GiB | **83.35** | 60/72 | 3 | 95.5% |
-| 16GB+ | SC117 Flash Next IQ3_S | xhigh | 55.50 GiB | **93.91** | 69/72 | 0 | 239.0% |
+| 8GB | [Qwen3.5-9B Q4_K_M][hf-q9] | on | 7.70 GiB | **74.77** | 57/72 | 6 | 168.2% |
+| 16GB | [Unsloth Qwen3.8-27B UD-IQ3_XXS][hf-iq3] | xhigh | 15.04 GiB | **82.27** | 60/72 | 3 | 130.5% |
+| 16GB+ | [ScarletKc 2.0 Q5_K_M][hf-scarlet] | medium | 23.00 GiB | **83.35** | 60/72 | 3 | 95.5% |
+| 16GB+ | [SC117 Flash Next IQ3_S][hf-sc117] | xhigh | 55.50 GiB | **93.91** | 69/72 | 0 | 239.0% |
+
+[hf-q9]: https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf
+[hf-iq3]: https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/f1bfb127c64f7072bdd2cad55f258b9c8b2910fe/Qwen3.8-27B-UD-IQ3_XXS.gguf
+[hf-scarlet]: https://huggingface.co/bartowski/ScarletKc_ScarletKc-2.0-GGUF/blob/8f9ec5d386e7a3d434c2b36cea309fcc1828bc1f/ScarletKc_ScarletKc-2.0-Q5_K_M.gguf
+[hf-sc117]: https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF/tree/ce215a14b122365549de2d69c5ea480ff32233d6/IQ3_S
+
+点击模型名可在 Hugging Face 查看本次实测的量化文件。SC117 需要目录中的两个分片。复测时请同时下载[配套的视觉投影文件](models/README.md#推荐配置的视觉投影)。
 
 16GB+ 组列出两款选择。在进程显存峰值不超过 24 GiB 的所有配置中，ScarletKc 的综合分最高。如果能为模型腾出约 56 GiB，可以试 SC117。
 

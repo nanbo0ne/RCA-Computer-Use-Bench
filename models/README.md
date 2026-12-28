@@ -15,6 +15,17 @@
 | chimera | 16GB+ | Chimera v1.1 · Shrike | NVFP4 | llama.cpp 63cce87 | 开 | off / low / medium / xhigh | a0c275b6656b |
 | scarlet | 16GB+ | ScarletKc 2.0 | Q5_K_M | llama.cpp 63cce87 | 开 | off / low / medium / xhigh | 85cd8f551138 |
 
+## 推荐配置的视觉投影
+
+纯视觉复测需要同时准备模型权重和视觉投影（mmproj）。下表链接固定到与[实测文件指纹](artifacts.json)一致的版本。Unsloth 后来更新了同名的 Qwen3.8-27B UD-IQ3_XXS 文件，复测请使用表中的历史版本。SC117 的 IQ3_S 目录中两个分片都要下载。
+
+| 模型权重 | 配套视觉投影 |
+|---|---|
+| [Qwen3.5-9B Q4_K_M](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf) | [mmproj-F16.gguf](https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/3885219b6810b007914f3a7950a8d1b469d598a5/mmproj-F16.gguf) |
+| [Unsloth Qwen3.8-27B UD-IQ3_XXS](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/f1bfb127c64f7072bdd2cad55f258b9c8b2910fe/Qwen3.8-27B-UD-IQ3_XXS.gguf) | [mmproj-BF16.gguf](https://huggingface.co/unsloth/Qwen3.8-27B-GGUF/blob/f1bfb127c64f7072bdd2cad55f258b9c8b2910fe/mmproj-BF16.gguf) |
+| [ScarletKc 2.0 Q5_K_M](https://huggingface.co/bartowski/ScarletKc_ScarletKc-2.0-GGUF/blob/8f9ec5d386e7a3d434c2b36cea309fcc1828bc1f/ScarletKc_ScarletKc-2.0-Q5_K_M.gguf) | [mmproj-ScarletKc_ScarletKc-2.0-bf16.gguf](https://huggingface.co/bartowski/ScarletKc_ScarletKc-2.0-GGUF/blob/8f9ec5d386e7a3d434c2b36cea309fcc1828bc1f/mmproj-ScarletKc_ScarletKc-2.0-bf16.gguf) |
+| [SC117 Flash Next IQ3_S](https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF/tree/ce215a14b122365549de2d69c5ea480ff32233d6/IQ3_S) | [mmproj-Qwen3.8-Flash-Next-BF16.gguf](https://huggingface.co/SC117/Qwen3.8-Flash-Next-GSQ-RCO-abliterated-GGUF/blob/ce215a14b122365549de2d69c5ea480ff32233d6/mmproj-Qwen3.8-Flash-Next-BF16.gguf) |
+
 ## 如何匹配自己的模型
 
 [完整指纹表](artifacts.json) 包含模型主权重、视觉投影、指定的专家包、MTP 和运行时文件，保留文件名、字节数和 SHA-256。不同量化、重打包、修改模板、移除 MTP 都可能产生相同名称但不同内容。完整指纹匹配时再对照本机设置。
