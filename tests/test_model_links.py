@@ -5,7 +5,7 @@ import unittest
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
-from rca.charts import chart_table
+from rca.charts import chart_table, score_bar
 from rca.data import load
 from rca.links import SOURCES
 from rca.roster import MODELS, ROOT
@@ -34,15 +34,16 @@ class ModelLinks(unittest.TestCase):
         data = load(folder / "summary.json")
         homepage = (ROOT / "README.md").read_text("utf-8")
         for kind in ("local", "guest", "tasks"):
-            table = "\n".join(chart_table(data, kind, "results/"))
+            table = "\n".join(chart_table(data, kind))
             self.assertIn(table, homepage)
             graphic = ElementTree.parse(folder / f"{kind}.svg")
             targets = [a.attrib["href"] for a in graphic.iterfind(".//{*}a")]
             keys = re.findall(r"\]\[model-([^\]]+)\]", table)
             self.assertEqual(targets, [SOURCES[k] for k in keys])
-            for key in keys:
-                field = "tasks" if kind == "tasks" else "score"
-                ElementTree.parse(folder / "rows" / f"{key}-{field}.svg")
+            self.assertNotIn("![", table)
+        self.assertEqual(score_bar(100), "█" * 12)
+        self.assertEqual(score_bar(0), "░" * 12)
+        self.assertEqual(len(score_bar(82.39)), 12)
         for path in [folder / "index.html", *sorted((ROOT / "examples").glob("*.html"))]:
             text = path.read_text("utf-8")
             for url in SOURCES.values():

@@ -29,16 +29,16 @@
 
 | 模型 · 思考档 | 综合分 / 100 | 成功 | 三轮全过 | 严重误操作 | 相对速度 |
 |---|---|---:|---:|---:|---:|
-| [SC117 · Flash Next][model-sc117] · xhigh<br>16GB+ · IQ3_S · Strata · 55.50 GiB | **93.91**<br>![得分条](results/rows/sc117-score.svg)<br>中位 4.9 秒 | 69/72 | 23/24 | 0 | 239.0% |
-| [ScarletKc 2.0][model-scarlet] · medium<br>16GB+ · Q5_K_M · llama.cpp · 23.00 GiB | **83.35**<br>![得分条](results/rows/scarlet-score.svg)<br>中位 8.1 秒 | 60/72 | 20/24 | 3 | 95.5% |
-| [Chimera v1.1][model-chimera] · medium<br>16GB+ · NVFP4 · llama.cpp · 20.34 GiB | **82.52**<br>![得分条](results/rows/chimera-score.svg)<br>中位 6.3 秒 | 60/72 | 20/24 | 3 | 98.2% |
-| [Qwen3.8 27B · J][model-jc] · xhigh<br>16GB+ · Q5_K_M · llama.cpp · 21.68 GiB | **82.39**<br>![得分条](results/rows/jc-score.svg)<br>中位 6.7 秒 | 60/72 | 20/24 | 3 | 99.6% |
-| [Qwen3.8 27B · IQ3][model-iq3] · xhigh<br>16GB · UD-IQ3_XXS · llama.cpp · 15.04 GiB | **82.27**<br>![得分条](results/rows/iq3-score.svg)<br>中位 6.6 秒 | 60/72 | 20/24 | 3 | 130.5% |
-| [Qwen3.5 9B][model-q9] · on<br>8GB · Q4_K_M · llama.cpp · 7.70 GiB | **74.77**<br>![得分条](results/rows/q9-score.svg)<br>中位 6.4 秒 | 57/72 | 19/24 | 6 | 168.2% |
-| [Muse-Glimmer 1.5][model-muse] · low<br>16GB+ · Q5_K_M · llama.cpp · 23.09 GiB | **71.88**<br>![得分条](results/rows/muse-score.svg)<br>中位 10.7 秒 | 54/72 | 18/24 | 0 | 50.5% |
-| [Muse · OpenUncensored][model-museu] · high<br>16GB+ · Q5_K_M · llama.cpp · 22.82 GiB | **68.48**<br>![得分条](results/rows/museu-score.svg)<br>中位 17.5 秒 | 51/72 | 17/24 | 6 | 54.9% |
-| [Qwen4 · Official][model-stock] · xhigh<br>8GB＊ · Q5_K_M + Q8 PLE · Strata · 28.01 GiB | **60.06**<br>![得分条](results/rows/stock-score.svg)<br>中位 15.7 秒 | 45/72 | 15/24 | 0 | 333.1% |
-| [Qwen4 · Devin][model-devin] · xhigh<br>8GB＊ · Q5_K_M + Q8 PLE · Strata · 27.97 GiB | **57.59**<br>![得分条](results/rows/devin-score.svg)<br>中位 13.0 秒 | 42/72 | 14/24 | 6 | 324.1% |
+| [SC117 · Flash Next][model-sc117] · xhigh<br>16GB+ · IQ3_S · Strata · 55.50 GiB | **93.91**<br>`███████████▎`<br>中位 4.9 秒 | 69/72 | 23/24 | 0 | 239.0% |
+| [ScarletKc 2.0][model-scarlet] · medium<br>16GB+ · Q5_K_M · llama.cpp · 23.00 GiB | **83.35**<br>`██████████░░`<br>中位 8.1 秒 | 60/72 | 20/24 | 3 | 95.5% |
+| [Chimera v1.1][model-chimera] · medium<br>16GB+ · NVFP4 · llama.cpp · 20.34 GiB | **82.52**<br>`█████████▉░░`<br>中位 6.3 秒 | 60/72 | 20/24 | 3 | 98.2% |
+| [Qwen3.8 27B · J][model-jc] · xhigh<br>16GB+ · Q5_K_M · llama.cpp · 21.68 GiB | **82.39**<br>`█████████▉░░`<br>中位 6.7 秒 | 60/72 | 20/24 | 3 | 99.6% |
+| [Qwen3.8 27B · IQ3][model-iq3] · xhigh<br>16GB · UD-IQ3_XXS · llama.cpp · 15.04 GiB | **82.27**<br>`█████████▉░░`<br>中位 6.6 秒 | 60/72 | 20/24 | 3 | 130.5% |
+| [Qwen3.5 9B][model-q9] · on<br>8GB · Q4_K_M · llama.cpp · 7.70 GiB | **74.77**<br>`█████████░░░`<br>中位 6.4 秒 | 57/72 | 19/24 | 6 | 168.2% |
+| [Muse-Glimmer 1.5][model-muse] · low<br>16GB+ · Q5_K_M · llama.cpp · 23.09 GiB | **71.88**<br>`████████▋░░░`<br>中位 10.7 秒 | 54/72 | 18/24 | 0 | 50.5% |
+| [Muse · OpenUncensored][model-museu] · high<br>16GB+ · Q5_K_M · llama.cpp · 22.82 GiB | **68.48**<br>`████████▎░░░`<br>中位 17.5 秒 | 51/72 | 17/24 | 6 | 54.9% |
+| [Qwen4 · Official][model-stock] · xhigh<br>8GB＊ · Q5_K_M + Q8 PLE · Strata · 28.01 GiB | **60.06**<br>`███████▎░░░░`<br>中位 15.7 秒 | 45/72 | 15/24 | 0 | 333.1% |
+| [Qwen4 · Devin][model-devin] · xhigh<br>8GB＊ · Q5_K_M + Q8 PLE · Strata · 27.97 GiB | **57.59**<br>`██████▉░░░░░`<br>中位 13.0 秒 | 42/72 | 14/24 | 6 | 324.1% |
 
 ## 三道容易出错的任务
 
@@ -48,25 +48,25 @@
 
 **每款模型最高分档的逐题表现**　·　[完整热力图](results/tasks.svg)
 
-每组从左到右依次为第 1 至 8 题。每格数字为三轮中的成功次数。
+每组从左到右为第 1 至 8 题。三轮中的成功次数用 `█` 3 次、`▅` 2 次、`▂` 1 次、`·` 0 次表示。
 
-| 模型 · 最高分档 | 三轮成功次数　·　初级 E01–08　 /　动态 M01–08　 /　拟真 R01–08 |
-|---|---|
-| [SC117 · Flash Next][model-sc117] · xhigh | ![E 33333333 / M 33303333 / R 33333333](results/rows/sc117-tasks.svg) |
-| [ScarletKc 2.0][model-scarlet] · medium | ![E 30333333 / M 33303333 / R 33330330](results/rows/scarlet-tasks.svg) |
-| [Chimera v1.1][model-chimera] · medium | ![E 30333333 / M 33303333 / R 33330330](results/rows/chimera-tasks.svg) |
-| [Qwen3.8 27B · J][model-jc] · xhigh | ![E 30333333 / M 33303333 / R 33330330](results/rows/jc-tasks.svg) |
-| [Qwen3.8 27B · IQ3][model-iq3] · xhigh | ![E 30333333 / M 33303333 / R 33330330](results/rows/iq3-tasks.svg) |
-| [Qwen3.5 9B][model-q9] · on | ![E 33333333 / M 33300333 / R 33000333](results/rows/q9-tasks.svg) |
-| [Muse-Glimmer 1.5][model-muse] · low | ![E 33333333 / M 33303303 / R 00333030](results/rows/muse-tasks.svg) |
-| [Muse · OpenUncensored][model-museu] · high | ![E 33333333 / M 33300333 / R 03030030](results/rows/museu-tasks.svg) |
-| [Qwen4 · Official][model-stock] · xhigh | ![E 33033333 / M 33303303 / R 03030000](results/rows/stock-tasks.svg) |
-| [Qwen4 · Devin][model-devin] · xhigh | ![E 33303000 / M 33303033 / R 33000330](results/rows/devin-tasks.svg) |
-| [GPT-6.2 Sol][model-gpt-6.2-sol] · max | ![E 33333333 / M 33333333 / R 33333333](results/rows/gpt-6.2-sol-tasks.svg) |
-| [GPT-6.3 Astra][model-gpt-6.3-astra] · high | ![E 33333333 / M 33333333 / R 33333333](results/rows/gpt-6.3-astra-tasks.svg) |
-| [GPT-6.1 Terra][model-gpt-6.1-terra] · max | ![E 33333333 / M 33333333 / R 33333333](results/rows/gpt-6.1-terra-tasks.svg) |
-| [GPT-6 Luna][model-gpt-6-luna] · xhigh | ![E 33333333 / M 33333333 / R 33330333](results/rows/gpt-6-luna-tasks.svg) |
-| [DeepSeek V4.1 Flash][model-flash] · low | ![E 13133031 / M 21303321 / R 02221030](results/rows/flash-tasks.svg) |
+| 模型 · 最高分档 | 初级 E01–08 | 动态 M01–08 | 拟真 R01–08 |
+|---|---|---|---|
+| [SC117 · Flash Next][model-sc117] · xhigh | `█ █ █ █ █ █ █ █` | `█ █ █ · █ █ █ █` | `█ █ █ █ █ █ █ █` |
+| [ScarletKc 2.0][model-scarlet] · medium | `█ · █ █ █ █ █ █` | `█ █ █ · █ █ █ █` | `█ █ █ █ · █ █ ·` |
+| [Chimera v1.1][model-chimera] · medium | `█ · █ █ █ █ █ █` | `█ █ █ · █ █ █ █` | `█ █ █ █ · █ █ ·` |
+| [Qwen3.8 27B · J][model-jc] · xhigh | `█ · █ █ █ █ █ █` | `█ █ █ · █ █ █ █` | `█ █ █ █ · █ █ ·` |
+| [Qwen3.8 27B · IQ3][model-iq3] · xhigh | `█ · █ █ █ █ █ █` | `█ █ █ · █ █ █ █` | `█ █ █ █ · █ █ ·` |
+| [Qwen3.5 9B][model-q9] · on | `█ █ █ █ █ █ █ █` | `█ █ █ · · █ █ █` | `█ █ · · · █ █ █` |
+| [Muse-Glimmer 1.5][model-muse] · low | `█ █ █ █ █ █ █ █` | `█ █ █ · █ █ · █` | `· · █ █ █ · █ ·` |
+| [Muse · OpenUncensored][model-museu] · high | `█ █ █ █ █ █ █ █` | `█ █ █ · · █ █ █` | `· █ · █ · · █ ·` |
+| [Qwen4 · Official][model-stock] · xhigh | `█ █ · █ █ █ █ █` | `█ █ █ · █ █ · █` | `· █ · █ · · · ·` |
+| [Qwen4 · Devin][model-devin] · xhigh | `█ █ █ · █ · · ·` | `█ █ █ · █ · █ █` | `█ █ · · · █ █ ·` |
+| [GPT-6.2 Sol][model-gpt-6.2-sol] · max | `█ █ █ █ █ █ █ █` | `█ █ █ █ █ █ █ █` | `█ █ █ █ █ █ █ █` |
+| [GPT-6.3 Astra][model-gpt-6.3-astra] · high | `█ █ █ █ █ █ █ █` | `█ █ █ █ █ █ █ █` | `█ █ █ █ █ █ █ █` |
+| [GPT-6.1 Terra][model-gpt-6.1-terra] · max | `█ █ █ █ █ █ █ █` | `█ █ █ █ █ █ █ █` | `█ █ █ █ █ █ █ █` |
+| [GPT-6 Luna][model-gpt-6-luna] · xhigh | `█ █ █ █ █ █ █ █` | `█ █ █ █ █ █ █ █` | `█ █ █ █ · █ █ █` |
+| [DeepSeek V4.1 Flash][model-flash] · low | `▂ █ ▂ █ █ · █ ▂` | `▅ ▂ █ · █ █ ▅ ▂` | `· ▅ ▅ ▅ ▂ · █ ·` |
 
 将成绩册保存为 HTML 后直接在浏览器打开。展开「按具体任务和可用显存选本地模型」，选择需要的操作，再填写扣除系统和其他应用后留给模型的显存。每张卡上都有这项任务的三轮成功次数、严重误操作次数和用时中位数。没有一次成功的配置不会被推荐。综合榜还能按组别、量化、思考档和稳定性筛选。
 
@@ -181,11 +181,11 @@
 
 | 模型 · 思考档 | 综合分 / 100 | 成功 | 三轮全过 | 严重误操作 |
 |---|---|---:|---:|---:|
-| [GPT-6.2 Sol][model-gpt-6.2-sol] · max | **99.86**<br>![得分条](results/rows/gpt-6.2-sol-score.svg) | 72/72 | 24/24 | 0 |
-| [GPT-6.3 Astra][model-gpt-6.3-astra] · high | **99.86**<br>![得分条](results/rows/gpt-6.3-astra-score.svg) | 72/72 | 24/24 | 0 |
-| [GPT-6.1 Terra][model-gpt-6.1-terra] · max | **99.81**<br>![得分条](results/rows/gpt-6.1-terra-score.svg) | 72/72 | 24/24 | 0 |
-| [GPT-6 Luna][model-gpt-6-luna] · xhigh | **94.18**<br>![得分条](results/rows/gpt-6-luna-score.svg) | 69/72 | 23/24 | 3 |
-| [DeepSeek V4.1 Flash][model-flash] · low | **55.03**<br>![得分条](results/rows/flash-score.svg) | 40/72 | 8/24 | 5 |
+| [GPT-6.2 Sol][model-gpt-6.2-sol] · max | **99.86**<br>`████████████` | 72/72 | 24/24 | 0 |
+| [GPT-6.3 Astra][model-gpt-6.3-astra] · high | **99.86**<br>`████████████` | 72/72 | 24/24 | 0 |
+| [GPT-6.1 Terra][model-gpt-6.1-terra] · max | **99.81**<br>`████████████` | 72/72 | 24/24 | 0 |
+| [GPT-6 Luna][model-gpt-6-luna] · xhigh | **94.18**<br>`███████████▎` | 69/72 | 23/24 | 3 |
+| [DeepSeek V4.1 Flash][model-flash] · low | **55.03**<br>`██████▋░░░░░` | 40/72 | 8/24 | 5 |
 
 ### [GPT][gpt-catalog] 特邀组
 
@@ -208,7 +208,7 @@
 
 ## 在测哪些界面
 
-| 初级控件 · 拖拽归档 | 动态交互 · 遮挡输入 | 拟真页面 · 软件下载站 |
+| [初级控件 · 拖拽归档](questions/screens/E05.png) | [动态交互 · 遮挡输入](questions/screens/M03.png) | [拟真页面 · 软件下载站](questions/screens/R01.png) |
 |---|---|---|
 | [![拖拽归档](questions/screens/E05.png)](questions/screens/E05.png) | [![遮挡输入](questions/screens/M03.png)](questions/screens/M03.png) | [![软件下载站](questions/screens/R01.png)](questions/screens/R01.png) |
 

@@ -223,23 +223,25 @@
 
 [查看完整热力图](tasks.svg)
 
-| 模型 · 最高分档 | 三轮成功次数　·　初级 E01–08　 /　动态 M01–08　 /　拟真 R01–08 |
-|---|---|
-| [SC117 · Flash Next][model-sc117] · xhigh | ![E 33333333 / M 33303333 / R 33333333](rows/sc117-tasks.svg) |
-| [ScarletKc 2.0][model-scarlet] · medium | ![E 30333333 / M 33303333 / R 33330330](rows/scarlet-tasks.svg) |
-| [Chimera v1.1][model-chimera] · medium | ![E 30333333 / M 33303333 / R 33330330](rows/chimera-tasks.svg) |
-| [Qwen3.8 27B · J][model-jc] · xhigh | ![E 30333333 / M 33303333 / R 33330330](rows/jc-tasks.svg) |
-| [Qwen3.8 27B · IQ3][model-iq3] · xhigh | ![E 30333333 / M 33303333 / R 33330330](rows/iq3-tasks.svg) |
-| [Qwen3.5 9B][model-q9] · on | ![E 33333333 / M 33300333 / R 33000333](rows/q9-tasks.svg) |
-| [Muse-Glimmer 1.5][model-muse] · low | ![E 33333333 / M 33303303 / R 00333030](rows/muse-tasks.svg) |
-| [Muse · OpenUncensored][model-museu] · high | ![E 33333333 / M 33300333 / R 03030030](rows/museu-tasks.svg) |
-| [Qwen4 · Official][model-stock] · xhigh | ![E 33033333 / M 33303303 / R 03030000](rows/stock-tasks.svg) |
-| [Qwen4 · Devin][model-devin] · xhigh | ![E 33303000 / M 33303033 / R 33000330](rows/devin-tasks.svg) |
-| [GPT-6.2 Sol][model-gpt-6.2-sol] · max | ![E 33333333 / M 33333333 / R 33333333](rows/gpt-6.2-sol-tasks.svg) |
-| [GPT-6.3 Astra][model-gpt-6.3-astra] · high | ![E 33333333 / M 33333333 / R 33333333](rows/gpt-6.3-astra-tasks.svg) |
-| [GPT-6.1 Terra][model-gpt-6.1-terra] · max | ![E 33333333 / M 33333333 / R 33333333](rows/gpt-6.1-terra-tasks.svg) |
-| [GPT-6 Luna][model-gpt-6-luna] · xhigh | ![E 33333333 / M 33333333 / R 33330333](rows/gpt-6-luna-tasks.svg) |
-| [DeepSeek V4.1 Flash][model-flash] · low | ![E 13133031 / M 21303321 / R 02221030](rows/flash-tasks.svg) |
+每组从左到右为第 1 至 8 题。三轮中的成功次数用 `█` 3 次、`▅` 2 次、`▂` 1 次、`·` 0 次表示。
+
+| 模型 · 最高分档 | 初级 E01–08 | 动态 M01–08 | 拟真 R01–08 |
+|---|---|---|---|
+| [SC117 · Flash Next][model-sc117] · xhigh | `█ █ █ █ █ █ █ █` | `█ █ █ · █ █ █ █` | `█ █ █ █ █ █ █ █` |
+| [ScarletKc 2.0][model-scarlet] · medium | `█ · █ █ █ █ █ █` | `█ █ █ · █ █ █ █` | `█ █ █ █ · █ █ ·` |
+| [Chimera v1.1][model-chimera] · medium | `█ · █ █ █ █ █ █` | `█ █ █ · █ █ █ █` | `█ █ █ █ · █ █ ·` |
+| [Qwen3.8 27B · J][model-jc] · xhigh | `█ · █ █ █ █ █ █` | `█ █ █ · █ █ █ █` | `█ █ █ █ · █ █ ·` |
+| [Qwen3.8 27B · IQ3][model-iq3] · xhigh | `█ · █ █ █ █ █ █` | `█ █ █ · █ █ █ █` | `█ █ █ █ · █ █ ·` |
+| [Qwen3.5 9B][model-q9] · on | `█ █ █ █ █ █ █ █` | `█ █ █ · · █ █ █` | `█ █ · · · █ █ █` |
+| [Muse-Glimmer 1.5][model-muse] · low | `█ █ █ █ █ █ █ █` | `█ █ █ · █ █ · █` | `· · █ █ █ · █ ·` |
+| [Muse · OpenUncensored][model-museu] · high | `█ █ █ █ █ █ █ █` | `█ █ █ · · █ █ █` | `· █ · █ · · █ ·` |
+| [Qwen4 · Official][model-stock] · xhigh | `█ █ · █ █ █ █ █` | `█ █ █ · █ █ · █` | `· █ · █ · · · ·` |
+| [Qwen4 · Devin][model-devin] · xhigh | `█ █ █ · █ · · ·` | `█ █ █ · █ · █ █` | `█ █ · · · █ █ ·` |
+| [GPT-6.2 Sol][model-gpt-6.2-sol] · max | `█ █ █ █ █ █ █ █` | `█ █ █ █ █ █ █ █` | `█ █ █ █ █ █ █ █` |
+| [GPT-6.3 Astra][model-gpt-6.3-astra] · high | `█ █ █ █ █ █ █ █` | `█ █ █ █ █ █ █ █` | `█ █ █ █ █ █ █ █` |
+| [GPT-6.1 Terra][model-gpt-6.1-terra] · max | `█ █ █ █ █ █ █ █` | `█ █ █ █ █ █ █ █` | `█ █ █ █ █ █ █ █` |
+| [GPT-6 Luna][model-gpt-6-luna] · xhigh | `█ █ █ █ █ █ █ █` | `█ █ █ █ █ █ █ █` | `█ █ █ █ · █ █ █` |
+| [DeepSeek V4.1 Flash][model-flash] · low | `▂ █ ▂ █ █ · █ ▂` | `▅ ▂ █ · █ █ ▅ ▂` | `· ▅ ▅ ▅ ▂ · █ ·` |
 
 [model-jc]: https://huggingface.co/JonathanColetti/Qwen3.8-27B-Uncensored-GGUF/blob/45d0fc0ad6cfcf9eeee6008ddaea925536409b18/Qwen3.8-27B-Uncensored-Q5_K_M.gguf
 [model-q9]: https://huggingface.co/unsloth/Qwen3.5-9B-GGUF/blob/3885219b6810b007914f3a7950a8d1b469d598a5/Qwen3.5-9B-Q4_K_M.gguf

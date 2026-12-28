@@ -157,43 +157,28 @@ def heatmap(rows, caption, out):
     sheet.save(out)
 
 
-def row_graphics(row, folder):
-    """GitHub flattens each image. Keep the model links in native table cells."""
-    key, score = row["key"], row["score"]
-    svg = '<svg xmlns="http://www.w3.org/2000/svg" role="img"'
-    bar = (
-        f'{svg} width="144" height="10" viewBox="0 0 144 10"><title>{score:.2f} / 100</title>'
-        '<rect width="144" height="10" rx="4" fill="#DDE6EB"/>'
-        f'<rect width="{score * 1.44:.2f}" height="10" rx="4" fill="{COLORS[row["tier"]]}"/>'
-        '</svg>\n'
-    )
-    put(folder / f"{key}-score.svg", bar.encode())
-    cells = [f'{svg} width="544" height="23" viewBox="0 0 544 23">']
-    for n, count in enumerate(row["tasks"]):
-        x = 21 * n + 20 * (n // 8)
-        color = PAPER if count == 3 else INK
-        cells.append(
-            f'<rect x="{x}" width="19" height="23" rx="3" fill="{HEAT[count]}"/>'
-            f'<text x="{x + 9.5}" y="16" text-anchor="middle" font-family="sans-serif" '
-            f'font-size="13" fill="{color}">{count}</text>'
-        )
-    put(folder / f"{key}-tasks.svg", ("\n".join(cells) + "\n</svg>\n").encode())
+def score_bar(score):
+    """Twelve cells, including eighths. No image requests in rendered Markdown."""
+    units = max(0, min(96, round(score * 96 / 100)))
+    full, partial = divmod(units, 8)
+    bar = "█" * full + ("▏▎▍▌▋▊▉"[partial - 1] if partial else "")
+    return bar.ljust(12, "░")
 
 
-def chart_table(data, chart, prefix=""):
+def chart_table(data, chart):
+    """GitHub renders links in Markdown cells even when it cannot load SVGs."""
     local, guests = best(data), best(data, False)
     if chart == "tasks":
         lines = [
-            "| 模型 · 最高分档 | 三轮成功次数　·　初级 E01–08　 /　动态 M01–08　 /　拟真 R01–08 |",
-            "|---|---|",
+            "每组从左到右为第 1 至 8 题。三轮中的成功次数用 `█` 3 次、`▅` 2 次、`▂` 1 次、`·` 0 次表示。",
+            "",
+            "| 模型 · 最高分档 | 初级 E01–08 | 动态 M01–08 | 拟真 R01–08 |",
+            "|---|---|---|---|",
         ]
         for row in local + guests:
-            runs = "".join(map(str, row["tasks"]))
-            alt = f"E {runs[:8]} / M {runs[8:16]} / R {runs[16:]}"
-            lines.append(
-                f"| {model_name(row)} · {row['effort']} "
-                f"| ![{alt}]({prefix}rows/{row['key']}-tasks.svg) |"
-            )
+            cells = ["·▂▅█"[n] for n in row["tasks"]]
+            bands = ["`" + " ".join(cells[i:i + 8]) + "`" for i in (0, 8, 16)]
+            lines.append(f"| {model_name(row)} · {row['effort']} | " + " | ".join(bands) + " |")
         return lines
 
     gpu = chart == "local"
@@ -208,7 +193,7 @@ def chart_table(data, chart, prefix=""):
             star = "＊" if r["key"] in ("stock", "devin") else ""
             engine = r["engine"].split()[0]
             label += f"<br>{r['tier']}{star} · {r['quant']} · {engine} · {r['gpu_gib']:.2f} GiB"
-        score = f"**{r['score']:.2f}**<br>![得分条]({prefix}rows/{r['key']}-score.svg)"
+        score = f"**{r['score']:.2f}**<br>`{score_bar(r['score'])}`"
         if gpu:
             score += f"<br>中位 {r['median_s']:.1f} 秒"
         lines.append(
@@ -226,5 +211,3 @@ def charts(data, out):
     scoreboard(local, "本地模型   /   单张 RTX PRO 6000 Blackwell", caption, out / "local.svg")
     scoreboard(guests, "在线与特邀选手   /   成功率与风险", caption, out / "guest.svg", False)
     heatmap(local + guests, caption, out / "tasks.svg")
-    for row in local + guests:
-        row_graphics(row, out / "rows")
